@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 
 func _get_state() -> State:
 	var world_view := GlobalManager.world_view
-	if world_view != null and world_view.object_to_shoot != null and world_view.get_mouse_in_view() != null:
+	if world_view != null and world_view.object_to_shoot != null and world_view.aim_ui_ready and world_view.get_mouse_in_view() != null:
 		return State.AIMING
 	if _is_hovering_clickable():
 		return State.CLICKABLE

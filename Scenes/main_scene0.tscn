@@ -1678,6 +1678,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.683)
 fov = 70.0
 far = 500.0
 script = ExtResource("53_2lywu")
+ghost_trail_scene = null
 spawn_scale = 1.9
 max_charge_duration = 3.0
 charge_speed = 7.0
@@ -1688,6 +1689,7 @@ throw_arc = 0.0
 shoot_particles_root = NodePath("../../ShootParticles")
 tilt_max_angle = 3.0
 tilt_smooth_speed = 6.0
+load_squash = 0.04
 
 [node name="ShootingHands" parent="UI Control/Right viewport/SubViewport/Node3D/WorldView" unique_id=962925162 instance=ExtResource("shooting_hands_prefab")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.051, -0.036, -1.25)

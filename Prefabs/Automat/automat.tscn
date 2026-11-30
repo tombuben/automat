@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dwejvy41bc5ia" path="res://Assets/VendingMachine/Hands/HandRight.png" id="24_nvk46"]
 [ext_resource type="Texture2D" uid="uid://555kgn22dkss" path="res://Materials/ParticleEffects/white_square.png" id="50_gjlr3"]
 [ext_resource type="Script" uid="uid://vty7mkvcpoi3" path="res://Scripts/items/interact_dim.gd" id="60_dim"]
-[ext_resource type="Script" path="res://Scripts/items/locked_items_overlay.gd" id="61_locked"]
+[ext_resource type="Script" uid="uid://c7k6e5l3u3e7x" path="res://Scripts/items/locked_items_overlay.gd" id="61_locked"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2h1xr"]
 animations = [{
@@ -43,15 +43,11 @@ radius = 0.1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dim"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(0, 0, 0, 0.3137255)
+albedo_color = Color(0, 0, 0, 0.39215687)
 
 [sub_resource type="QuadMesh" id="QuadMesh_dim"]
 material = SubResource("StandardMaterial3D_dim")
 size = Vector2(40, 40)
-
-[sub_resource type="Gradient" id="Gradient_locked"]
-offsets = PackedFloat32Array(0, 0.12, 0.36, 0.45, 0.56, 0.78, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0.157, 0.051, 1, 0, 0.443, 0.141, 1, 0.098, 0.58, 0.255, 1, 0.141, 0.627, 0.298, 1, 0.447, 0.749, 0.545, 1, 0.651, 0.867, 0.706, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_locked"]
 transparency = 1
@@ -61,6 +57,10 @@ albedo_color = Color(0.19, 0.76, 0, 0.19607843)
 [sub_resource type="QuadMesh" id="QuadMesh_locked"]
 material = SubResource("StandardMaterial3D_locked")
 size = Vector2(0.81, 0.714)
+
+[sub_resource type="Gradient" id="Gradient_locked"]
+offsets = PackedFloat32Array(0, 0.12, 0.36, 0.45, 0.56, 0.78, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0.157, 0.051, 1, 0, 0.443, 0.141, 1, 0.098, 0.58, 0.255, 1, 0.141, 0.627, 0.298, 1, 0.447, 0.749, 0.545, 1, 0.651, 0.867, 0.706, 1)
 
 [node name="Automat" type="Node3D" unique_id=842584356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.263, 0, 0)

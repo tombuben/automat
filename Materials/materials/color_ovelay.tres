@@ -4,8 +4,8 @@
 
 [resource]
 shader = ExtResource("1_hcx5a")
-shader_parameter/blend_mode = 2
-shader_parameter/blend_color = Color(0, 0, 0, 0.6666667)
+shader_parameter/blend_mode = 0
+shader_parameter/blend_color = Color(0, 1, 0.083333254, 0.77254903)
 shader_parameter/use_texture = false
 shader_parameter/texture_scale = 1.0
-shader_parameter/strength = 0.850000040375
+shader_parameter/strength = 0.810000038475

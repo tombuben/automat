@@ -23,6 +23,8 @@ var can_be_hit: bool = true
 @export_range(0.0, 0.5, 0.005, "suffix:s") var hitstop_duration: float = 0.07
 ## Game speed during the hitstop. 0 = full freeze, 0.2 = heavy slow motion, 1 = off.
 @export_range(0.0, 1.0, 0.01) var hitstop_scale: float = 0.0
+## Real seconds between the hit and the dialogue starting, so the hit itself can be seen.
+@export_range(0.0, 1.0, 0.01, "suffix:s") var dialogue_delay: float = 0.3
 
 @export_group("Screen Shake")
 ## How far the whole screen jolts on a hit, in pixels (of 1920x1080). 0 = no shake.
@@ -151,9 +153,6 @@ func body_entered(body: Node) -> void:
 		# Register hit
 		item.hit_speed = item.linear_velocity.length()
 		GlobalManager.item_that_hit = item
-		
-		# Trigger dialogue
-		GlobalManager.scene_dialogue_manager.character_hit(person_name, item)
 
 		# Screen shake (the whole window, not just the 3D view)
 		GlobalManager.screen_shake(shake_strength, shake_duration, shake_frequency, shake_roll)
@@ -169,6 +168,11 @@ func body_entered(body: Node) -> void:
 		# Systems
 		start_hit_cooldown()
 		GlobalManager.hitstop(hitstop_duration, hitstop_scale)
+
+		# Dialogue after a beat, in real time so the hitstop doesn't stretch it.
+		if dialogue_delay > 0.0:
+			await get_tree().create_timer(dialogue_delay, true, false, true).timeout
+		GlobalManager.scene_dialogue_manager.character_hit(person_name, item)
 
 # -----------------------------
 # SOUND

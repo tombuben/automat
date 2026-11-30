@@ -13,9 +13,10 @@ class_name AimFrame extends Control
 @export_range(0.01, 0.3, 0.005) var corner_size := 0.07
 
 @export_group("Animation")
+## How long the frame takes to appear: the corners fly out from the middle in this time.
 @export var fade_time := 0.15
-## How far out the corners start when the frame appears (1 = in place).
-@export var appear_scale := 1.12
+## Where the corners start when the frame appears: 0 = a small bracket in the middle, 1 = in place.
+@export_range(0.0, 1.0, 0.05) var appear_spread := 0.0
 ## How far in the corners pull at full charge (1 = no change).
 @export var charge_scale := 0.94
 ## How quickly the corners and the bar follow the charge.
@@ -25,7 +26,35 @@ class_name AimFrame extends Control
 ## The fill never gets shorter than this, so an empty bar still shows a small pill.
 @export var fill_min_height := 24.0
 
+@export_group("Status flash")
+## Shown one after another in the status box when an item lands in the hands, then it hides.
+@export var status_words : PackedStringArray = ["RECEIVED", "CONFIRMED", "ANALYZED"]
+## How long each word stays up.
+@export var status_word_time := 0.12
+## How long the box blinks off between words.
+@export var status_blink_time := 0.04
+
+@export_group("Side word")
+## The letters of SideBox/Word appear one by one in random order when the frame appears.
+## Time between letters appearing.
+@export var side_letter_time := 0.05
+
+@export_group("Rotation readout")
+## Text in the rotation box; the two numbers are the camera's up/down and left/right turn in degrees.
+@export var rotation_format := "X%+06.2f\nY%+06.2f"
+
 @onready var corners : Control = $Corners
+@onready var status_box : Control = get_node_or_null("StatusBox")
+@onready var status_label : Label = get_node_or_null("StatusBox/Status")
+@onready var rotation_label : Label = get_node_or_null("RotationBox/Rotation")
+@onready var side_word_label : RichTextLabel = get_node_or_null("SideBox/Word")
+var status_tween : Tween
+var side_word_tween : Tween
+## The side word as written in the editor.
+var side_word := ""
+var was_active := false
+## True once a throw has hit or missed, until the next item is in the hands.
+var throw_done := false
 @onready var charge_bar : Control = $ChargeBar
 @onready var charge_fill : Control = $ChargeBar/Fill
 @onready var charge_number : Label = $ChargeBar/Number
@@ -40,20 +69,38 @@ func _ready() -> void:
 		return
 	modulate.a = 0.0
 	visible = false
+	if status_box:
+		status_box.visible = false
+	if side_word_label:
+		side_word = side_word_label.get_parsed_text()
+	if GlobalManager.world_view:
+		GlobalManager.world_view.throw_resolved.connect(_on_throw_resolved)
 
 
 func _process(delta : float) -> void:
-	_place_corners()
+	corners.scale = Vector2.ONE
 	if Engine.is_editor_hint():
-		corners.scale = Vector2.ONE
+		_place_corners(1.0)
 		_update_charge_bar()
 		return
 
 	var world_view := GlobalManager.world_view
 	var cursor := GlobalManager.cursor_body
-	var active := world_view != null and world_view.object_to_shoot != null and not (cursor and cursor.in_dialogue)
-	amount = move_toward(amount, 1.0 if active else 0.0, delta / max(fade_time, 0.001))
-	modulate.a = amount
+	var aiming := world_view != null and world_view.object_to_shoot != null and world_view.aim_ui_ready and not (cursor and cursor.in_dialogue)
+	# Stays up while the throw is in the air, and closes once it hits or misses.
+	if aiming:
+		throw_done = false
+	var active := aiming or (world_view != null and world_view.throw_in_flight and not throw_done)
+	if active and not was_active:
+		_flash_status()
+		_reveal_side_word()
+	was_active = active
+	_update_rotation_readout(world_view)
+	# Real time, so the frame still opens and closes while a hitstop freezes the game.
+	var real_delta := _real_delta()
+	amount = move_toward(amount, 1.0 if active else 0.0, real_delta / max(fade_time, 0.001))
+	# Fully visible early, so the corners are seen flying out rather than fading in.
+	modulate.a = clamp(amount * 4.0, 0.0, 1.0)
 	visible = amount > 0.0
 
 	var charge := 0.0
@@ -61,19 +108,21 @@ func _process(delta : float) -> void:
 		charge = clamp(world_view.charge_duration / world_view.max_charge_duration, 0.0, 1.0)
 	charge_amount = lerp(charge_amount, charge, 1.0 - exp(-charge_follow_speed * delta))
 
-	var appear : float = lerp(appear_scale, 1.0, ease(amount, 0.4))
-	corners.scale = Vector2.ONE * appear * lerp(1.0, charge_scale, charge_amount)
+	# Ease out: the corners cover most of the way at once, then settle.
+	var fly_out := 1.0 - pow(1.0 - amount, 3.0)
+	var spread : float = lerp(appear_spread, 1.0, fly_out) * lerp(1.0, charge_scale, charge_amount)
+	_place_corners(spread)
 	_update_charge_bar()
 
 
 ## Puts the four corners on a square around frame_center.
-func _place_corners() -> void:
+## spread: 0 = squeezed into a small bracket in the middle, 1 = the full square.
+func _place_corners(spread : float) -> void:
 	var view := size
 	var center := view * frame_center
-	var half := view.y * frame_size / 2.0
 	var corner := Vector2.ONE * view.y * corner_size
+	var half : float = lerp(corner.x, view.y * frame_size / 2.0, spread)
 	corners.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	corners.pivot_offset = center
 	var places := {
 		"TopLeft": center + Vector2(-half, -half),
 		"TopRight": center + Vector2(half - corner.x, -half),
@@ -88,6 +137,78 @@ func _place_corners() -> void:
 		sprite.scale = Vector2.ONE
 		sprite.position = places[corner_name]
 		sprite.size = corner
+
+
+## Flashes each status word in turn, with a short blink between, then hides the box.
+func _flash_status() -> void:
+	if status_box == null or status_label == null or status_words.is_empty():
+		return
+	if status_tween:
+		status_tween.kill()
+	status_tween = create_tween()
+	for word in status_words:
+		status_tween.tween_callback(func():
+			status_label.text = word
+			status_box.visible = true)
+		status_tween.tween_interval(status_word_time)
+		status_tween.tween_callback(func(): status_box.visible = false)
+		status_tween.tween_interval(status_blink_time)
+
+
+var last_frame_usec := 0
+
+## Time since the last frame, ignoring Engine.time_scale.
+func _real_delta() -> float:
+	var now := Time.get_ticks_usec()
+	var real_delta := 0.0 if last_frame_usec == 0 else minf((now - last_frame_usec) / 1000000.0, 0.1)
+	last_frame_usec = now
+	return real_delta
+
+
+## Hit or miss: the frame closes the usual way, right away.
+func _on_throw_resolved(_hit : bool) -> void:
+	throw_done = true
+	if status_tween:
+		status_tween.kill()
+	if status_box:
+		status_box.visible = false
+
+
+## Shows the side word's letters one at a time in a random order.
+## Hidden letters are drawn see-through, so the shown ones don't shift around.
+func _reveal_side_word() -> void:
+	if side_word_label == null:
+		return
+	if side_word_tween:
+		side_word_tween.kill()
+	var order : Array[int] = []
+	for i in side_word.length():
+		if side_word[i] != " ":
+			order.append(i)
+	order.shuffle()
+	var shown := {}
+	side_word_label.text = _side_word_bbcode(shown)
+	side_word_tween = create_tween()
+	for index in order:
+		side_word_tween.tween_interval(side_letter_time)
+		side_word_tween.tween_callback(func():
+			shown[index] = true
+			side_word_label.text = _side_word_bbcode(shown))
+
+
+func _side_word_bbcode(shown : Dictionary) -> String:
+	var bbcode := ""
+	for i in side_word.length():
+		var letter := side_word[i]
+		bbcode += letter if shown.has(i) or letter == " " else "[color=#00000000]%s[/color]" % letter
+	return bbcode
+
+
+func _update_rotation_readout(world_view : WorldView) -> void:
+	if rotation_label == null or world_view == null:
+		return
+	var turn := world_view.global_rotation_degrees
+	rotation_label.text = rotation_format % [turn.x, turn.y]
 
 
 ## The fill grows out from the middle of the bar; the number stays put.
