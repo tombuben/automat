@@ -35,6 +35,8 @@ class_name AimFrame extends Control
 @export var status_blink_time := 0.04
 
 @export_group("Side word")
+## Shows the held item's name (rubber_duck becomes RUBBER DUCK). Off = the text typed in SideBox/Word.
+@export var side_word_from_item := true
 ## The letters of SideBox/Word appear one by one in random order when the frame appears.
 ## Time between letters appearing.
 @export var side_letter_time := 0.05
@@ -50,7 +52,9 @@ class_name AimFrame extends Control
 @onready var side_word_label : RichTextLabel = get_node_or_null("SideBox/Word")
 var status_tween : Tween
 var side_word_tween : Tween
-## The side word as written in the editor.
+## The side word as written in the editor; used when there's no item name.
+var editor_side_word := ""
+## The word being revealed now.
 var side_word := ""
 var was_active := false
 ## True once a throw has hit or missed, until the next item is in the hands.
@@ -72,7 +76,8 @@ func _ready() -> void:
 	if status_box:
 		status_box.visible = false
 	if side_word_label:
-		side_word = side_word_label.get_parsed_text()
+		editor_side_word = side_word_label.get_parsed_text()
+		side_word = editor_side_word
 	if GlobalManager.world_view:
 		GlobalManager.world_view.throw_resolved.connect(_on_throw_resolved)
 
@@ -93,6 +98,7 @@ func _process(delta : float) -> void:
 	var active := aiming or (world_view != null and world_view.throw_in_flight and not throw_done)
 	if active and not was_active:
 		_flash_status()
+		side_word = _get_side_word(world_view)
 		_reveal_side_word()
 	was_active = active
 	_update_rotation_readout(world_view)
@@ -172,6 +178,13 @@ func _on_throw_resolved(_hit : bool) -> void:
 		status_tween.kill()
 	if status_box:
 		status_box.visible = false
+
+
+## The held item's name in capitals with spaces, or the editor text.
+func _get_side_word(world_view : WorldView) -> String:
+	if side_word_from_item and world_view and world_view.loaded_item and world_view.loaded_item.item_name != "":
+		return world_view.loaded_item.item_name.capitalize().to_upper()
+	return editor_side_word
 
 
 ## Shows the side word's letters one at a time in a random order.

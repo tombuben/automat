@@ -8,6 +8,13 @@ extends Area3D
 var busy := false
 
 func _ready():
+	# Fallbacks so this works with the player/camera prefabs without wiring.
+	if player == null:
+		player = get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if camera == null:
+		camera = get_tree().get_first_node_in_group("snail_camera") as Node3D
+	if fade_manager == null:
+		fade_manager = get_tree().get_first_node_in_group("fade_manager") as CanvasLayer
 	body_entered.connect(_on_body_entered)
 
 

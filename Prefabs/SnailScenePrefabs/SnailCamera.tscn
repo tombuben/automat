@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bb2beydt5xtq3"]
+
+[ext_resource type="Script" uid="uid://b5ylpcrve2f5x" path="res://Scenes/SnailScenes/camera_mover.gd" id="1_rpruq"]
+
+[node name="Camera" type="Node3D" unique_id=681591944]
+
+[node name="CameraController" type="Node3D" parent="." unique_id=2106139156 node_paths=PackedStringArray("camera_rig", "camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.10066, 1.8872898, 0.9248568)
+script = ExtResource("1_rpruq")
+camera_rig = NodePath("CameraRig")
+camera = NodePath("CameraRig/Camera3D")
+follow_time = 0.7
+look_ahead_distance = 0.5
+look_ahead_time = 0.3
+
+[node name="CameraRig" type="Node3D" parent="CameraController" unique_id=902581264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.343)
+
+[node name="Camera3D" type="Camera3D" parent="CameraController/CameraRig" unique_id=717731750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19840348, 8)
+doppler_tracking = 1
+fov = 23.0
+size = 2.523

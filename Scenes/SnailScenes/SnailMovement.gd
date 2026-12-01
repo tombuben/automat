@@ -5,7 +5,9 @@ extends CharacterBody3D
 @export var gravity := 20.0
 @export var auto_stop_distance := 0.1
 @export var arrival_radius := 1.0 # distance from the walk target where speed starts easing down toward 0
-@export var camera_controller := Node3D
+## Optional. If empty, the camera_mover in the "snail_camera" group is used,
+## so the player prefab works in any scene without wiring.
+@export var camera_controller: Node3D
 @export var sprite: AnimatedSprite3D
 @onready var visual := $Visual
 @onready var camera := get_viewport().get_camera_3d()
@@ -16,6 +18,8 @@ var can_move := true
 var facing := 1.0
 var _sprite_base_scale := Vector3.ONE
 func get_camera_controller():
+	if camera_controller == null:
+		camera_controller = get_tree().get_first_node_in_group("snail_camera")
 	return camera_controller
 func _ready():
 	floor_snap_length = 1.0

@@ -1,7 +1,9 @@
 extends Node3D
+## Optional. If empty, the first node in the "player" group is used.
 @export var target: CharacterBody3D
 @export var camera_rig: Node3D
 @export var camera: Camera3D
+## Optional. If empty, the node in the "fade_manager" group is used.
 @export var fade_manager: CanvasLayer
 @export var follow_time := 0.25
 @export var look_ahead_distance := 1.5
@@ -57,7 +59,15 @@ var target_fov := 75.0
 # =====================================================
 # READY
 # =====================================================
+func _enter_tree():
+	# Lets the player (and anything else) find this camera without a NodePath.
+	add_to_group("snail_camera")
+
 func _ready():
+	if target == null:
+		target = get_tree().get_first_node_in_group("player") as CharacterBody3D
+	if fade_manager == null:
+		fade_manager = get_tree().get_first_node_in_group("fade_manager") as CanvasLayer
 	if target:
 		camera_target_x = target.global_position.x
 	if camera:

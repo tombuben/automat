@@ -1,0 +1,589 @@
+[gd_scene format=3 uid="uid://8nk2f32k7cio"]
+
+[ext_resource type="PackedScene" uid="uid://dvhp7r0yduria" path="res://Prefabs/SnailScenePrefabs/SnailPlayer.tscn" id="1_p0mx0"]
+[ext_resource type="Texture2D" uid="uid://d2xdkky1nw5od" path="res://Assets/Snail/SnailBorder/snekceBorder.png" id="1_vtbif"]
+[ext_resource type="Texture2D" uid="uid://ci7e75eetjid4" path="res://Assets/Snail/SnailBorder/pineconeBig.png" id="2_g1ggs"]
+[ext_resource type="Texture2D" uid="uid://dgt1qvalfujwn" path="res://Assets/Snail/SnailBorder/pineconeSmall.png" id="3_p3ms4"]
+[ext_resource type="Texture2D" uid="uid://cu1vguppxaetk" path="res://Assets/Snail/SnailBorder/snail_inventory_button.png" id="4_coxge"]
+[ext_resource type="Texture2D" uid="uid://b5i0iyhp1tddv" path="res://Assets/Snail/SnailBorder/nut.png" id="5_wt4g0"]
+[ext_resource type="Texture2D" uid="uid://hyes0ystr20b" path="res://Assets/snekceBorder.png" id="6_u21qm"]
+[ext_resource type="Script" uid="uid://b5ylpcrve2f5x" path="res://Scenes/SnailScenes/camera_mover.gd" id="8_p3ms4"]
+[ext_resource type="Script" uid="uid://duo5sodfe8l6a" path="res://Scripts/cameraZone.gd" id="9_coxge"]
+[ext_resource type="Texture2D" uid="uid://555kgn22dkss" path="res://Materials/ParticleEffects/white_square.png" id="10_d4f00"]
+[ext_resource type="Texture2D" uid="uid://c5775nbs48ef8" path="res://Assets/Snail/Snekce1/PipeBG/bgSnekce1.png" id="11_368xa"]
+[ext_resource type="Texture2D" uid="uid://053kljxh62k3" path="res://Assets/Snail/Snekce1/PipeBG/groundSnekce1.png" id="12_nebu2"]
+[ext_resource type="Shader" uid="uid://c42r6waoujhrg" path="res://Scenes/windSprite3D.gdshader" id="13_gv12r"]
+[ext_resource type="Texture2D" uid="uid://bpk1tufc817iu" path="res://Assets/Snail/Snekce1/PipeBG/bgGrass1.png" id="14_wbrkl"]
+[ext_resource type="Texture2D" uid="uid://bs6jfvqqsq4ro" path="res://Assets/Snail/Snekce1/PipeBG/bgGrass2.png" id="15_6vbic"]
+[ext_resource type="Texture2D" uid="uid://cipbr2uvuh1og" path="res://Assets/Snail/Snekce1/PipeBG/pipe2.png" id="16_l3d1h"]
+[ext_resource type="Texture2D" uid="uid://dkomakantjhik" path="res://Assets/Snail/Snekce1/PipeBG/pipe1.png" id="17_ij8su"]
+[ext_resource type="Texture2D" uid="uid://kricv6uqxtna" path="res://Assets/Snail/Snekce1/PipeBG/FrontGrassSnekce1Scene1.png" id="18_ddt1t"]
+[ext_resource type="Texture2D" uid="uid://l0fwil2ls2r3" path="res://Assets/Snail/Snekce1/PipeBG/plant1.png" id="19_x878q"]
+[ext_resource type="Texture2D" uid="uid://c3x3xrnkts1vu" path="res://Assets/Snail/Snekce1/PipeBG/plant2.png" id="20_regkw"]
+[ext_resource type="Texture2D" uid="uid://damldn1j4ckbp" path="res://Assets/Snail/Snekce1/PipeBG/plant3.png" id="21_oiinq"]
+[ext_resource type="Texture2D" uid="uid://c6gygofqcv0p8" path="res://Assets/Snail/Snekce1/PipeBG/plant4.png" id="22_h7s32"]
+[ext_resource type="Texture2D" uid="uid://c1ovt5oyp3q4b" path="res://Assets/Snail/Snekce1/PipeBG/plant5.png" id="23_fl43e"]
+[ext_resource type="Texture2D" uid="uid://chch74s5hn6p6" path="res://Assets/Snail/Snekce1/PipeBG/plant6.png" id="24_3oggk"]
+[ext_resource type="Texture2D" uid="uid://bl4wrlquvwwcg" path="res://Assets/Snail/Snekce1/PipeBG/plant7.png" id="25_mhom2"]
+[ext_resource type="Texture2D" uid="uid://ccax0pnd7d4gf" path="res://Assets/Snail/Snekce1/PipeBG/plant8.png" id="26_uj31e"]
+[ext_resource type="Texture2D" uid="uid://csx3rswm2efy3" path="res://Assets/Snail/Snekce1/PipeBG/plant10.png" id="27_y8y8y"]
+[ext_resource type="Texture2D" uid="uid://g6o7attxmd6o" path="res://Assets/Snail/Snekce1/PipeBG/plant11.png" id="28_f5t2f"]
+[ext_resource type="Texture2D" uid="uid://bhscpw1ik8ybw" path="res://Assets/Snail/Snekce1/PipeBG/stone6.png" id="29_p8tja"]
+[ext_resource type="Texture2D" uid="uid://bc0isr26ttc1f" path="res://Assets/Snail/Snekce1/PipeBG/stone5.png" id="30_psuln"]
+[ext_resource type="Texture2D" uid="uid://b678rnih7ycm8" path="res://Assets/Snail/Snekce1/PipeBG/stone4.png" id="31_wslqh"]
+[ext_resource type="Texture2D" uid="uid://ss0augraj5ci" path="res://Assets/Snail/Snekce1/PipeBG/stone3.png" id="32_abmdn"]
+[ext_resource type="Texture2D" uid="uid://bmadi55nr4j6j" path="res://Assets/Snail/Snekce1/PipeBG/stone2.png" id="33_kbawr"]
+[ext_resource type="Texture2D" uid="uid://c6lqbgep87b41" path="res://Materials/ParticleEffects/Circle.png" id="34_8ubcl"]
+[ext_resource type="Script" uid="uid://cqpeaxqy0a3oj" path="res://Scenes/SnailScenes/TrimeshCollision.gd" id="35_x8ppt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wt4g0"]
+size = Vector3(24.037048, 5.7003174, 4.939453)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u21qm"]
+size = Vector3(27.32639, 5.7003174, 4.939453)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p3ms4"]
+size = Vector3(45.332275, 0.86083984, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5afwj"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("14_wbrkl")
+shader_parameter/sway_strength = 0.25
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ulqfx"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("15_6vbic")
+shader_parameter/sway_strength = 0.25
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k82x2"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("18_ddt1t")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7twsa"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("19_x878q")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iksh5"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("20_regkw")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qe1f"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("21_oiinq")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_32wqb"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("22_h7s32")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e3pj8"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("23_fl43e")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2iw81"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("24_3oggk")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4jbsa"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("25_mhom2")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w04no"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("26_uj31e")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwj7m"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("27_y8y8y")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hd6fh"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("28_f5t2f")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ff83h"]
+render_priority = 0
+shader = ExtResource("13_gv12r")
+shader_parameter/albedo_texture = ExtResource("28_f5t2f")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt80e"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("34_8ubcl")
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_oqxbh"]
+material = SubResource("StandardMaterial3D_qt80e")
+
+[sub_resource type="Gradient" id="Gradient_lvb8c"]
+offsets = PackedFloat32Array(0, 0.045706373, 0.90720224, 0.98753464)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yuuws"]
+radius = 1.052
+height = 0.785
+is_hemisphere = true
+
+[node name="SnailScene0" type="Node3D" unique_id=729846256]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=455882416]
+z_index = 200
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("1_vtbif")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1927697636]
+layout_mode = 0
+offset_left = 3608.0
+offset_top = 1756.0
+offset_right = 3828.0
+offset_bottom = 1976.0
+texture = ExtResource("2_g1ggs")
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect" unique_id=450433768]
+layout_mode = 0
+offset_left = 3240.0
+offset_top = 1944.0
+offset_right = 3460.0
+offset_bottom = 2164.0
+texture = ExtResource("3_p3ms4")
+
+[node name="TextureRect3" type="TextureRect" parent="TextureRect" unique_id=1519754153]
+layout_mode = 0
+offset_left = 3512.0
+offset_top = 860.0
+offset_right = 3812.0
+offset_bottom = 1160.0
+texture = ExtResource("4_coxge")
+
+[node name="TextureRect4" type="TextureRect" parent="TextureRect" unique_id=1227958342]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 1950.0
+offset_right = 1012.0
+offset_bottom = 2170.0
+texture = ExtResource("3_p3ms4")
+
+[node name="TextureRect5" type="TextureRect" parent="TextureRect" unique_id=1103331706]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 584.0
+offset_right = 252.0
+offset_bottom = 804.0
+texture = ExtResource("2_g1ggs")
+flip_h = true
+
+[node name="TextureRect6" type="TextureRect" parent="TextureRect" unique_id=878067112]
+layout_mode = 0
+offset_left = 960.0001
+offset_top = 72.00003
+offset_right = 1180.0001
+offset_bottom = 292.00003
+rotation = -0.6318092
+texture = ExtResource("3_p3ms4")
+flip_h = true
+
+[node name="TextureRect7" type="TextureRect" parent="TextureRect" unique_id=333166420]
+layout_mode = 0
+offset_left = 3614.0
+offset_top = 2.0
+offset_right = 3834.0
+offset_bottom = 222.0
+texture = ExtResource("3_p3ms4")
+
+[node name="TextureRect8" type="TextureRect" parent="TextureRect" unique_id=742267498]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 290.0
+offset_right = 246.0
+offset_bottom = 510.0
+texture = ExtResource("5_wt4g0")
+
+[node name="TextureRect9" type="TextureRect" parent="TextureRect" unique_id=963423738]
+layout_mode = 0
+offset_left = 1250.0
+offset_top = 1932.0
+offset_right = 1470.0
+offset_bottom = 2152.0
+texture = ExtResource("5_wt4g0")
+
+[node name="TextureRect10" type="TextureRect" parent="TextureRect" unique_id=1074373541]
+modulate = Color(0.371875, 0.371875, 0.371875, 1)
+z_index = -14
+layout_mode = 0
+offset_left = -136.0
+offset_top = -109.99999
+offset_right = 3704.0
+offset_bottom = 2050.0
+scale = Vector2(1.081, 1.081)
+texture = ExtResource("6_u21qm")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1189517376]
+anchors_preset = -1
+anchor_left = 0.059000004
+anchor_top = 0.059000004
+anchor_right = 0.938
+anchor_bottom = 0.91800004
+offset_left = 3.4259262
+offset_top = 0.27999496
+offset_right = 0.6870117
+offset_bottom = -3.4400635
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1257324335]
+handle_input_locally = false
+size = Vector2i(1684, 924)
+render_target_update_mode = 4
+
+[node name="Player" parent="SubViewportContainer/SubViewport" unique_id=703592526 instance=ExtResource("1_p0mx0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0926733, -0.0115840845, 0.4420166)
+
+[node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1845193629]
+
+[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1354295167 node_paths=PackedStringArray("camera_rig", "camera", "fade_manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.10066, 1.8872898, 0.9248568)
+script = ExtResource("8_p3ms4")
+camera_rig = NodePath("CameraRig")
+camera = NodePath("CameraRig/Camera3D")
+fade_manager = NodePath("")
+follow_time = 0.7
+look_ahead_distance = 0.5
+look_ahead_time = 0.3
+
+[node name="CameraRig" type="Node3D" parent="SubViewportContainer/SubViewport/Camera/CameraController" unique_id=889365476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.343)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Camera/CameraController/CameraRig" unique_id=1242740946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19840348, 8)
+doppler_tracking = 1
+fov = 38.8
+size = 2.523
+
+[node name="CameraZones" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=765966142]
+
+[node name="CameraZone0" type="Area3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones" unique_id=1744016171 node_paths=PackedStringArray("camera_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.521416, 0, 0)
+script = ExtResource("9_coxge")
+camera_fov = 23.0
+camera_x_speed = 1.0
+camera_target = NodePath("CameraTarget")
+
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones/CameraZone0" unique_id=1765004796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.370308, 0.4158755, -0.141)
+shape = SubResource("BoxShape3D_wt4g0")
+debug_color = Color(0, 11.578043, 13.506168, 1)
+
+[node name="CameraTarget" type="Node3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones/CameraZone0" unique_id=553460072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082844555, 2.4253793, 15.323523)
+
+[node name="CameraZone5" type="Area3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones" unique_id=786681034 node_paths=PackedStringArray("camera_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.88198, 0, 0)
+script = ExtResource("9_coxge")
+camera_fov = 23.0
+camera_x_speed = 0.8
+camera_target = NodePath("CameraTarget")
+
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones/CameraZone5" unique_id=830722051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.106285095, 0.4158755, -0.141)
+shape = SubResource("BoxShape3D_u21qm")
+debug_color = Color(0, 11.578043, 13.506168, 1)
+
+[node name="CameraTarget" type="Node3D" parent="SubViewportContainer/SubViewport/Camera/CameraZones/CameraZone5" unique_id=341400838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.082847595, 2.4253793, 17.07791)
+
+[node name="Ground_walls" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=841863312]
+
+[node name="ground" type="StaticBody3D" parent="SubViewportContainer/SubViewport/Ground_walls" unique_id=258854583]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, -0.0018655956, -0.56693304, 0.187)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Ground_walls/ground" unique_id=233840373]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999924, 0.008666486, -0.27169877, 0)
+shape = SubResource("BoxShape3D_p3ms4")
+
+[node name="Scene5" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1361398852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8079858, 0)
+
+[node name="BG2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1473371181]
+transform = Transform3D(106.79, 0, 0, 0, 29.693, 0, 0, 0, 19.441, 0.099594116, 7.468005, -5.310336)
+sorting_offset = -25.0
+modulate = Color(0.94, 0.9149334, 0.75200003, 1)
+texture = ExtResource("10_d4f00")
+
+[node name="BG3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1381721586]
+transform = Transform3D(127.089, 0, 0, 0, 19.441, 0, 0, 0, 19.441, 2.0080338, -8.481367, -1.2165818)
+sorting_offset = 33.0
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("10_d4f00")
+
+[node name="BG" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=2064257686]
+transform = Transform3D(0.787, 0, 0, 0, 0.758, 0, 0, 0, 0.758, -1.9063034, -2.271, -1)
+sorting_offset = -5.0
+texture = ExtResource("11_368xa")
+
+[node name="BG4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1121881913]
+transform = Transform3D(0.787, 0, 0, 0, 0.758, 0, 0, 0, 0.758, 7.390213, -2.282, -1)
+sorting_offset = -7.0
+flip_h = true
+texture = ExtResource("11_368xa")
+
+[node name="ground" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=470192024]
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -3.8292122, -1.0959573, 0)
+sorting_offset = 7.0
+texture = ExtResource("12_nebu2")
+
+[node name="ground7" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/ground" unique_id=1456598040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.471313, 0.022706747, 0)
+sorting_offset = 6.0
+texture = ExtResource("12_nebu2")
+
+[node name="ground2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=582456325]
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -3.5593414, 2.1560714, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("14_wbrkl")
+
+[node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/ground2" unique_id=973723401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7548523, -0.14713717, 0)
+sorting_offset = -2.807
+material_override = SubResource("ShaderMaterial_ulqfx")
+texture = ExtResource("15_6vbic")
+
+[node name="ground4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1011011182]
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -7.725456, 1.7016631, 0)
+sorting_offset = -2.807
+material_override = SubResource("ShaderMaterial_ulqfx")
+texture = ExtResource("15_6vbic")
+
+[node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1319162949]
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -7.0614243, 1.5662283, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("14_wbrkl")
+
+[node name="ground6" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1753526748]
+transform = Transform3D(0.8, 0, 0, 0, 0.679, 0, 0, 0, 0.679, -1.8666382, 0.6060529, 0)
+sorting_offset = 2.0
+texture = ExtResource("16_l3d1h")
+
+[node name="ground7" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1439545002]
+transform = Transform3D(0.8, 0, 0, 0, 0.679, 0, 0, 0, 0.679, 3.215065, 0.6060529, 0)
+sorting_offset = 1.0
+flip_h = true
+texture = ExtResource("16_l3d1h")
+
+[node name="pipe" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=739976863]
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -3.6289406, -0.8140464, 0)
+sorting_offset = 4.0
+texture = ExtResource("17_ij8su")
+
+[node name="ForegroundPlants" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=3334584]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.63082886, -0.5594257, 0)
+sorting_offset = 30.0
+material_override = SubResource("ShaderMaterial_k82x2")
+texture = ExtResource("18_ddt1t")
+
+[node name="ForegroundPlants2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/ForegroundPlants" unique_id=1899814304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.766388, 0.12305397, 0)
+sorting_offset = 15.0
+texture = ExtResource("18_ddt1t")
+
+[node name="plant1" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1388131367]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 4.8944473, 1.3520446, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_7twsa")
+texture = ExtResource("19_x878q")
+
+[node name="plant2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/plant1" unique_id=149607579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1028633, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_iksh5")
+texture = ExtResource("20_regkw")
+
+[node name="plant3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/plant1" unique_id=1886759114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.817046, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_1qe1f")
+texture = ExtResource("21_oiinq")
+
+[node name="plant4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5/plant1" unique_id=449068333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.119308, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_32wqb")
+texture = ExtResource("22_h7s32")
+
+[node name="plant2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=441354024]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -7.069252, 2.1975548, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_e3pj8")
+texture = ExtResource("23_fl43e")
+
+[node name="plant3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1379413805]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 7.489579, 0.77639484, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_2iw81")
+texture = ExtResource("24_3oggk")
+
+[node name="plant4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=180473827]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0.9991989, 2.6625385, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_4jbsa")
+texture_filter = 2
+texture = ExtResource("25_mhom2")
+
+[node name="plant5" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=566561318]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 3.013012, 2.566525, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_w04no")
+texture = ExtResource("26_uj31e")
+
+[node name="plant6" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=567075367]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 4.494568, 2.5543003, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_kwj7m")
+texture = ExtResource("27_y8y8y")
+
+[node name="plant7" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=216010860]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 9.057388, 1.0271382, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_hd6fh")
+texture = ExtResource("28_f5t2f")
+
+[node name="plant13" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1325288701]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -10.044674, 1.7872391, 0)
+sorting_offset = 7.0
+material_override = SubResource("ShaderMaterial_ff83h")
+flip_h = true
+texture = ExtResource("28_f5t2f")
+
+[node name="plant8" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1867492713]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -6.066719, 1.5742173, 0)
+sorting_offset = 6.0
+texture = ExtResource("29_p8tja")
+
+[node name="plant9" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=783200093]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -12.495178, -2.356422, 0)
+sorting_offset = 6.0
+texture = ExtResource("30_psuln")
+
+[node name="plant10" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=943816339]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -8.877684, 1.650547, 0)
+sorting_offset = 6.0
+texture = ExtResource("31_wslqh")
+
+[node name="plant11" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=253462971]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -8.028475, -2.3267906, 0)
+sorting_offset = 7.066
+texture = ExtResource("32_abmdn")
+
+[node name="plant12" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1011805235]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -3.8716755, -2.3254995, 0)
+sorting_offset = 6.189
+texture = ExtResource("33_kbawr")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1260425996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.817652, 5.7006445, 0)
+sorting_offset = -4.0
+amount = 17
+lifetime = 25.92
+preprocess = 10.0
+draw_order = 1
+mesh = SubResource("QuadMesh_oqxbh")
+emission_shape = 3
+emission_box_extents = Vector3(0.696, 3.249, 1)
+particle_flag_rotate_y = true
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.3
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+color = Color(0.90625, 0.8655901, 0.71650386, 1)
+color_ramp = SubResource("Gradient_lvb8c")
+
+[node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scene5" unique_id=1991381392]
+transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, -0.49964666, 0.9591613, 0)
+sorting_offset = 6.008
+modulate = Color(0.50625, 0.50625, 0.50625, 1)
+texture = ExtResource("30_psuln")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Scene5/Sprite3D" unique_id=755978958]
+transform = Transform3D(0.9259259, 0, 0, 0, 0.9259259, 0, 0, 0, 0.9259259, -0.033364058, -0.5699683, 0)
+visible = false
+mesh = SubResource("SphereMesh_yuuws")
+skeleton = NodePath("")
+script = ExtResource("35_x8ppt")
+
+[editable path="SubViewportContainer/SubViewport/Player"]

@@ -11,6 +11,8 @@ var target_volume := 0.0
 
 
 func _ready():
+	if player == null:
+		player = get_tree().get_first_node_in_group("player") as Node3D
 	if music:
 		target_volume = music.volume_db  # Remember the Inspector value.
 		music.volume_db = fade_out_volume
