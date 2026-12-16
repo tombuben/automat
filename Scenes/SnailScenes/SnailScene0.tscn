@@ -35,6 +35,22 @@
 [ext_resource type="Texture2D" uid="uid://bmadi55nr4j6j" path="res://Assets/Snail/Snekce1/PipeBG/stone2.png" id="33_kbawr"]
 [ext_resource type="Texture2D" uid="uid://c6lqbgep87b41" path="res://Materials/ParticleEffects/Circle.png" id="34_8ubcl"]
 [ext_resource type="Script" uid="uid://cqpeaxqy0a3oj" path="res://Scenes/SnailScenes/TrimeshCollision.gd" id="35_x8ppt"]
+[ext_resource type="Texture2D" uid="uid://crw4frngmae8o" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0000.png" id="36_uj31e"]
+[ext_resource type="Texture2D" uid="uid://bnhtyn76btodt" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0001.png" id="37_y8y8y"]
+[ext_resource type="Texture2D" uid="uid://8clgx7666h3t" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0002.png" id="38_f5t2f"]
+[ext_resource type="Texture2D" uid="uid://cfa3cid1dk2xc" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0003.png" id="39_p8tja"]
+[ext_resource type="Texture2D" uid="uid://cwpkyby35kc78" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0004.png" id="40_psuln"]
+[ext_resource type="Texture2D" uid="uid://bc4dtoklkkt61" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0005.png" id="41_wslqh"]
+[ext_resource type="Texture2D" uid="uid://0vlhe0ymajsm" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0006.png" id="42_abmdn"]
+[ext_resource type="Texture2D" uid="uid://c21558ihl1hdf" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0007.png" id="43_kbawr"]
+[ext_resource type="Texture2D" uid="uid://cywgn0cl6x4b0" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0008.png" id="44_8ubcl"]
+[ext_resource type="Texture2D" uid="uid://ddaubp2mnu3ct" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0009.png" id="45_x8ppt"]
+[ext_resource type="Texture2D" uid="uid://dn5xypyaoxk5h" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0010.png" id="46_5afwj"]
+[ext_resource type="Texture2D" uid="uid://hn1w40yd2wr8" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0011.png" id="47_ulqfx"]
+[ext_resource type="Texture2D" uid="uid://cfhg3e4j15vq7" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0012.png" id="48_k82x2"]
+[ext_resource type="Texture2D" uid="uid://df3x5tgila34e" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0013.png" id="49_7twsa"]
+[ext_resource type="Texture2D" uid="uid://cvoyijakljvib" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0014.png" id="50_iksh5"]
+[ext_resource type="Texture2D" uid="uid://cvg75xvrxm7jy" path="res://Assets/Characters/Lady/LadyIdle/LadyIdle_0015.png" id="51_1qe1f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wt4g0"]
 size = Vector3(24.037048, 5.7003174, 4.939453)
@@ -190,6 +206,62 @@ radius = 1.052
 height = 0.785
 is_hemisphere = true
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_32wqb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("36_uj31e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_y8y8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_f5t2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_p8tja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_psuln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_wslqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_abmdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_kbawr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_8ubcl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_x8ppt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_5afwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_ulqfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_k82x2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_7twsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_iksh5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_1qe1f")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 15.0
+}]
+
 [node name="SnailScene0" type="Node3D" unique_id=729846256]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=455882416]
@@ -313,12 +385,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0926733, -0.0115840845, 0.4
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1845193629]
 
-[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1354295167 node_paths=PackedStringArray("camera_rig", "camera", "fade_manager")]
+[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1354295167 node_paths=PackedStringArray("camera_rig", "camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.10066, 1.8872898, 0.9248568)
 script = ExtResource("8_p3ms4")
 camera_rig = NodePath("CameraRig")
 camera = NodePath("CameraRig/Camera3D")
-fade_manager = NodePath("")
 follow_time = 0.7
 look_ahead_distance = 0.5
 look_ahead_time = 0.3
@@ -585,5 +656,13 @@ visible = false
 mesh = SubResource("SphereMesh_yuuws")
 skeleton = NodePath("")
 script = ExtResource("35_x8ppt")
+
+[node name="Lady" type="Node3D" parent="." unique_id=1205145140]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Lady" unique_id=1569055415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.019045, 1.8348012, 0)
+sorting_offset = 36.0
+sprite_frames = SubResource("SpriteFrames_32wqb")
+animation = &"idle"
 
 [editable path="SubViewportContainer/SubViewport/Player"]

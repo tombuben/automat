@@ -1084,10 +1084,9 @@ camera_controller = NodePath("../Camera/CameraController")
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=425454372]
 
-[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1800172707 node_paths=PackedStringArray("target", "camera_rig", "camera", "fade_manager")]
+[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1800172707 node_paths=PackedStringArray("camera_rig", "camera", "fade_manager")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.10066, 1.8872898, 0.9248568)
 script = ExtResource("3_hr6cm")
-target = NodePath("")
 camera_rig = NodePath("CameraRig")
 camera = NodePath("CameraRig/Camera3D")
 fade_manager = NodePath("../../../../fade_manager")
@@ -3345,11 +3344,10 @@ texture = ExtResource("wob_arrow")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextboxTriggerArea1" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=577110177 node_paths=PackedStringArray("player", "dialogue_ui", "button")]
+[node name="TextboxTriggerArea1" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=577110177 node_paths=PackedStringArray("dialogue_ui", "button")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6794028, 2.973071, 0)
 script = ExtResource("21_3xfwl")
 start_mode = 1
-player = NodePath("")
 dialogue_ui = NodePath("../TextBox")
 dialogue_lines = Array[String](["O-oh, hello!", "It's you!", "First things first", "Don't tell my boss I made the place just a bit more lush and green", "Is it a crime, to like plants?", "If so", "Prison can't hold me", "...", "Yeah, but for real don't tell anyone", "Anyways", "You are here for another letter, yes?", "The last customer said it took them a half a year longer to get it delivered", "That's not really ideal", "I know you really want to do this", "So you should get a head start?", "Uhm...", "Good luck!!"])
 button = NodePath("sprite")
@@ -3367,11 +3365,10 @@ autoplay = "default"
 frame = 10
 frame_progress = 0.0633134
 
-[node name="TextboxTriggerArea2" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=1991536404 node_paths=PackedStringArray("player", "dialogue_ui", "button")]
+[node name="TextboxTriggerArea2" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=1991536404 node_paths=PackedStringArray("dialogue_ui", "button")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.243135, 2.973071, 0)
 script = ExtResource("21_3xfwl")
 start_mode = 1
-player = NodePath("")
 dialogue_ui = NodePath("../TextBox")
 dialogue_lines = Array[String](["Stacks and stacks of boxes", "Being delivered to different places", "mostly by delivery drones", "Just in time and right in place", "They never stay for long", "Each box a story", "Limited only by its deliverer"])
 button = NodePath("AnimatedSprite3D")
@@ -3388,11 +3385,10 @@ sprite_frames = SubResource("SpriteFrames_g5ol4")
 autoplay = "default"
 frame_progress = 0.18804957
 
-[node name="TextboxTriggerArea3" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=1403906250 node_paths=PackedStringArray("player", "dialogue_ui", "button")]
+[node name="TextboxTriggerArea3" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=1403906250 node_paths=PackedStringArray("dialogue_ui", "button")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.39867, 2.973071, 0)
 script = ExtResource("21_3xfwl")
 start_mode = 1
-player = NodePath("")
 dialogue_ui = NodePath("../TextBox")
 dialogue_lines = Array[String](["The wind whispers a melody", "It's as old as time", "It's quiet", "But it's there", "It will always be there"])
 button = NodePath("AnimatedSprite3D")
@@ -3409,12 +3405,11 @@ sprite_frames = SubResource("SpriteFrames_76ls7")
 autoplay = "default"
 frame_progress = 0.7110343
 
-[node name="TextboxTriggerArea4" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=707339159 node_paths=PackedStringArray("player", "dialogue_ui", "fade_manager", "button")]
+[node name="TextboxTriggerArea4" type="Area3D" parent="SubViewportContainer/SubViewport/Texboxes" unique_id=707339159 node_paths=PackedStringArray("dialogue_ui", "fade_manager", "button")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235.3916, 2.973071, 0)
 script = ExtResource("21_3xfwl")
 start_mode = 1
 action = 1
-player = NodePath("")
 dialogue_ui = NodePath("../TextBox")
 dialogue_lines = Array[String](["Stacks and stacks of boxes", "Being delivered to different places", "mostly by delivery drones", "Just in time and right in place", "They never stay for long", "Each box a story", "Limited only by its deliverer"])
 target_scene = "uid://dymp8qwkorrf0"
@@ -3431,12 +3426,11 @@ transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, -5.023224, 20.57795, 0)
 sprite_frames = SubResource("SpriteFrames_873a0")
 autoplay = "default"
 
-[node name="TeleportArea1" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=37767665 node_paths=PackedStringArray("target_position", "fade_manager", "player", "camera")]
+[node name="TeleportArea1" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=37767665 node_paths=PackedStringArray("target_position", "fade_manager", "camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.111893, 2.538873, 0)
 script = ExtResource("16_bq7wa")
 target_position = NodePath("Node3D")
 fade_manager = NodePath("../../../fade_manager")
-player = NodePath("")
 camera = NodePath("../Camera/CameraController")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/TeleportArea1" unique_id=1637993822]
@@ -3446,10 +3440,9 @@ shape = SubResource("BoxShape3D_8wkqm")
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport/TeleportArea1" unique_id=1476594236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.94624, -1.906, 1)
 
-[node name="AudioZone(Song)" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=1175058915 node_paths=PackedStringArray("player", "music")]
+[node name="AudioZone(Song)" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=1175058915 node_paths=PackedStringArray("music")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.57709, 0.12689781, 0)
 script = ExtResource("99_58jgl")
-player = NodePath("")
 music = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/AudioZone(Song)" unique_id=147009360]
@@ -3462,10 +3455,9 @@ volume_db = 12.0
 unit_size = 10.52
 max_db = 4.943
 
-[node name="AudioZone(meadow)2" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=395821079 node_paths=PackedStringArray("player", "music")]
+[node name="AudioZone(meadow)2" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=395821079 node_paths=PackedStringArray("music")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.30165, 0.12689781, 0)
 script = ExtResource("99_58jgl")
-player = NodePath("")
 music = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/AudioZone(meadow)2" unique_id=178280514]
