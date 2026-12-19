@@ -38,10 +38,14 @@
 [ext_resource type="PackedScene" uid="uid://d3qjh1ync778x" path="res://Subscenes (prefabs)/PlantRocksAssets/plant_12.tscn" id="34_gs4p3"]
 [ext_resource type="Script" uid="uid://bwod8tay0rfot" path="res://Scenes/SnailScenes/SnailDialogue.gd" id="35_717yo"]
 [ext_resource type="Shader" uid="uid://6l28ku40rdyk" path="res://Scenes/SnailScenes/wobble.gdshader" id="36_o1itd"]
+[ext_resource type="Texture2D" uid="uid://ch4c67k8mjan" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage2.png" id="37_iwdyo"]
 [ext_resource type="Texture2D" uid="uid://bbcqcr07tnijt" path="res://Scenes/SnailScenes/dialogue_box.png" id="37_ns2w8"]
 [ext_resource type="Texture2D" uid="uid://1l7ra2oshxu7" path="res://Assets/ChapterAssets/office/pc4.png" id="37_ntdj0"]
 [ext_resource type="FontFile" uid="uid://cvd5j8d7y4hxx" path="res://Assets/Fonts/WinkySans-VariableFont_wght.ttf" id="38_32vv6"]
+[ext_resource type="Texture2D" uid="uid://caekwxocv5mjy" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage2Crown.png" id="38_vidjs"]
 [ext_resource type="Texture2D" uid="uid://cwwnusls20bts" path="res://Scenes/SnailScenes/continue_arrow.png" id="39_iwdyo"]
+[ext_resource type="Texture2D" uid="uid://cay2erkv5hxyt" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage1.png" id="39_p1r7p"]
+[ext_resource type="Texture2D" uid="uid://uoolpd713scy" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage1Crown.png" id="40_nl7ua"]
 [ext_resource type="Script" uid="uid://bnqkxavwdia6k" path="res://Scenes/SnailScenes/SnailDialogueTrigger.gd" id="40_vidjs"]
 [ext_resource type="Texture2D" uid="uid://c4tdkg8ymc56l" path="res://Assets/Snail/buttons/button_talk/button_talk_0000.png" id="41_p1r7p"]
 [ext_resource type="Texture2D" uid="uid://c83rq8vpm2vwk" path="res://Assets/Snail/buttons/button_talk/button_talk_0001.png" id="42_nl7ua"]
@@ -180,6 +184,7 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
+albedo_color = Color(0.60637826, 0.95625, 0.5647851, 1)
 albedo_texture = ExtResource("57_xwrgd")
 disable_receive_shadows = true
 billboard_mode = 3
@@ -189,6 +194,23 @@ particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_ns2w8"]
 material = SubResource("StandardMaterial3D_o1itd")
+size = Vector2(0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ns2w8"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9638672, 1, 0.884375, 1)
+albedo_texture = ExtResource("57_xwrgd")
+disable_receive_shadows = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_32vv6"]
+material = SubResource("StandardMaterial3D_ns2w8")
+size = Vector2(0.6, 0.6)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uth0c"]
 shader = ExtResource("36_o1itd")
@@ -658,6 +680,12 @@ texture = ExtResource("10_4jg3e")
 
 [node name="BG3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BGs" unique_id=2039064176]
 transform = Transform3D(106.79, 0, 0, 0, 29.693, 0, 0, 0, 19.441, -70.354385, 7.468005, -5.310336)
+sorting_offset = -25.0
+modulate = Color(0.94, 0.9149334, 0.75200003, 1)
+texture = ExtResource("10_4jg3e")
+
+[node name="BG6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BGs" unique_id=2143558137]
+transform = Transform3D(106.79, 0, 0, 0, 29.693, 0, 0, 0, 19.441, -110.39048, 7.468005, -5.310336)
 sorting_offset = -25.0
 modulate = Color(0.94, 0.9149334, 0.75200003, 1)
 texture = ExtResource("10_4jg3e")
@@ -1424,6 +1452,33 @@ sorting_offset = 11.043817
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/plant24" index="2" unique_id=2077772446]
 sorting_offset = 11.043817
 
+[node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport" unique_id=71388064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.759052, 5.3721795, 0)
+texture = ExtResource("37_iwdyo")
+
+[node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Sprite3D" unique_id=1434643199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025287628, -0.17700529, 0)
+sorting_offset = 0.624
+texture = ExtResource("38_vidjs")
+
+[node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport" unique_id=1722132670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.365487, 4.3721795, 0)
+texture = ExtResource("39_p1r7p")
+
+[node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Sprite3D2" unique_id=978885469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025287628, -0.17700529, 0)
+sorting_offset = 0.871
+texture = ExtResource("40_nl7ua")
+
+[node name="Sprite3D3" type="Sprite3D" parent="SubViewportContainer/SubViewport" unique_id=1085985264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.975697, 3.4298067, 0)
+texture = ExtResource("39_p1r7p")
+
+[node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Sprite3D3" unique_id=102621083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025287628, -0.17700529, 0)
+sorting_offset = 0.871
+texture = ExtResource("40_nl7ua")
+
 [node name="CirclePartilcles" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1260425996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.817652, 4.8926587, 0)
 sorting_offset = -4.0
@@ -1445,13 +1500,35 @@ color = Color(0.90625, 0.8655901, 0.71650386, 1)
 color_ramp = SubResource("Gradient_lvb8c")
 
 [node name="LeavesParticles" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1706044122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.01264, 11.814594, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.537159, 5.2753677, 0)
 sorting_offset = -4.0
-amount = 17
+amount = 14
 lifetime = 25.92
 preprocess = 10.0
 draw_order = 1
 mesh = SubResource("QuadMesh_ns2w8")
+emission_shape = 3
+emission_box_extents = Vector3(0.696, 3.249, 1)
+particle_flag_rotate_y = true
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.3
+angular_velocity_min = 60.85
+angular_velocity_max = 111.55
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+color = Color(0.90625, 0.8655901, 0.71650386, 1)
+color_ramp = SubResource("Gradient_lvb8c")
+
+[node name="LeavesParticles2" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1834805292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.082069, 7.716835, 0)
+sorting_offset = -4.0
+amount = 14
+lifetime = 25.92
+preprocess = 10.0
+draw_order = 1
+mesh = SubResource("QuadMesh_32vv6")
 emission_shape = 3
 emission_box_extents = Vector3(0.696, 3.249, 1)
 particle_flag_rotate_y = true
@@ -1619,11 +1696,6 @@ sprite_frames = SubResource("SpriteFrames_llpvu")
 autoplay = "default"
 
 [node name="Ending" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=204558263]
-
-[node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport/Ending" unique_id=847336522]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.510781, 10.723249, 0)
-modulate = Color(0.67074215, 0.9625, 0.7546225, 1)
-texture = ExtResource("57_xwrgd")
 
 [node name="Lady" type="Node3D" parent="." unique_id=1205145140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.998352, 0, 0)
