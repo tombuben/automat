@@ -17,6 +17,23 @@ var is_auto_walking := false
 var can_move := true
 var facing := 1.0
 var _sprite_base_scale := Vector3.ONE
+
+# =====================================================
+# SMOOTH DRAWING
+# =====================================================
+# The body moves in physics steps (60 a second), but the screen can refresh
+# faster (e.g. 165 Hz). Drawing the body where physics left it makes the
+# snail - and the camera following it - move in uneven steps. Instead the
+# visible parts (Visual, Letter) are drawn between the last two physics
+# positions. Only the drawing is smoothed; collisions are unchanged.
+## Turn off to draw the snail exactly where physics puts it (the old way).
+@export var smooth_visuals := true
+## A jump bigger than this in one step counts as a teleport: no smoothing.
+const TELEPORT_DISTANCE := 2.0
+var _prev_physics_pos := Vector3.ZERO
+var _curr_physics_pos := Vector3.ZERO
+var _smoothed_nodes: Array[Node3D] = []
+var _smoothed_base: Array[Vector3] = []
 func get_camera_controller():
 	if camera_controller == null:
 		camera_controller = get_tree().get_first_node_in_group("snail_camera")
@@ -32,6 +49,44 @@ func _ready():
 	if click_to_move:
 		click_to_move.last_floor_y = global_position.y
 		click_to_move.move_requested.connect(_on_move_requested)
+	for n in [visual, get_node_or_null("Letter")]:
+		if n is Node3D:
+			_smoothed_nodes.append(n)
+			_smoothed_base.append(n.position)
+	_reset_smoothing()
+
+
+## Where the snail is drawn this frame (between physics steps).
+## The camera follows this instead of global_position so it moves smoothly.
+func get_smoothed_position() -> Vector3:
+	if not smooth_visuals:
+		return global_position
+	return _prev_physics_pos.lerp(_curr_physics_pos, Engine.get_physics_interpolation_fraction())
+
+
+## Call after moving the snail by hand (teleport) so it doesn't slide there.
+## Big jumps are also detected automatically.
+func _reset_smoothing():
+	_prev_physics_pos = global_position
+	_curr_physics_pos = global_position
+
+
+func _record_physics_position():
+	_prev_physics_pos = _curr_physics_pos
+	_curr_physics_pos = global_position
+	if _prev_physics_pos.distance_to(_curr_physics_pos) > TELEPORT_DISTANCE:
+		_prev_physics_pos = _curr_physics_pos
+
+
+func _process(_delta):
+	# Something moved the snail outside physics (e.g. a transition zone)
+	if global_position.distance_to(_curr_physics_pos) > TELEPORT_DISTANCE:
+		_reset_smoothing()
+	var offset := Vector3.ZERO
+	if smooth_visuals:
+		offset = get_smoothed_position() - global_position
+	for i in _smoothed_nodes.size():
+		_smoothed_nodes[i].position = _smoothed_base[i] + offset
 # =====================================================
 # POINT-AND-CLICK INPUT
 # =====================================================
@@ -60,6 +115,7 @@ func _physics_process(delta):
 		auto_move_x = NAN
 		_update_animation()
 		move_and_slide()
+		_record_physics_position()
 		return
 	# =====================================================
 	# INPUT
@@ -105,6 +161,7 @@ func _physics_process(delta):
 			_process_wall_mode(delta, input_x)
 	velocity.z = 0.0
 	move_and_slide()
+	_record_physics_position()
 	_update_animation()
 	_update_visual_yaw()
 	_apply_slope_rotation(delta)

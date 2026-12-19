@@ -1,0 +1,150 @@
+extends Node
+## Locks the draw order of see-through 3D sprites, like layers in 2D.
+##
+## Godot sorts see-through 3D objects by their straight-line distance to the
+## camera (minus Sorting Offset). When the camera pans sideways, things off to
+## the side get farther away than things in front of it, so sprites that sit at
+## almost the same depth keep swapping order ("popping").
+##
+## When the scene starts, this works out the order every sprite has when the
+## camera looks straight at it, and turns that order into a fixed render
+## priority. Render priority always wins over distance, so the order never
+## changes while the camera moves.
+##
+## Keep layering things the way you do now: higher Sorting Offset (or closer
+## to the camera) draws in front. The editor viewport still sorts the old way;
+## the locked order shows when you run the game.
+
+## Optional. Everything under this node is sorted. Empty = the whole scene.
+@export var root: Node
+## Optional. Camera used as the reference. Empty = the active Camera3D.
+@export var camera: Camera3D
+
+const MIN_PRIORITY := -128   # Material.RENDER_PRIORITY_MIN
+const MAX_PRIORITY := 127    # Material.RENDER_PRIORITY_MAX
+const DUPLICATED_META := &"_layer_sorter_own_material"
+
+var _refresh_queued := false
+
+
+func _ready():
+	# Let the camera controller place the camera first.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	apply()
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(node: Node):
+	if node is GeometryInstance3D and not _refresh_queued:
+		_refresh_queued = true
+		_refresh.call_deferred()
+
+
+func _refresh():
+	_refresh_queued = false
+	apply()
+
+
+func apply():
+	var scope: Node = root if root else get_tree().current_scene
+	var cam := camera if camera else _find_camera(scope)
+	if scope == null or cam == null:
+		push_warning("SpriteLayerSorter: no scene or camera found, nothing sorted.")
+		return
+
+	var cam_pos := cam.global_position
+	var items := []
+	for n in scope.find_children("*", "GeometryInstance3D", true, false):
+		var gi := n as GeometryInstance3D
+		if not _is_sortable(gi):
+			continue
+		var c := _center(gi)
+		# Same formula Godot uses, but with the camera moved sideways to sit
+		# straight in front of this object, so panning doesn't matter.
+		var d := Vector2(cam_pos.y - c.y, cam_pos.z - c.z).length()
+		items.append([d - gi.sorting_offset, gi])
+
+	if items.is_empty():
+		return
+	# Farther (bigger key) draws first = lower priority.
+	items.sort_custom(func(a, b): return a[0] > b[0])
+
+	# Objects with (almost) the same key share a layer.
+	var layers := 0
+	var last_key := INF
+	for it in items:
+		if absf(it[0] - last_key) > 0.0005:
+			layers += 1
+			last_key = it[0]
+	if layers > MAX_PRIORITY - MIN_PRIORITY + 1:
+		push_warning("SpriteLayerSorter: %d layers but only 256 priorities; some will share one." % layers)
+
+	var layer := -1
+	last_key = INF
+	for it in items:
+		if absf(it[0] - last_key) > 0.0005:
+			layer += 1
+			last_key = it[0]
+		var p := MIN_PRIORITY
+		if layers > 1:
+			p = int(round(lerpf(MIN_PRIORITY, MAX_PRIORITY, float(layer) / float(layers - 1))))
+		_set_priority(it[1], p)
+
+
+func _find_camera(scope: Node) -> Camera3D:
+	if scope == null:
+		return null
+	for c in scope.find_children("*", "Camera3D", true, false):
+		if (c as Camera3D).current:
+			return c
+	var all := scope.find_children("*", "Camera3D", true, false)
+	return all[0] if all.size() > 0 else null
+
+
+## Hidden objects are included too, so they are in the right layer when shown.
+func _is_sortable(gi: GeometryInstance3D) -> bool:
+	if gi is SpriteBase3D:
+		return (gi as SpriteBase3D).alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED or gi.material_override != null
+	return gi.material_override != null or gi is CPUParticles3D or gi is MeshInstance3D or gi is Label3D
+
+
+func _center(gi: GeometryInstance3D) -> Vector3:
+	var aabb := gi.get_aabb()
+	return gi.global_transform * aabb.get_center()
+
+
+func _set_priority(gi: GeometryInstance3D, p: int):
+	if gi.material_override:
+		_own_material(gi).render_priority = p
+	elif gi is SpriteBase3D:
+		(gi as SpriteBase3D).render_priority = p
+	elif gi is Label3D:
+		(gi as Label3D).render_priority = p
+	elif gi is CPUParticles3D:
+		var cp := gi as CPUParticles3D
+		if cp.mesh and cp.mesh.get_surface_count() > 0 and cp.mesh.surface_get_material(0):
+			gi.material_override = cp.mesh.surface_get_material(0).duplicate()
+			gi.set_meta(DUPLICATED_META, true)
+			gi.material_override.render_priority = p
+	elif gi is MeshInstance3D:
+		var mi := gi as MeshInstance3D
+		var first_time := not mi.has_meta(DUPLICATED_META)
+		for s in mi.get_surface_override_material_count():
+			var m := mi.get_active_material(s)
+			if m == null:
+				continue
+			if first_time:
+				m = m.duplicate()
+				mi.set_surface_override_material(s, m)
+			m.render_priority = p
+		mi.set_meta(DUPLICATED_META, true)
+
+
+## Prefab instances share one material, but each needs its own priority,
+## so every object gets its own copy (once).
+func _own_material(gi: GeometryInstance3D) -> Material:
+	if not gi.has_meta(DUPLICATED_META):
+		gi.material_override = gi.material_override.duplicate()
+		gi.set_meta(DUPLICATED_META, true)
+	return gi.material_override

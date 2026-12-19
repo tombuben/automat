@@ -34,7 +34,16 @@ enum Action { DIALOGUE, NEXT_SCENE }
 
 @export_group("Dialogue")
 @export var dialogue_ui: CanvasLayer
+## Characters the dialogue can animate. In a line write {Name: animation}
+## where Name is the sprite's name or its parent's (e.g. "Lady"):
+##   {Lady: read} Here is the poem:      -> starts "read" as the line opens
+##   Oh hello! {Lady: turn > idle} Hi.   -> mid-line; "turn" once, then "idle"
+##   {Lady: read}                        -> a line with only the cue (no box)
+## With just one actor the name can be left out: {read}
+@export var actors: Array[AnimatedSprite3D] = []
 @export_multiline var dialogue_lines: Array[String] = []
+## Played when the dialogue box closes, same format as a cue: "Lady: idle".
+@export var cue_after_dialogue := ""
 
 @export_group("Next Scene")
 @export_file("*.tscn") var target_scene: String
@@ -77,6 +86,7 @@ func _ready():
 		_button_base_scale = button.scale
 		button.visible = false
 		button.animation_finished.connect(_on_button_anim_finished)
+	_check_cues.call_deferred()
 
 
 func _is_player(body: Node) -> bool:
@@ -300,8 +310,109 @@ func _run_dialogue():
 	if dialogue_lines.is_empty():
 		push_warning("%s: 'dialogue_lines' is empty." % name)
 		return
+	var listen: bool = dialogue_ui.has_signal("cue") \
+		and not dialogue_ui.cue.is_connected(_on_cue)
+	if listen:
+		dialogue_ui.cue.connect(_on_cue)
 	dialogue_ui.start(dialogue_lines)
 	await dialogue_ui.dialogue_finished
+	if listen and dialogue_ui.cue.is_connected(_on_cue):
+		dialogue_ui.cue.disconnect(_on_cue)
+	if not cue_after_dialogue.strip_edges().is_empty():
+		_on_cue(cue_after_dialogue)
+
+
+# =====================================================
+# CHARACTER ANIMATION CUES
+# =====================================================
+var _chain_ids := {}   # sprite -> id of its latest cue (newer cues cancel older chains)
+
+
+func _on_cue(text: String):
+	var res := _resolve_cue(text)
+	if res.has("error"):
+		push_warning("%s: cue {%s}: %s" % [name, text, res.error])
+		return
+	_play_chain(res.sprite, res.anims)
+
+
+## "Lady: turn > idle" -> { sprite, anims: ["turn", "idle"] } or { error }
+func _resolve_cue(text: String) -> Dictionary:
+	var actor_name := ""
+	var anims_text := text
+	var colon := text.find(":")
+	if colon != -1:
+		actor_name = text.left(colon).strip_edges()
+		anims_text = text.substr(colon + 1)
+	var sprite := _find_actor(actor_name)
+	if sprite == null:
+		if actor_name.is_empty():
+			return {"error": "no name given and there isn't exactly one actor in 'actors'"}
+		return {"error": "no actor called '%s' in 'actors'" % actor_name}
+	var anims: Array[String] = []
+	for a in anims_text.split(">"):
+		a = a.strip_edges()
+		if a.is_empty():
+			continue
+		if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(a):
+			return {"error": "'%s' has no animation '%s'" % [actor_name, a]}
+		anims.append(a)
+	if anims.is_empty():
+		return {"error": "no animation given"}
+	return {"sprite": sprite, "anims": anims}
+
+
+func _find_actor(actor_name: String) -> AnimatedSprite3D:
+	var valid := actors.filter(func(s): return is_instance_valid(s))
+	if actor_name.is_empty():
+		return valid[0] if valid.size() == 1 else null
+	for s: AnimatedSprite3D in valid:
+		if s.name.nocasecmp_to(actor_name) == 0 \
+				or s.get_parent().name.nocasecmp_to(actor_name) == 0:
+			return s
+	return null
+
+
+## Plays each animation once in turn; the last one keeps going.
+func _play_chain(sprite: AnimatedSprite3D, anims: Array[String]):
+	var my_id: int = _chain_ids.get(sprite, 0) + 1
+	_chain_ids[sprite] = my_id
+	for i in anims.size():
+		sprite.play(anims[i])
+		if i == anims.size() - 1:
+			return
+		# Wait for one full run (looping animations only send animation_looped)
+		var done := [false]
+		var on_done := func(): done[0] = true
+		sprite.animation_finished.connect(on_done)
+		sprite.animation_looped.connect(on_done)
+		while not done[0]:
+			await get_tree().process_frame
+			if not is_instance_valid(sprite) or _chain_ids.get(sprite) != my_id \
+					or sprite.animation != anims[i]:
+				break
+		if is_instance_valid(sprite):
+			sprite.animation_finished.disconnect(on_done)
+			sprite.animation_looped.disconnect(on_done)
+		if not done[0]:
+			return   # a newer cue (or something else) took over
+
+
+## Warn about typos in cues when the scene starts, not mid-dialogue.
+func _check_cues():
+	if action != Action.DIALOGUE or dialogue_ui == null \
+			or not dialogue_ui.has_method("parse_cues"):
+		return
+	var all: Array = []
+	for line in dialogue_lines:
+		for c in dialogue_ui.parse_cues(line).cues:
+			all.append(c[1])
+	if not cue_after_dialogue.strip_edges().is_empty():
+		all.append(cue_after_dialogue)
+	for text in all:
+		var res := _resolve_cue(text)
+		if res.has("error"):
+			push_warning("%s: cue {%s}: %s" % [name, text, res.error])
 
 
 func _change_scene():

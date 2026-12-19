@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://wonhcvjxrpbq"]
+
+[ext_resource type="Texture2D" uid="uid://bhscpw1ik8ybw" path="res://Assets/Snail/Snekce1/PipeBG/stone6.png" id="1_p44s8"]
+
+[node name="rock3" type="Sprite3D" unique_id=975915548]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, 0, 0)
+sorting_offset = 6.0
+texture = ExtResource("1_p44s8")

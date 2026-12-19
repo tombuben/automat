@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://10ty12d7dw10"]
+
+[ext_resource type="Shader" uid="uid://c42r6waoujhrg" path="res://Scenes/windSprite3D.gdshader" id="1_644ji"]
+[ext_resource type="Texture2D" uid="uid://l0fwil2ls2r3" path="res://Assets/Snail/Snekce1/PipeBG/plant1.png" id="2_b61y3"]
+[ext_resource type="Texture2D" uid="uid://c3x3xrnkts1vu" path="res://Assets/Snail/Snekce1/PipeBG/plant2.png" id="3_21som"]
+[ext_resource type="Texture2D" uid="uid://damldn1j4ckbp" path="res://Assets/Snail/Snekce1/PipeBG/plant3.png" id="4_7vsdm"]
+[ext_resource type="Texture2D" uid="uid://c6gygofqcv0p8" path="res://Assets/Snail/Snekce1/PipeBG/plant4.png" id="5_kg3ym"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7twsa"]
+render_priority = 0
+shader = ExtResource("1_644ji")
+shader_parameter/albedo_texture = ExtResource("2_b61y3")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iksh5"]
+render_priority = 0
+shader = ExtResource("1_644ji")
+shader_parameter/albedo_texture = ExtResource("3_21som")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1qe1f"]
+render_priority = 0
+shader = ExtResource("1_644ji")
+shader_parameter/albedo_texture = ExtResource("4_7vsdm")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_32wqb"]
+render_priority = 0
+shader = ExtResource("1_644ji")
+shader_parameter/albedo_texture = ExtResource("5_kg3ym")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
+
+[node name="plant1" type="Sprite3D" unique_id=1533111805]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_7twsa")
+texture = ExtResource("2_b61y3")
+
+[node name="plant2" type="Sprite3D" parent="." unique_id=444099138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1028633, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_iksh5")
+texture = ExtResource("3_21som")
+
+[node name="plant3" type="Sprite3D" parent="." unique_id=549258480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.817046, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_1qe1f")
+texture = ExtResource("4_7vsdm")
+
+[node name="plant4" type="Sprite3D" parent="." unique_id=2077772446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.119308, 0, 0)
+sorting_offset = 5.0
+material_override = SubResource("ShaderMaterial_32wqb")
+texture = ExtResource("5_kg3ym")

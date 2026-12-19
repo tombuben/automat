@@ -100,6 +100,7 @@
 [ext_resource type="Texture2D" uid="uid://cpv5rwexwvo2d" path="res://Assets/Snail/Snekce1/Bridge/CloseGrass5.png" id="84_qai4r"]
 [ext_resource type="Script" uid="uid://cqpeaxqy0a3oj" path="res://Scenes/SnailScenes/TrimeshCollision.gd" id="95_crlph"]
 [ext_resource type="Script" uid="uid://dw2pc8caq7wxj" path="res://Scenes/SnailScenes/audioZone.gd" id="99_58jgl"]
+[ext_resource type="Script" uid="uid://drvye1mi3iplo" path="res://Scenes/SnailScenes/sprite_layer_sorter.gd" id="99_lsort"]
 [ext_resource type="Script" uid="uid://c8mxobln55a5r" path="res://Scenes/SnailScenes/PlayerBlack.gd" id="101_hcvwp"]
 [ext_resource type="AudioStream" uid="uid://d0lsk7odtiwax" path="res://Assets/Audio/meadowAmbient.wav" id="106_dgbbk"]
 [ext_resource type="AudioStream" uid="uid://3hftsb15kitg" path="res://Assets/Audio/SpeakingSFX/new/printerVoice1.wav" id="109_xxvhv"]
@@ -1082,6 +1083,9 @@ render_target_update_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.1215, 1.8087862, 0)
 camera_controller = NodePath("../Camera/CameraController")
 
+[node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
+sorting_offset = 40.0
+
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=425454372]
 
 [node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1800172707 node_paths=PackedStringArray("camera_rig", "camera", "fade_manager")]
@@ -1343,13 +1347,13 @@ modulate = Color(0, 0, 0, 1)
 texture = ExtResource("7_s81e8")
 
 [node name="BG" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene5" unique_id=660072701]
-transform = Transform3D(0.787, 0, 0, 0, 0.758, 0, 0, 0, 0.758, -1.9063034, -2.271, -1)
-sorting_offset = -5.0
+transform = Transform3D(0.7593121, 0, 0, 0, 0.7313324, 0, 0, 0, 0.7313324, -1.8490759, -2.0987937, -0.05)
+sorting_offset = -5.95
 texture = ExtResource("6_x6ry3")
 
 [node name="BG4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene5" unique_id=982843178]
-transform = Transform3D(0.787, 0, 0, 0, 0.758, 0, 0, 0, 0.758, 7.390213, -2.282, -1)
-sorting_offset = -7.0
+transform = Transform3D(0.7593121, 0, 0, 0, 0.7313324, 0, 0, 0, 0.7313324, 7.120374, -2.1094067, -0.05)
+sorting_offset = -7.95
 flip_h = true
 texture = ExtResource("6_x6ry3")
 
@@ -1838,7 +1842,8 @@ sorting_offset = 34.0
 texture = ExtResource("9_5amrc")
 
 [node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene1" unique_id=332933317]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 10.543106, 0.09519458, 6.9178)
+transform = Transform3D(0.6191091, 0, 0, 0, 0.6191091, 0, 0, 0, 0.6191091, 7.578, -1.005202, 0.346)
+sorting_offset = 6.5718
 texture = ExtResource("9_lkkxc")
 
 [node name="plant1" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene1" unique_id=1376548316]
@@ -3063,21 +3068,21 @@ sorting_offset = 3.0
 texture = ExtResource("72_dgbbk")
 
 [node name="PlantBehingHouse" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene4/scene4Parent" unique_id=321083018]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 33.33026, -5.6468806, -9.896619)
-sorting_offset = -40.109
+transform = Transform3D(1.7264811, 0, 0, 0, 1.7264811, 0, 0, 0, 1.7264811, 31.330359, -4.5261073, 0.4845862)
+sorting_offset = -50.490204
 material_override = SubResource("ShaderMaterial_aue1g")
 texture = ExtResource("62_mkn7e")
 
 [node name="PlantBehingHouse4" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene4/scene4Parent" unique_id=1877371556]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 30.34507, -5.5957437, -8.881425)
-sorting_offset = -36.739
+transform = Transform3D(1.7485487, 0, 0, 0, 1.7485487, 0, 0, 0, 1.7485487, 28.881836, -4.5718236, 0.5345862)
+sorting_offset = -46.15501
 sorting_use_aabb_center = false
 material_override = SubResource("ShaderMaterial_f458t")
 texture = ExtResource("63_l84nq")
 
 [node name="PlantBehingHouse3" type="Sprite3D" parent="SubViewportContainer/SubViewport/Scenes/Scene4/scene4Parent" unique_id=516626835]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 44.016792, -7.2766914, -9.4161625)
-sorting_offset = -37.0
+transform = Transform3D(1.7368419, 0, 0, 0, 1.7368419, 0, 0, 0, 1.7368419, 40.686523, -5.983924, 0.5085862)
+sorting_offset = -46.924747
 material_override = SubResource("ShaderMaterial_f458t")
 texture = ExtResource("63_l84nq")
 
@@ -3590,5 +3595,8 @@ shape = SubResource("BoxShape3D_jftt8")
 
 [node name="PostackaVoice" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport" unique_id=1490742136]
 stream = ExtResource("109_xxvhv")
+
+[node name="SpriteLayerSorter" type="Node" parent="." unique_id=1873402552]
+script = ExtResource("99_lsort")
 
 [editable path="SubViewportContainer/SubViewport/Player"]

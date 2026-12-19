@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://mnsj5gekvc5j"]
+
+[ext_resource type="Shader" uid="uid://c42r6waoujhrg" path="res://Scenes/windSprite3D.gdshader" id="1_gqm1l"]
+[ext_resource type="Texture2D" uid="uid://csx3rswm2efy3" path="res://Assets/Snail/Snekce1/PipeBG/plant10.png" id="2_4icrd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwj7m"]
+render_priority = 0
+shader = ExtResource("1_gqm1l")
+shader_parameter/albedo_texture = ExtResource("2_4icrd")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[node name="plant6" type="Sprite3D" unique_id=1138049951]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0, 0, 0)
+sorting_offset = 4.0
+material_override = SubResource("ShaderMaterial_kwj7m")
+texture = ExtResource("2_4icrd")

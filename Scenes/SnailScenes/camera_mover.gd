@@ -95,7 +95,10 @@ func _process(delta):
 	# NORMAL MODE
 	# =====================================================
 	else:
-		var delta_x = target.global_position.x - camera_target_x
+		# Follow where the snail is drawn (smoothed between physics steps),
+		# not its raw physics position, so the camera doesn't step.
+		var target_pos := _target_position()
+		var delta_x = target_pos.x - camera_target_x
 		if abs(delta_x) > deadzone:
 			camera_target_x += delta_x - sign(delta_x) * deadzone
 		var direction := 0
@@ -114,13 +117,21 @@ func _process(delta):
 		look_ahead = look_result[0]
 		look_ahead_velocity = look_result[1]
 		global_position.x = lerp(global_position.x, camera_target_x + look_ahead, delta * x_follow_speed)
-		global_position.y = lerp(global_position.y, target.global_position.y, delta * 2.0)
+		global_position.y = lerp(global_position.y, target_pos.y, delta * 2.0)
+
+
+func _target_position() -> Vector3:
+	if target.has_method("get_smoothed_position"):
+		return target.get_smoothed_position()
+	return target.global_position
 # =====================================================
 # SNAP
 # =====================================================
 func snap_to_player():
 	if target == null:
 		return
+	if target.has_method("_reset_smoothing"):
+		target._reset_smoothing()   # it just teleported: don't slide there
 	global_position.x = target.global_position.x
 	global_position.y = target.global_position.y
 	camera_target_x = target.global_position.x

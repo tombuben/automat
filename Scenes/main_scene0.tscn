@@ -79,7 +79,7 @@
 [ext_resource type="Texture2D" uid="uid://by61yeoyscynv" path="res://Assets/concepts/symbols/symbol6.png" id="94_vuse5"]
 [ext_resource type="AudioStream" uid="uid://dacpgextvb70l" path="res://Assets/Audio/Ambience/officeAmbience.wav" id="108_6w012"]
 [ext_resource type="PackedScene" uid="uid://bu3we1qkfk8u7" path="res://Prefabs/Automat/automat.tscn" id="automat_prefab"]
-[ext_resource type="PackedScene" path="res://Prefabs/Automat/automat_view.tscn" id="automat_view_prefab"]
+[ext_resource type="PackedScene" uid="uid://kmn6mmx4ksds" path="res://Prefabs/Automat/automat_view.tscn" id="automat_view_prefab"]
 [ext_resource type="PackedScene" path="res://Prefabs/Automat/dialogue_preview.tscn" id="dialogue_preview_prefab"]
 [ext_resource type="PackedScene" path="res://Prefabs/drag_ghost.tscn" id="drag_ghost_prefab"]
 [ext_resource type="PackedScene" uid="uid://dktgxr8kfyyo4" path="res://Prefabs/shooting_hands.tscn" id="shooting_hands_prefab"]
@@ -1648,6 +1648,8 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Left viewport" parent="UI Control" unique_id=35627735 instance=ExtResource("automat_view_prefab")]
+layout_mode = 0
+anchors_preset = 0
 
 [node name="Right viewport" type="SubViewportContainer" parent="UI Control" unique_id=1904352335]
 clip_children = 2

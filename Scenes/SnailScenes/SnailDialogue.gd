@@ -16,8 +16,17 @@ extends CanvasLayer
 ## keeping the Background's centre where you put it (see `pivot`).
 ##
 ## Usage:  $TextBox.start(["Hey.", "It's [wave]cold[/wave] out tonight."])
+##
+## Cues: anything in {curly braces} is cut out of the text and sent as the
+## `cue` signal at the moment the typing reaches that spot, e.g.
+##   "{Lady: read} Here is the poem:"       -> fires as the line opens
+##   "Oh hello! {Lady: turn > idle} Thanks." -> fires after "Oh hello!" is typed
+##   "{Lady: read}"                          -> a line with only cues: fires, no box
+## SnailDialogueTrigger turns cues into character animations.
 
 signal dialogue_finished
+## A {cue} in the text was reached. `text` is what was inside the braces.
+signal cue(text: String)
 
 @export_group("Nodes")
 @export var box: Control
@@ -82,6 +91,11 @@ var _time := 0.0
 var _pop := 1.0
 var _size_tween: Tween
 
+# Cues of the current line: [visible_char_pos, cue_text], in order
+var _cues: Array = []
+var _cue_i := 0
+var _bbcode_re := RegEx.create_from_string("\\[/?[a-zA-Z_][^\\]]*\\]")
+
 
 func _ready():
 	if box == null or text_label == null:
@@ -141,12 +155,23 @@ func start(dialogue_lines: Array, _unused_a = null, _unused_b = null):
 # NEXT LINE
 # =====================================================
 func _show_next_line():
-	if index >= lines.size():
-		end()
-		return
-	text_label.text = lines[index]
-	index += 1
+	var parsed: Dictionary
+	while true:
+		if index >= lines.size():
+			end()
+			return
+		parsed = parse_cues(lines[index])
+		index += 1
+		if not parsed.text.is_empty():
+			break
+		# Cue-only line: fire it and go straight on to the next line
+		for c in parsed.cues:
+			cue.emit(c[1])
+	_cues = parsed.cues
+	_cue_i = 0
+	text_label.text = parsed.text
 	text_label.visible_characters = 0
+	_fire_cues_up_to(0)
 	if continue_arrow:
 		continue_arrow.hide()
 	_line_id += 1
@@ -219,12 +244,50 @@ func _type_text(my_id: int):
 			if _has_voiced_char(plain, revealed, target):
 				_blip()
 			revealed = target
+			_fire_cues_up_to(revealed)
 		await get_tree().process_frame
 	if my_id == _line_id:
 		typing = false
 		text_label.visible_characters = -1
+		_fire_cues_up_to(1 << 30)   # skipped ahead -> fire whatever is left
 		if continue_arrow:
 			continue_arrow.show()
+
+
+# =====================================================
+# CUES  {like this}
+# =====================================================
+## Splits a raw line into the text to show and its {cues}.
+## Returns { "text": String, "cues": [[visible_char_pos, cue_text], ...] }
+func parse_cues(raw: String) -> Dictionary:
+	var clean := ""
+	var cues: Array = []
+	var i := 0
+	while i < raw.length():
+		if raw[i] == "{":
+			var close := raw.find("}", i)
+			if close != -1:
+				cues.append([_visible_len(clean), raw.substr(i + 1, close - i - 1).strip_edges()])
+				i = close + 1
+				# Don't leave a leading / double space where the cue was
+				if clean.is_empty() or clean.right(1) in [" ", "\n", "\t"]:
+					while i < raw.length() and raw[i] in [" ", "\n", "\t"]:
+						i += 1
+				continue
+		clean += raw[i]
+		i += 1
+	return {"text": clean.strip_edges(false, true), "cues": cues}
+
+
+func _visible_len(bbcode_text: String) -> int:
+	return _bbcode_re.sub(bbcode_text, "", true).length()
+
+
+func _fire_cues_up_to(revealed: int):
+	while _cue_i < _cues.size() and _cues[_cue_i][0] <= revealed:
+		var text: String = _cues[_cue_i][1]
+		_cue_i += 1
+		cue.emit(text)
 
 
 func _has_voiced_char(plain: String, from: int, to: int) -> bool:
