@@ -493,6 +493,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Left viewport" parent="UI Control" unique_id=1241149725 instance=ExtResource("automat_view_prefab")]
+layout_mode = 1
 
 [node name="Right viewport" type="SubViewportContainer" parent="UI Control" unique_id=77819120]
 clip_children = 2

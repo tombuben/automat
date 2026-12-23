@@ -15,6 +15,9 @@ extends CharacterBody3D
 var auto_move_x: float = NAN
 var is_auto_walking := false
 var can_move := true
+## While true the sprite's animation is left alone (no idle/run/stop),
+## so a cutscene or dialogue can play its own animation on the snail.
+var animation_locked := false
 var facing := 1.0
 var _sprite_base_scale := Vector3.ONE
 
@@ -317,11 +320,28 @@ const ANIM_MOVE_THRESHOLD := 0.05
 var _was_moving := false
 var _playing_stop := false
 func _on_sprite_animation_finished():
+	if animation_locked:
+		return
 	if sprite.animation == "stop":
 		_playing_stop = false
 		sprite.play("idle")
+## Play an animation on the snail and keep it there until unlock_animation().
+func play_locked_animation(anim: String):
+	animation_locked = true
+	_playing_stop = false
+	_was_moving = false
+	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation(anim):
+		sprite.play(anim)
+	else:
+		push_warning("Player has no animation '%s'." % anim)
+
+
+func unlock_animation():
+	animation_locked = false
+
+
 func _update_animation():
-	if not sprite:
+	if not sprite or animation_locked:
 		return
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	var moving := horizontal_speed > ANIM_MOVE_THRESHOLD

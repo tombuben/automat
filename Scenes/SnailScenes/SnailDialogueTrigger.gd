@@ -9,6 +9,12 @@ extends Area3D
 ## Action
 ##   Dialogue   : shows dialogue_lines in the TextBox.
 ##   Next Scene : fades out and loads target_scene.
+##   Dialogue Then Next Scene : shows the dialogue; when it closes the snail
+##              stays frozen, the screen fades to black and target_scene loads
+##              (and fades back in). No second click needed.
+##
+## Snail animation: set player_animation to give the frozen snail its own
+## animation, or switch it from a line with a cue: {Player: shiver}.
 ##
 ## On Click: the snail first walks to the spot under the button (or walk_target),
 ## pauses for pause_before_action, then the action starts. Clicking somewhere
@@ -21,7 +27,7 @@ signal interaction_started
 signal dialogue_done
 
 enum StartMode { ON_ENTER, ON_CLICK }
-enum Action { DIALOGUE, NEXT_SCENE }
+enum Action { DIALOGUE, NEXT_SCENE, DIALOGUE_THEN_NEXT_SCENE }
 
 @export var start_mode: StartMode = StartMode.ON_ENTER
 @export var action: Action = Action.DIALOGUE
@@ -31,6 +37,10 @@ enum Action { DIALOGUE, NEXT_SCENE }
 @export var one_shot := true
 ## Stop the snail from walking while the dialogue / scene change runs.
 @export var freeze_player := true
+## Animation the frozen snail plays instead of idle (e.g. "scared").
+## Empty = its normal idle. Needs freeze_player. It can also be switched
+## mid-dialogue with a cue: {Player: scared}.
+@export var player_animation := ""
 
 @export_group("Dialogue")
 @export var dialogue_ui: CanvasLayer
@@ -47,7 +57,16 @@ enum Action { DIALOGUE, NEXT_SCENE }
 
 @export_group("Next Scene")
 @export_file("*.tscn") var target_scene: String
+## Optional. If empty, the trigger fades to black on its own (times below).
 @export var fade_manager: CanvasLayer
+## Dialogue Then Next Scene: seconds to hold on the frozen snail after the
+## box closes, before the fade starts.
+@export var hold_before_fade := 0.6
+## Built-in fade (used when no fade_manager is set).
+@export var fade_out_time := 1.5
+## Built-in fade: how long the new scene takes to fade in from black.
+## 0 = it just appears.
+@export var fade_in_time := 1.0
 
 @export_group("Button (On Click)")
 ## The clickable icon. Place it in the scene where it should float.
@@ -280,6 +299,9 @@ func _interact(body: Node = null):
 		body = _player_inside
 	if freeze_player and body and "can_move" in body:
 		body.can_move = false
+		if not player_animation.strip_edges().is_empty() \
+				and body.has_method("play_locked_animation"):
+			body.play_locked_animation(player_animation.strip_edges())
 
 	match action:
 		Action.DIALOGUE:
@@ -287,10 +309,18 @@ func _interact(body: Node = null):
 		Action.NEXT_SCENE:
 			await _change_scene()
 			return
+		Action.DIALOGUE_THEN_NEXT_SCENE:
+			await _run_dialogue()
+			if hold_before_fade > 0.0:
+				await get_tree().create_timer(hold_before_fade).timeout
+			await _change_scene()
+			return
 
 	# Wait one physics frame so the click that closed the box
 	# can't also be read as a "walk here" click.
 	await get_tree().physics_frame
+	if is_instance_valid(body) and body.has_method("unlock_animation"):
+		body.unlock_animation()
 	if freeze_player and is_instance_valid(body) and "can_move" in body:
 		body.can_move = true
 	busy = false
@@ -362,7 +392,28 @@ func _resolve_cue(text: String) -> Dictionary:
 	return {"sprite": sprite, "anims": anims}
 
 
+const PLAYER_NAMES := ["player", "snail"]
+
+
+func _player_body() -> Node:
+	if player:
+		return player
+	if _player_inside:
+		return _player_inside
+	return get_tree().get_first_node_in_group("player")
+
+
+func _player_sprite() -> AnimatedSprite3D:
+	var body := _player_body()
+	if body and "sprite" in body and body.sprite is AnimatedSprite3D:
+		return body.sprite
+	return null
+
+
 func _find_actor(actor_name: String) -> AnimatedSprite3D:
+	# {Player: anim} / {Snail: anim} -> the snail itself, no need to list it
+	if actor_name.to_lower() in PLAYER_NAMES:
+		return _player_sprite()
 	var valid := actors.filter(func(s): return is_instance_valid(s))
 	if actor_name.is_empty():
 		return valid[0] if valid.size() == 1 else null
@@ -377,6 +428,12 @@ func _find_actor(actor_name: String) -> AnimatedSprite3D:
 func _play_chain(sprite: AnimatedSprite3D, anims: Array[String]):
 	var my_id: int = _chain_ids.get(sprite, 0) + 1
 	_chain_ids[sprite] = my_id
+	# The snail picks its own idle/run animation every frame; lock it so
+	# the cue's animation stays (unlocked again when the snail is unfrozen).
+	if sprite == _player_sprite():
+		var body := _player_body()
+		if body and "animation_locked" in body:
+			body.animation_locked = true
 	for i in anims.size():
 		sprite.play(anims[i])
 		if i == anims.size() - 1:
@@ -400,7 +457,7 @@ func _play_chain(sprite: AnimatedSprite3D, anims: Array[String]):
 
 ## Warn about typos in cues when the scene starts, not mid-dialogue.
 func _check_cues():
-	if action != Action.DIALOGUE or dialogue_ui == null \
+	if action == Action.NEXT_SCENE or dialogue_ui == null \
 			or not dialogue_ui.has_method("parse_cues"):
 		return
 	var all: Array = []
@@ -422,4 +479,33 @@ func _change_scene():
 		return
 	if fade_manager:
 		await fade_manager.fade_out()
+		get_tree().change_scene_to_file(target_scene)
+		return
+
+	# Built-in fade: a black overlay on the root window, so it survives the
+	# scene change and can fade the new scene in afterwards.
+	var overlay := CanvasLayer.new()
+	overlay.layer = 128
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.modulate.a = 0.0
+	black.mouse_filter = Control.MOUSE_FILTER_STOP   # no clicks while fading
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(black)
+	get_tree().root.add_child(overlay)
+
+	if fade_out_time > 0.0:
+		var t_out := overlay.create_tween()
+		t_out.tween_property(black, "modulate:a", 1.0, fade_out_time)
+		await t_out.finished
+	black.modulate.a = 1.0
+
+	# This trigger is freed with the old scene, so the fade-in runs on the
+	# overlay itself and starts once the new scene is in the tree.
+	var t_in := overlay.create_tween()
+	t_in.pause()
+	t_in.tween_interval(0.1)
+	t_in.tween_property(black, "modulate:a", 0.0, maxf(fade_in_time, 0.0))
+	t_in.tween_callback(overlay.queue_free)
+	get_tree().scene_changed.connect(t_in.play, CONNECT_ONE_SHOT)
 	get_tree().change_scene_to_file(target_scene)

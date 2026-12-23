@@ -25,6 +25,8 @@ extends CanvasLayer
 ## SnailDialogueTrigger turns cues into character animations.
 
 signal dialogue_finished
+## A new line has appeared in the box. `line_index` is its number in the list (first = 0).
+signal line_started(line_index: int)
 ## A {cue} in the text was reached. `text` is what was inside the braces.
 signal cue(text: String)
 
@@ -176,6 +178,7 @@ func _show_next_line():
 		continue_arrow.hide()
 	_line_id += 1
 	_fit_to_text()
+	line_started.emit(index - 1)
 	await _type_text(_line_id)
 
 
