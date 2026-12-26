@@ -23,6 +23,10 @@ extends CanvasLayer
 ##   "Oh hello! {Lady: turn > idle} Thanks." -> fires after "Oh hello!" is typed
 ##   "{Lady: read}"                          -> a line with only cues: fires, no box
 ## SnailDialogueTrigger turns cues into character animations.
+##
+## Interludes: play_interlude() lets something else take the screen between two
+## lines (e.g. handing over the letter). The box closes, the interlude runs, and
+## the next line opens the box again.
 
 signal dialogue_finished
 ## A new line has appeared in the box. `line_index` is its number in the list (first = 0).
@@ -92,6 +96,10 @@ var _line_id := 0
 var _time := 0.0
 var _pop := 1.0
 var _size_tween: Tween
+var _pop_tween: Tween
+var _box_open := false
+var _interlude := Callable()   # waiting to run before the next line
+var _in_interlude := false
 
 # Cues of the current line: [visible_char_pos, cue_text], in order
 var _cues: Array = []
@@ -146,19 +154,60 @@ func start(dialogue_lines: Array, _unused_a = null, _unused_b = null):
 	lines.assign(dialogue_lines)
 	index = 0
 	active = true
+	_show_next_line()
+
+
+func _open_box():
+	_box_open = true
 	_pop = open_from_scale
 	show()
-	create_tween().set_trans(open_trans).set_ease(open_ease) \
-		.tween_property(self, "_pop", 1.0, open_time)
-	_show_next_line()
+	_tween_pop(1.0, open_time, open_trans, open_ease)
+
+
+## Awaitable: returns when the box has shrunk away.
+func _close_box():
+	_box_open = false
+	_tween_pop(0.0, close_time, close_trans, close_ease)
+	await _pop_tween.finished
+
+
+func _tween_pop(to: float, time: float, trans: Tween.TransitionType, ease_type: Tween.EaseType):
+	if _pop_tween:
+		_pop_tween.kill()
+	_pop_tween = create_tween().set_trans(trans).set_ease(ease_type)
+	_pop_tween.tween_property(self, "_pop", to, time)
+
+
+# =====================================================
+# INTERLUDE
+# =====================================================
+## Runs `what` (awaited) before the next line, with the box closed meanwhile.
+## Call it from a cue: on a line of its own it runs right there, inside a
+## line of text it runs once the player clicks past that line.
+func play_interlude(what: Callable):
+	_interlude = what
+
+
+func _run_interlude():
+	var what := _interlude
+	_interlude = Callable()
+	_in_interlude = true
+	if _box_open:
+		await _close_box()
+		hide()
+	await what.call()
+	_in_interlude = false
 
 
 # =====================================================
 # NEXT LINE
 # =====================================================
 func _show_next_line():
+	_fire_cues_up_to(1 << 30)   # a very fast double click can get here first
 	var parsed: Dictionary
 	while true:
+		if _interlude.is_valid():
+			await _run_interlude()
 		if index >= lines.size():
 			end()
 			return
@@ -169,6 +218,8 @@ func _show_next_line():
 		# Cue-only line: fire it and go straight on to the next line
 		for c in parsed.cues:
 			cue.emit(c[1])
+	if not _box_open:
+		_open_box()
 	_cues = parsed.cues
 	_cue_i = 0
 	text_label.text = parsed.text
@@ -313,7 +364,7 @@ func _blip():
 # INPUT (Space/Enter + left/right mouse)
 # =====================================================
 func _input(event):
-	if not active:
+	if not active or _in_interlude:
 		return
 	var pressed: bool = event.is_action_pressed("ui_accept") or (
 		event is InputEventMouseButton and event.pressed
@@ -350,9 +401,7 @@ func end():
 	typing = false
 	_line_id += 1
 	index = 0
-	var t := create_tween().set_trans(close_trans).set_ease(close_ease)
-	t.tween_property(self, "_pop", 0.0, close_time)
-	await t.finished
+	await _close_box()
 	if not active:
 		hide()
 	dialogue_finished.emit()

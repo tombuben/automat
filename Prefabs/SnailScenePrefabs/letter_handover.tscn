@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/SnailScenes/letter_handover.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Snail/SnailShellUI.png" id="2_shell"]
+[ext_resource type="Texture2D" path="res://Assets/Snail/LadyHands.png" id="3_hands"]
+[ext_resource type="Texture2D" path="res://Assets/Snail/Snekce1/PostOfficeBack/letter1.png" id="4_letter"]
+
+[node name="LetterHandover" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4)
+
+[node name="DarkSide" type="ColorRect" parent="."]
+anchors_preset = -1
+anchor_right = 0.443
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Edge" type="ColorRect" parent="DarkSide"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="ShellSpot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 0.225
+anchor_top = 0.54
+anchor_right = 0.225
+anchor_bottom = 0.54
+mouse_filter = 2
+
+[node name="Shell" type="Sprite2D" parent="ShellSpot"]
+position = Vector2(-7, -13)
+scale = Vector2(0.406, 0.406)
+texture = ExtResource("2_shell")
+
+[node name="LetterSpot" type="Marker2D" parent="ShellSpot"]
+position = Vector2(-3, 8)
+
+[node name="HandsSpot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = -1
+anchor_left = 0.732
+anchor_top = 1.0
+anchor_right = 0.732
+anchor_bottom = 1.0
+offset_top = -242.0
+offset_bottom = -242.0
+mouse_filter = 2
+
+[node name="LeftHand" type="Sprite2D" parent="HandsSpot"]
+position = Vector2(-235, 76)
+scale = Vector2(1.434, 1.434)
+texture = ExtResource("3_hands")
+region_enabled = true
+region_rect = Rect2(60, 100, 250, 364)
+
+[node name="RightHand" type="Sprite2D" parent="HandsSpot"]
+position = Vector2(234, 76)
+scale = Vector2(1.434, 1.434)
+texture = ExtResource("3_hands")
+region_enabled = true
+region_rect = Rect2(387, 100, 250, 364)
+
+[node name="GivenSpot" type="Marker2D" parent="HandsSpot"]
+position = Vector2(0, -10)
+
+[node name="Letter" type="Sprite2D" parent="."]
+rotation = -0.3
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_letter")

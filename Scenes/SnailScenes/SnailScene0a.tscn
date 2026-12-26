@@ -42,6 +42,8 @@
 [ext_resource type="Material" uid="uid://c3ekxbf7k4sdl" path="res://Materials/materials/Vignette.tres" id="42_2evxk"]
 [ext_resource type="Script" uid="uid://bwfd10g6w1eij" path="res://Scenes/SnailScenes/clock_hands.gd" id="42_clock"]
 [ext_resource type="Script" uid="uid://bc1gm6n6m7g4m" path="res://Scenes/SnailScenes/monitor_countdown.gd" id="43_count"]
+[ext_resource type="Script" path="res://Scenes/SnailScenes/dialogue_zoom.gd" id="44_dzoom"]
+[ext_resource type="Script" uid="uid://dyibrbve8wim1" path="res://Scenes/SnailScenes/FadeManager.gd" id="45_fade"]
 
 [sub_resource type="Environment" id="Environment_i46od"]
 background_energy_multiplier = 0.0
@@ -111,6 +113,44 @@ animations = [{
 "name": &"default",
 "speed": 15.0
 }]
+
+[sub_resource type="Animation" id="Animation_fadein"]
+resource_name = "fade_in"
+length = 2.02
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade_manager/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fadeout"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fade_manager/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fade"]
+_data = {
+&"fade_in": SubResource("Animation_fadein"),
+&"fade_out": SubResource("Animation_fadeout")
+}
 
 [node name="SnailScene0" type="Node3D" unique_id=729846256]
 
@@ -239,10 +279,11 @@ sorting_offset = 40.0
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1845193629]
 
-[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1354295167 node_paths=PackedStringArray("camera_rig", "camera")]
+[node name="CameraController" type="Node3D" parent="SubViewportContainer/SubViewport/Camera" unique_id=1354295167 node_paths=PackedStringArray("camera_rig", "camera", "start_zone")]
 script = ExtResource("8_18s8w")
 camera_rig = NodePath("CameraRig")
 camera = NodePath("CameraRig/Camera3D")
+start_zone = NodePath("../../CameraZones/CameraZone0")
 follow_time = 1.664
 look_ahead_distance = 0.5
 look_ahead_time = 0.3
@@ -256,6 +297,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19840348, 3.0894775)
 doppler_tracking = 1
 fov = 50.0
 size = 2.523
+
+[node name="DialogueZoom" type="Node" parent="SubViewportContainer/SubViewport/Camera" unique_id=1530772941 node_paths=PackedStringArray("dialogue_ui")]
+script = ExtResource("44_dzoom")
+dialogue_ui = NodePath("../../TextBoxes")
 
 [node name="CameraZones" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=765966142]
 
@@ -272,7 +317,7 @@ shape = SubResource("BoxShape3D_wt4g0")
 debug_color = Color(0, 11.578043, 13.506168, 1)
 
 [node name="CameraTarget" type="Node3D" parent="SubViewportContainer/SubViewport/CameraZones/CameraZone0" unique_id=553460072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56663775, 0.0371809, 34.184242)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56663775, 0.0371809, 23.547895)
 
 [node name="GroundCollider" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=841863312]
 
@@ -606,5 +651,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="fade_manager" type="CanvasLayer" parent="." unique_id=1874410263]
+script = ExtResource("45_fade")
+
+[node name="ColorRect" type="ColorRect" parent="fade_manager" unique_id=1402957718]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fade_manager" unique_id=668120394]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_fade")
+autoplay = &"fade_in"
 
 [editable path="SubViewportContainer/SubViewport/Player"]

@@ -5,6 +5,9 @@ extends Node3D
 @export var camera: Camera3D
 ## Optional. If empty, the node in the "fade_manager" group is used.
 @export var fade_manager: CanvasLayer
+## Optional. The camera zone the snail starts in. The scene then opens already in
+## that zone's framing instead of moving there during the first second.
+@export var start_zone: Area3D
 @export var follow_time := 0.25
 @export var look_ahead_distance := 1.5
 @export var look_ahead_time := 0.2
@@ -76,6 +79,22 @@ func _ready():
 	if camera_rig:
 		default_rig_z = camera_rig.position.z
 		target_rig_z = default_rig_z
+	if start_zone:
+		_start_in_zone(start_zone)
+
+
+## Puts the camera straight into a zone's framing, without a transition.
+func _start_in_zone(zone):
+	apply_camera_zone(zone)
+	if current_zone != zone:
+		return   # the zone has no camera_target; already warned about
+	rig_tween.kill()
+	fov_tween.kill()
+	camera_rig.position.z = target_rig_z
+	camera.fov = target_fov
+	if zone.lock_camera_position:
+		global_position.x = zone.camera_target.global_position.x
+		global_position.y = zone.camera_target.global_position.y
 # =====================================================
 # PROCESS
 # =====================================================
@@ -227,14 +246,16 @@ func _tween_rig_and_fov(rig_z: float, fov: float):
 ## 1.4 = 40% more, 1.0 = back to normal, 0.8 = closer.
 ## Lasts until the snail walks into another camera zone.
 ## The bottom edge of the picture stays where it is, so zooming out adds sky
-## and scenery instead of the black under the ground.
-func cinematic_zoom(amount: float, time: float):
+## and scenery instead of the black under the ground. Pass keep_bottom = false
+## to zoom around the middle of the picture instead.
+func cinematic_zoom(amount: float, time: float, keep_bottom := true,
+		trans := Tween.TRANS_SINE, ease_type := Tween.EASE_IN_OUT):
 	if camera == null or amount <= 0.0:
 		return
 	var half := tan(deg_to_rad(target_fov) * 0.5)
 	var fov := rad_to_deg(2.0 * atan(half * amount))
 	# Rise by as much as the bottom edge would drop (sprites stand around z = 0)
-	var rise := half * (amount - 1.0) * camera.global_position.z
+	var rise := half * (amount - 1.0) * camera.global_position.z if keep_bottom else 0.0
 	if fov_tween:
 		fov_tween.kill()
 	if time <= 0.0:
@@ -242,7 +263,7 @@ func cinematic_zoom(amount: float, time: float):
 		camera.v_offset = rise
 		return
 	fov_tween = create_tween().set_parallel() \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		.set_trans(trans).set_ease(ease_type)
 	fov_tween.tween_property(camera, "fov", fov, time)
 	fov_tween.tween_property(camera, "v_offset", rise, time)
 # =====================================================

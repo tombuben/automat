@@ -1,5 +1,6 @@
 extends CharacterBody3D
 @export var speed := 4.0
+@export var double_click_speed_multiplier := 1.4 # speed is multiplied by this after double-clicking the ground
 @export var acceleration := 8.0
 @export var deceleration := 12.0
 @export var gravity := 20.0
@@ -14,6 +15,7 @@ extends CharacterBody3D
 @onready var click_to_move: ClickToMove = $ClickToMove # see click_to_move.gd
 var auto_move_x: float = NAN
 var is_auto_walking := false
+var _is_fast_walk := false # current walk was started by a double click
 var can_move := true
 ## While true the sprite's animation is left alone (no idle/run/stop),
 ## so a cutscene or dialogue can play its own animation on the snail.
@@ -96,9 +98,14 @@ func _process(_delta):
 # Click detection, raycasting, the cursor, and the ground marker all live
 # in ClickToMove (a child node — see click_to_move.gd). This script only
 # reacts to the target it emits and owns the actual walking toward it.
-func _on_move_requested(target_x: float, _hit_position: Vector3):
+func _on_move_requested(target_x: float, _hit_position: Vector3, is_double_click: bool):
 	auto_move_x = target_x
 	is_auto_walking = true
+	_is_fast_walk = is_double_click
+
+
+func _get_move_speed() -> float:
+	return speed * double_click_speed_multiplier if _is_fast_walk else speed
 # =====================================================
 # SURFACE MODE
 # =====================================================
@@ -115,6 +122,7 @@ func _physics_process(delta):
 	if not can_move:
 		velocity = Vector3.ZERO
 		is_auto_walking = false
+		_is_fast_walk = false
 		auto_move_x = NAN
 		_update_animation()
 		move_and_slide()
@@ -152,6 +160,9 @@ func _physics_process(delta):
 			# ease_t gets, so facing/direction stay correct throughout.
 			var ease_t: float = smoothstep(0.0, arrival_radius, abs_distance)
 			input_x = sign(distance) * ease_t
+	# Walk ended (arrived, or stopped by a dialogue): back to normal speed
+	if not is_auto_walking:
+		_is_fast_walk = false
 	if input_x != 0:
 		facing = sign(input_x)
 	# =====================================================
@@ -193,7 +204,7 @@ func _process_floor_mode(delta: float, input_x: float):
 	var surface_right := Vector3.RIGHT
 	if is_on_floor() and floor_normal != Vector3.UP:
 		surface_right = floor_normal.cross(Vector3.BACK).normalized()
-	var target_speed := input_x * speed
+	var target_speed := input_x * _get_move_speed()
 	var current_speed := velocity.dot(surface_right)
 	if input_x != 0.0:
 		var new_speed := move_toward(current_speed, target_speed, acceleration * delta)
@@ -230,7 +241,7 @@ func _process_wall_mode(delta: float, input_x: float):
 	# Vertical movement along the wall
 	var current_vert := velocity.y
 	if input_vertical != 0.0:
-		velocity.y = move_toward(current_vert, input_vertical * speed, acceleration * delta)
+		velocity.y = move_toward(current_vert, input_vertical * _get_move_speed(), acceleration * delta)
 	else:
 		velocity.y = move_toward(current_vert, 0.0, deceleration * delta)
 	# Smooth normal toward wall normal for sprite tilt

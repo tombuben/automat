@@ -53,10 +53,15 @@ enum Action { DIALOGUE, NEXT_SCENE, DIALOGUE_THEN_NEXT_SCENE }
 ## The camera can be cued too:
 ##   {Camera: zoom 1.4 over 25}  -> slowly show 40% more, taking 25 seconds
 ##   {Camera: zoom 1 over 4}     -> back to the normal framing in 4 seconds
+## And the letter can be handed over (needs letter_handover below):
+##   {Give: letter}  -> the box closes, the player drags the letter into the
+##                      character's hands, then the next line continues
 @export var actors: Array[AnimatedSprite3D] = []
 @export_multiline var dialogue_lines: Array[String] = []
 ## Played when the dialogue box closes, same format as a cue: "Lady: idle".
 @export var cue_after_dialogue := ""
+## The LetterHandover close-up opened by the cue {Give: letter}.
+@export var letter_handover: CanvasLayer
 
 @export_group("Next Scene")
 @export_file("*.tscn") var target_scene: String
@@ -371,11 +376,16 @@ func _on_cue(text: String):
 		if cam and cam.has_method("cinematic_zoom"):
 			cam.cinematic_zoom(res.zoom, res.time)
 		return
+	if res.has("give"):
+		if dialogue_ui.active:
+			dialogue_ui.play_interlude(letter_handover.play)
+		return
 	_play_chain(res.sprite, res.anims)
 
 
 ## "Lady: turn > idle" -> { sprite, anims: ["turn", "idle"] } or { error }
 ## "Camera: zoom 1.4 over 25" -> { zoom: 1.4, time: 25.0 } or { error }
+## "Give: letter" -> { give: "letter" } or { error }
 func _resolve_cue(text: String) -> Dictionary:
 	var actor_name := ""
 	var anims_text := text
@@ -385,6 +395,12 @@ func _resolve_cue(text: String) -> Dictionary:
 		anims_text = text.substr(colon + 1)
 	if actor_name.to_lower() == "camera":
 		return _parse_camera_cue(anims_text)
+	if actor_name.to_lower() == "give":
+		if anims_text.strip_edges().to_lower() != "letter":
+			return {"error": "only {Give: letter} exists"}
+		if letter_handover == null:
+			return {"error": "assign 'letter_handover' in the Inspector"}
+		return {"give": "letter"}
 	var sprite := _find_actor(actor_name)
 	if sprite == null:
 		if actor_name.is_empty():

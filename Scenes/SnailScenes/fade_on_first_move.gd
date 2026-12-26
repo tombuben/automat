@@ -11,6 +11,7 @@ extends Label3D
 
 var _walking := false
 var _start_x := 0.0
+var _tween: Tween
 
 
 func _physics_process(_delta):
@@ -28,8 +29,18 @@ func _physics_process(_delta):
 		_fade_out()
 
 
+## Fades the hint in (used by snail_intro.gd).
+func appear(time: float):
+	modulate.a = 0.0
+	show()
+	_tween = create_tween()
+	_tween.tween_property(self, "modulate:a", 1.0, time)
+
+
 func _fade_out():
 	set_physics_process(false)
+	if _tween:
+		_tween.kill()   # still fading in
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	t.tween_property(self, "modulate:a", 0.0, fade_time)
 	t.tween_property(self, "outline_modulate:a", 0.0, fade_time)

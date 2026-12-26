@@ -21,7 +21,8 @@ extends Node3D
 # Usage: add as a child of the moving body. Connect to `move_requested`.
 # Each physics frame, set `enabled` to whether input should be accepted
 # and, whenever the body is grounded, set `last_floor_y` to its Y.
-signal move_requested(target_x: float, hit_position: Vector3)
+# is_double_click is true for the second click of a double click.
+signal move_requested(target_x: float, hit_position: Vector3, is_double_click: bool)
 @export var click_marker_scene: PackedScene # optional: assign a "walk here" marker scene in the inspector
 @export var custom_cursor: Texture2D # optional: assign a small cursor image in the inspector
 @export var custom_hover_cursor: Texture2D # optional: shown over clickable things (anything that sets the pointing-hand cursor shape)
@@ -61,13 +62,13 @@ func _unhandled_input(event):
 	if not enabled:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_handle_click(event.position)
+		_handle_click(event.position, event.double_click)
 # Call this when the owning body considers the walk target reached, to
 # hide the marker.
 func clear_marker():
 	if _click_marker:
 		_click_marker.hide_marker()
-func _handle_click(screen_pos: Vector2):
+func _handle_click(screen_pos: Vector2, is_double_click := false):
 	if not _camera:
 		_camera = get_viewport().get_camera_3d()
 	if not _camera:
@@ -80,7 +81,7 @@ func _handle_click(screen_pos: Vector2):
 	var hit_pos_v: Vector3 = hit_pos
 	if _click_marker:
 		_click_marker.show_at(hit_pos_v)
-	move_requested.emit(hit_pos_v.x, hit_pos_v)
+	move_requested.emit(hit_pos_v.x, hit_pos_v, is_double_click)
 func _raycast_screen_to_world(screen_pos: Vector2) -> Variant:
 	var space := get_world_3d().direct_space_state
 	var ray_origin := _camera.project_ray_origin(screen_pos)
