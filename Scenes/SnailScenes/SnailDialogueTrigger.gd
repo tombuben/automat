@@ -50,6 +50,9 @@ enum Action { DIALOGUE, NEXT_SCENE, DIALOGUE_THEN_NEXT_SCENE }
 ##   Oh hello! {Lady: turn > idle} Hi.   -> mid-line; "turn" once, then "idle"
 ##   {Lady: read}                        -> a line with only the cue (no box)
 ## With just one actor the name can be left out: {read}
+## The camera can be cued too:
+##   {Camera: zoom 1.4 over 25}  -> slowly show 40% more, taking 25 seconds
+##   {Camera: zoom 1 over 4}     -> back to the normal framing in 4 seconds
 @export var actors: Array[AnimatedSprite3D] = []
 @export_multiline var dialogue_lines: Array[String] = []
 ## Played when the dialogue box closes, same format as a cue: "Lady: idle".
@@ -363,10 +366,16 @@ func _on_cue(text: String):
 	if res.has("error"):
 		push_warning("%s: cue {%s}: %s" % [name, text, res.error])
 		return
+	if res.has("zoom"):
+		var cam := get_tree().get_first_node_in_group("snail_camera")
+		if cam and cam.has_method("cinematic_zoom"):
+			cam.cinematic_zoom(res.zoom, res.time)
+		return
 	_play_chain(res.sprite, res.anims)
 
 
 ## "Lady: turn > idle" -> { sprite, anims: ["turn", "idle"] } or { error }
+## "Camera: zoom 1.4 over 25" -> { zoom: 1.4, time: 25.0 } or { error }
 func _resolve_cue(text: String) -> Dictionary:
 	var actor_name := ""
 	var anims_text := text
@@ -374,6 +383,8 @@ func _resolve_cue(text: String) -> Dictionary:
 	if colon != -1:
 		actor_name = text.left(colon).strip_edges()
 		anims_text = text.substr(colon + 1)
+	if actor_name.to_lower() == "camera":
+		return _parse_camera_cue(anims_text)
 	var sprite := _find_actor(actor_name)
 	if sprite == null:
 		if actor_name.is_empty():
@@ -390,6 +401,15 @@ func _resolve_cue(text: String) -> Dictionary:
 	if anims.is_empty():
 		return {"error": "no animation given"}
 	return {"sprite": sprite, "anims": anims}
+
+
+func _parse_camera_cue(text: String) -> Dictionary:
+	var words := text.strip_edges().to_lower().split(" ", false)
+	if words.size() == 4 and words[0] == "zoom" and words[2] == "over" \
+			and words[1].is_valid_float() and words[1].to_float() > 0.0 \
+			and words[3].is_valid_float():
+		return {"zoom": words[1].to_float(), "time": words[3].to_float()}
+	return {"error": "camera cues look like {Camera: zoom 1.4 over 25}"}
 
 
 const PLAYER_NAMES := ["player", "snail"]

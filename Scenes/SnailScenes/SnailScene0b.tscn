@@ -111,6 +111,7 @@
 [ext_resource type="Texture2D" uid="uid://droj1tphkeo3f" path="res://Assets/Characters/Lady/LadyTurn/LadyTurn_0005.png" id="101_db7j6"]
 [ext_resource type="Texture2D" uid="uid://c0hgnbnlg4y5j" path="res://Assets/Characters/Lady/LadyTurn/LadyTurn_0006.png" id="102_0g8td"]
 [ext_resource type="Texture2D" uid="uid://ckcewdilrd8v7" path="res://Assets/Characters/Lady/LadyTurn/LadyTurn_0007.png" id="103_d7uhf"]
+[ext_resource type="Script" uid="uid://bvyqvc3ldokfo" path="res://Scenes/SnailScenes/fade_on_first_move.gd" id="104_hintf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wt4g0"]
 size = Vector3(34.487347, 5.7003174, 4.939453)
@@ -1673,7 +1674,7 @@ start_mode = 1
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
 actors = [NodePath("../../../Lady/AnimatedSprite3D")]
-dialogue_lines = Array[String](["{Lady: turn} Oh hello!", "Thank you for the letter! ", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that words are not quite enough to capture the world", "That's why, she says,", "she is also a singer", "{Lady: read} Here is the poem:", "(music begins)", "It was a windy afternoon", "And I heard the quietest sound,", "More joined in", "The singer was silent", "But there was a melody", "I sat, very quietly and listened to the wind", "Nobody was singing", "Therefore the whole world was"])
+dialogue_lines = Array[String](["{Lady: turn} Oh hello you!", "Thank you for the letter!", "No! Really no worries, you werent too slow!", "I dont care about that", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that words are not quite enough to capture the world", "That's why, she says,", "she is also a singer", "{Lady: read} Here is the poem:", "(music begins) {Camera: zoom 1.5 over 25}", "It was a windy afternoon", "And I heard the quietest sound,", "More joined in", "The singer was silent", "But there was a melody", "I sat, very quietly and listened to the wind"])
 button = NodePath("sprite")
 hover_scale = 1.03
 walk_target = NodePath("sprite")
@@ -1694,7 +1695,7 @@ script = ExtResource("40_vidjs")
 start_mode = 1
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
-dialogue_lines = Array[String](["Oh hello!", "Thank you for the letter! ", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that words are not quite enough to capture the world", "That's why, she says,", "she is also a singer", "Here is the poem:", "(music begins)", "It was a windy afternoon", "And I heard the quietest sound,", "More joined in", "The singer was silent", "But there was a melody", "I sat, very quietly and listened to the wind", "Nobody was singing", "Therefore the whole world was"])
+dialogue_lines = Array[String](["A lonely computer", "...", "How can a computer co-exist with nature?"])
 button = NodePath("sprite")
 hover_scale = 1.03
 walk_target = NodePath("sprite")
@@ -1715,7 +1716,7 @@ script = ExtResource("40_vidjs")
 start_mode = 1
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
-dialogue_lines = Array[String](["Oh hello!", "Thank you for the letter! ", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that words are not quite enough to capture the world", "That's why, she says,", "she is also a singer", "Here is the poem:", "(music begins)", "It was a windy afternoon", "And I heard the quietest sound,", "More joined in", "The singer was silent", "But there was a melody", "I sat, very quietly and listened to the wind", "Nobody was singing", "Therefore the whole world was"])
+dialogue_lines = Array[String](["There is a bunch of papers with scribbles over them", "\"Things I would do as a leaf\"", "1. I would get caressed by the wind", "2. Photosynthesis", "3. I would change color into yellow and red", "4. I would fall", "but my fall would be slow and soft", "5. Caterpillar food"])
 button = NodePath("sprite")
 hover_scale = 1.03
 walk_target = NodePath("sprite")
@@ -1732,13 +1733,15 @@ autoplay = "default"
 
 [node name="Ending" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=204558263]
 
-[node name="Label3D" type="Label3D" parent="SubViewportContainer/SubViewport" unique_id=62585437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.644806, 6.115081, 0)
+[node name="Label3D" type="Label3D" parent="SubViewportContainer/SubViewport" unique_id=62585437 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.644806, 5.3519144, 0)
 modulate = Color(0.31184766, 0.325, 0.2965625, 1)
 text = "Click to move"
 font = ExtResource("38_32vv6")
 font_size = 160
 outline_size = 0
+script = ExtResource("104_hintf")
+player = NodePath("../Player")
 
 [node name="Lady" type="Node3D" parent="." unique_id=1205145140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.998352, 0, 0)

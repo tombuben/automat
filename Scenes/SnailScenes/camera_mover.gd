@@ -212,6 +212,39 @@ func _tween_rig_and_fov(rig_z: float, fov: float):
 			fov,
 			current_transition_time
 		).set_trans(current_transition_type).set_ease(current_ease_type)
+		# Undo the rise of a cinematic_zoom, if there was one
+		fov_tween.parallel().tween_property(
+			camera,
+			"v_offset",
+			0.0,
+			current_transition_time
+		).set_trans(current_transition_type).set_ease(current_ease_type)
+# =====================================================
+# CINEMATIC ZOOM
+# =====================================================
+## Slowly widens (or tightens) the view during a dialogue. `amount` is how much
+## more fits on screen compared to the current zone's normal framing:
+## 1.4 = 40% more, 1.0 = back to normal, 0.8 = closer.
+## Lasts until the snail walks into another camera zone.
+## The bottom edge of the picture stays where it is, so zooming out adds sky
+## and scenery instead of the black under the ground.
+func cinematic_zoom(amount: float, time: float):
+	if camera == null or amount <= 0.0:
+		return
+	var half := tan(deg_to_rad(target_fov) * 0.5)
+	var fov := rad_to_deg(2.0 * atan(half * amount))
+	# Rise by as much as the bottom edge would drop (sprites stand around z = 0)
+	var rise := half * (amount - 1.0) * camera.global_position.z
+	if fov_tween:
+		fov_tween.kill()
+	if time <= 0.0:
+		camera.fov = fov
+		camera.v_offset = rise
+		return
+	fov_tween = create_tween().set_parallel() \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fov_tween.tween_property(camera, "fov", fov, time)
+	fov_tween.tween_property(camera, "v_offset", rise, time)
 # =====================================================
 # SMOOTH DAMP
 # =====================================================
