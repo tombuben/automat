@@ -1686,13 +1686,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.278, 1.25, 27.078)
 fov = 11.0
 
 [node name="TextboxTriggerArea1" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=955185111 node_paths=PackedStringArray("player", "dialogue_ui", "actors", "letter_handover", "button", "walk_target")]
+editor_description = "{Lady: turn} Oh hello you!
+{Give: letter}
+{Lady: read} Here is the poem:
+(music begins) {Camera: zoom 1.5 over 25}"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6794028, 2.973071, 0)
 script = ExtResource("40_vidjs")
 start_mode = 1
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
 actors = [NodePath("../../../Lady/AnimatedSprite3D")]
-dialogue_lines = Array[String](["{Lady: turn} Oh hello you!", "{Give: letter}", "Thank you for the letter!", "No! Really no worries, you werent too slow!", "I dont care about that", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that words are not quite enough to capture the world", "That's why, she says,", "she is also a singer", "{Lady: read} Here is the poem:", "(music begins) {Camera: zoom 1.5 over 25}", "It was a windy afternoon", "And I heard the quietest sound,", "More joined in", "The singer was silent", "But there was a melody", "I sat, very quietly and listened to the wind"])
+dialogue_lines = Array[String](["{Lady: turn} Oh hello you!", "You have something for me?", "{Give: letter}", "Thank you for the letter!", "No! Really no worries, you weren't too slow!", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that text is not quite enough to capture the world", "She says that's why she is also a singer", "{Lady: read} Here is the poem:", "(music begins) {Camera: zoom 1.5 over 25}", "[i]It was a windy afternoon[/i]", "[i]And I heard the quietest sound,[/i]", "[i]Like a feather fluttering[/i]", "[i]Like the sound of a snowflake melting in your palm[/i]", "[i]Or like the sound of two pairs of eyes meeting[/i]", "[i]...[/i]", "[i]We sat down on a blanket[/i]", "[i]Letting the moment bloom[/i]", "[i]Because without stopping[/i]", "[i]And letting the moment become itself[/i]", "[i]How could I hear you smiling?[/i]"])
 letter_handover = NodePath("../LetterHandover")
 button = NodePath("sprite")
 hover_scale = 1.03
@@ -1714,7 +1718,7 @@ script = ExtResource("40_vidjs")
 start_mode = 1
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
-dialogue_lines = Array[String](["A lonely computer", "...", "How can a computer co-exist with nature?"])
+dialogue_lines = Array[String](["A  computer", "Lying around like the world belongs to it", "Doesn't it have work to do?"])
 button = NodePath("sprite")
 hover_scale = 1.03
 walk_target = NodePath("sprite")
@@ -1761,6 +1765,15 @@ font_size = 160
 outline_size = 0
 script = ExtResource("104_hintf")
 player = NodePath("../Player")
+
+[node name="Label3D2" type="Label3D" parent="SubViewportContainer/SubViewport" unique_id=27460331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5323868, 11.748526, 0)
+visible = false
+modulate = Color(0.646875, 0.6160221, 0.42249024, 1)
+text = "Always Humming"
+font = ExtResource("38_32vv6")
+font_size = 362
+outline_size = 0
 
 [node name="Lady" type="Node3D" parent="." unique_id=1205145140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.998352, 0, 0)

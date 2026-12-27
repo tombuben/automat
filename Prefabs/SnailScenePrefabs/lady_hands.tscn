@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ccbm03ingunu" path="res://Scripts/characters/shooting_hands.gd" id="1_hands"]
+[ext_resource type="Texture2D" uid="uid://d2irywayef51r" path="res://Assets/Snail/LadyHands.png" id="2_hands"]
+
+[sub_resource type="AtlasTexture" id="Atlas_left"]
+atlas = ExtResource("2_hands")
+region = Rect2(60, 100, 250, 364)
+
+[sub_resource type="AtlasTexture" id="Atlas_right"]
+atlas = ExtResource("2_hands")
+region = Rect2(387, 100, 250, 364)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_left"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_left")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_right"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_right")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="ShootingHands" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.25)
+script = ExtResource("1_hands")
+
+[node name="Left" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.411, -0.561, 0)
+pixel_size = 0.002716
+sprite_frames = SubResource("SpriteFrames_left")
+animation = &"idle"
+
+[node name="Right" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.477, -0.561, 0)
+pixel_size = 0.002716
+sprite_frames = SubResource("SpriteFrames_right")
+animation = &"idle"

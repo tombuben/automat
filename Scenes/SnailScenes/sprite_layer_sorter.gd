@@ -440,6 +440,9 @@ func _find_camera(scope: Node) -> Camera3D:
 
 ## Hidden objects are included too, so they are in the right layer when shown.
 func _is_sortable(gi: GeometryInstance3D) -> bool:
+	# Views with their own 3D world (the letter hand-over) never mix with this scene
+	if camera and gi.get_world_3d() != camera.get_world_3d():
+		return false
 	if gi is SpriteBase3D:
 		return (gi as SpriteBase3D).alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED or gi.material_override != null
 	return gi.material_override != null or gi is CPUParticles3D or gi is MeshInstance3D or gi is Label3D

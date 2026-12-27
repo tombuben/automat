@@ -1,9 +1,16 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scenes/SnailScenes/letter_handover.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/SnailShellUI.png" id="2_shell"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/LadyHands.png" id="3_hands"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/Snekce1/PostOfficeBack/letter1.png" id="4_letter"]
+[ext_resource type="PackedScene" uid="uid://kmn6mmx4ksds" path="res://Prefabs/Automat/automat_view.tscn" id="2_left"]
+[ext_resource type="Texture2D" uid="uid://dn5l5v6vbkljr" path="res://Assets/Snail/SnailShellUI.png" id="3_shell"]
+[ext_resource type="Script" path="res://Scripts/items/item_slot.gd" id="4_slot"]
+[ext_resource type="PackedScene" path="res://Prefabs/Items/letter_item.tscn" id="5_letter"]
+[ext_resource type="Script" uid="uid://c56o0l1eo5f5k" path="res://Scripts/camera/world_view.gd" id="6_world"]
+[ext_resource type="PackedScene" path="res://Prefabs/SnailScenePrefabs/lady_hands.tscn" id="7_hands"]
+[ext_resource type="PackedScene" path="res://Prefabs/drag_ghost.tscn" id="8_ghost"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slot"]
+size = Vector3(0.6, 0.48, 0.2)
 
 [node name="LetterHandover" type="CanvasLayer"]
 layer = 5
@@ -38,52 +45,93 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.45)
 
-[node name="ShellSpot" type="Control" parent="."]
+[node name="Views" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = -1
-anchor_left = 0.225
-anchor_top = 0.54
-anchor_right = 0.225
-anchor_bottom = 0.54
-mouse_filter = 2
-
-[node name="Shell" type="Sprite2D" parent="ShellSpot"]
-position = Vector2(-7, -13)
-scale = Vector2(0.406, 0.406)
-texture = ExtResource("2_shell")
-
-[node name="LetterSpot" type="Marker2D" parent="ShellSpot"]
-position = Vector2(-3, 8)
-
-[node name="HandsSpot" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = -1
-anchor_left = 0.732
-anchor_top = 1.0
-anchor_right = 0.732
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -242.0
-offset_bottom = -242.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="LeftHand" type="Sprite2D" parent="HandsSpot"]
-position = Vector2(-235, 76)
-scale = Vector2(1.434, 1.434)
-texture = ExtResource("3_hands")
-region_enabled = true
-region_rect = Rect2(60, 100, 250, 364)
+[node name="Left viewport" parent="Views" instance=ExtResource("2_left")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.443
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
-[node name="RightHand" type="Sprite2D" parent="HandsSpot"]
-position = Vector2(234, 76)
-scale = Vector2(1.434, 1.434)
-texture = ExtResource("3_hands")
-region_enabled = true
-region_rect = Rect2(387, 100, 250, 364)
+[node name="SubViewport" parent="Views/Left viewport" index="0"]
+own_world_3d = true
+transparent_bg = true
 
-[node name="GivenSpot" type="Marker2D" parent="HandsSpot"]
-position = Vector2(0, -10)
+[node name="Shell" type="Sprite3D" parent="Views/Left viewport/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.302, 1.111, 0)
+pixel_size = 0.001067
+texture = ExtResource("3_shell")
 
-[node name="Letter" type="Sprite2D" parent="."]
-rotation = -0.3
-scale = Vector2(1.6, 1.6)
-texture = ExtResource("4_letter")
+[node name="LetterSlot" type="Area3D" parent="Views/Left viewport/SubViewport" node_paths=PackedStringArray("item_in_slot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.291, 1.056, 0.489)
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("4_slot")
+item_in_slot = NodePath("letter")
+
+[node name="letter" parent="Views/Left viewport/SubViewport/LetterSlot" instance=ExtResource("5_letter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.218)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Views/Left viewport/SubViewport/LetterSlot"]
+shape = SubResource("BoxShape3D_slot")
+
+[node name="ColorRect" parent="Views/Left viewport" index="1"]
+visible = false
+
+[node name="Right viewport" type="SubViewportContainer" parent="Views"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.443
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Views/Right viewport"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(938, 924)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="Node3D" type="Node3D" parent="Views/Right viewport/SubViewport"]
+
+[node name="WorldView" type="Camera3D" parent="Views/Right viewport/SubViewport/Node3D"]
+fov = 70.0
+far = 500.0
+script = ExtResource("6_world")
+aim_frame_scene = null
+ghost_trail_scene = null
+spawn_scale = 0.51
+max_charge_duration = 3.0
+charge_speed = 7.0
+charge_fov = 72.0
+fov_speed = 79.0
+shoot_strength = 4.0
+throw_arc = 0.0
+tilt_max_angle = 3.0
+tilt_smooth_speed = 6.0
+load_squash = 0.04
+
+[node name="ShootingHands" parent="Views/Right viewport/SubViewport/Node3D/WorldView" instance=ExtResource("7_hands")]
+
+[node name="AimRotation" type="Node3D" parent="Views/Right viewport/SubViewport/Node3D/WorldView"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, -0.632, -0.6999998)
+
+[node name="SpawnPosition" type="Node3D" parent="Views/Right viewport/SubViewport/Node3D/WorldView/AimRotation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022272944, 0.15093267, -0.18324518)
+
+[node name="DragGhost" parent="." instance=ExtResource("8_ghost")]
+
+[editable path="Views/Left viewport"]

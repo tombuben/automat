@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://clluv3r6m72c2" path="res://Scripts/items/random_item.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://cjx855wpf1qqk" path="res://Assets/Snail/Snekce1/PostOfficeBack/letter1.png" id="2_letter"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_letter"]
+size = Vector3(0.6, 0.48, 0.5)
+
+[node name="letter_item" type="RigidBody3D"]
+collision_layer = 3
+mass = 0.35
+angular_damp = 10.0
+script = ExtResource("1_item")
+item_name = "letter"
+outlined = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_letter")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.9553365, -0.29552022, 0, 0.29552022, 0.9553365, 0, 0, 0, 1, 0, 0, 0)
+sorting_offset = 1.0
+pixel_size = 0.0042
+texture = ExtResource("2_letter")

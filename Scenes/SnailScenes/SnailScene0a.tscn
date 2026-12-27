@@ -531,6 +531,7 @@ texture = ExtResource("20_2evxk")
 script = ExtResource("43_count")
 clock = NodePath("../NIghtmareBg4")
 labels_root = NodePath("..")
+seconds_per_count = 0.1
 
 [node name="TextBoxes" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=1595602445 node_paths=PackedStringArray("box", "background", "text_label", "continue_arrow")]
 script = ExtResource("35_fuf2c")

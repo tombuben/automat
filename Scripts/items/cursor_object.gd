@@ -87,8 +87,9 @@ func start_drag():
 
 	emit_signal("started_dragging", moused_over_item)
 
-	open_hands.stop()
-	open_hands.play("open_hand")
+	if open_hands:
+		open_hands.stop()
+		open_hands.play("open_hand")
 
 func stop_drag():
 	if not dragging:
@@ -110,8 +111,9 @@ func stop_drag():
 
 	emit_signal("stopped_dragging", last_dragged_object)
 
-	open_hands.stop()
-	open_hands.play("close_hand")
+	if open_hands:
+		open_hands.stop()
+		open_hands.play("close_hand")
 
 func on_dialogue_started(resource: Resource) -> void:
 	collision_layer = 0

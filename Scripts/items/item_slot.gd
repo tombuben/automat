@@ -67,7 +67,8 @@ func highlight_item():
 	if item_in_slot == null or not item_in_slot.visible:
 		return
 
-	GlobalManager.dialogue_preview.show_preview(item_in_slot.saying)
+	if GlobalManager.dialogue_preview:
+		GlobalManager.dialogue_preview.show_preview(item_in_slot.saying)
 
 	highlighted = true
 	item_in_slot.freeze = true
