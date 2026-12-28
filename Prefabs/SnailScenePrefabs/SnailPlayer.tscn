@@ -5,18 +5,30 @@
 [ext_resource type="PackedScene" uid="uid://dfxn20ld4gp8n" path="res://Prefabs/clickMarkerSnail.tscn" id="3_a82n8"]
 [ext_resource type="Texture2D" uid="uid://cntaq4jqg16ut" path="res://Assets/cursor/cursor3.png" id="4_bbi4h"]
 [ext_resource type="Texture2D" uid="uid://d3ilwle85ms6c" path="res://Assets/cursor/cursor4.png" id="5_xo11o"]
+[ext_resource type="Texture2D" uid="uid://ck8ca8bm0cu4y" path="res://Assets/Snail/WakeUp/SnailWakeUp_0000.png" id="6_f0v31"]
 [ext_resource type="Texture2D" uid="uid://bsspe3cnglexx" path="res://Assets/Snail/idle/snail_idle_0000.png" id="6_nfhf3"]
 [ext_resource type="Texture2D" uid="uid://vl2mkodd3wlu" path="res://Assets/Snail/idle/snail_idle_0001.png" id="7_hmidk"]
+[ext_resource type="Texture2D" uid="uid://b13703rgyvmc4" path="res://Assets/Snail/WakeUp/SnailWakeUp_0001.png" id="7_jt57a"]
+[ext_resource type="Texture2D" uid="uid://ba5xao5thfxom" path="res://Assets/Snail/WakeUp/SnailWakeUp_0002.png" id="8_m53e0"]
 [ext_resource type="Texture2D" uid="uid://20bu2ivlwko7" path="res://Assets/Snail/idle/snail_idle_0002.png" id="8_mgfdy"]
 [ext_resource type="Texture2D" uid="uid://bda3xhnb12r7r" path="res://Assets/Snail/idle/snail_idle_0003.png" id="9_7hl0q"]
+[ext_resource type="Texture2D" uid="uid://bxrwhhiax3je8" path="res://Assets/Snail/WakeUp/SnailWakeUp_0003.png" id="9_iw814"]
+[ext_resource type="Texture2D" uid="uid://vf78ape46114" path="res://Assets/Snail/WakeUp/SnailWakeUp_0004.png" id="10_06l8a"]
 [ext_resource type="Texture2D" uid="uid://cs5n14phtblow" path="res://Assets/Snail/idle/snail_idle_0004.png" id="10_ouxdv"]
 [ext_resource type="Texture2D" uid="uid://t43hu2lhfyyr" path="res://Assets/Snail/idle/snail_idle_0005.png" id="11_pplki"]
+[ext_resource type="Texture2D" uid="uid://pgtlov3nguhp" path="res://Assets/Snail/WakeUp/SnailWakeUp_0005.png" id="11_rwdry"]
 [ext_resource type="Texture2D" uid="uid://b21t54w8522l3" path="res://Assets/Snail/idle/snail_idle_0006.png" id="12_nav4r"]
+[ext_resource type="Texture2D" uid="uid://dtdmbpng5ywsc" path="res://Assets/Snail/WakeUp/SnailWakeUp_0006.png" id="12_oivfc"]
 [ext_resource type="Texture2D" uid="uid://i5y2ckosre3c" path="res://Assets/Snail/idle/snail_idle_0007.png" id="13_f0v31"]
+[ext_resource type="Texture2D" uid="uid://ccvcwv3wqqse4" path="res://Assets/Snail/WakeUp/SnailWakeUp_0007.png" id="13_j2g7s"]
+[ext_resource type="Texture2D" uid="uid://cvf4t2njxbb4a" path="res://Assets/Snail/WakeUp/SnailWakeUp_0008.png" id="14_25ve3"]
 [ext_resource type="Texture2D" uid="uid://crn6x5gltdgge" path="res://Assets/Snail/idle/snail_idle_0008.png" id="14_jt57a"]
+[ext_resource type="Texture2D" uid="uid://e4g3bfd5r0mc" path="res://Assets/Snail/WakeUp/SnailWakeUp_0009.png" id="15_4xt2k"]
 [ext_resource type="Texture2D" uid="uid://drfa3mr2oingf" path="res://Assets/Snail/idle/snail_idle_0009.png" id="15_m53e0"]
+[ext_resource type="Texture2D" uid="uid://c3h2y8fvtt88s" path="res://Assets/Snail/WakeUp/SnailWakeUp_0010.png" id="16_a4mx8"]
 [ext_resource type="Texture2D" uid="uid://b04qg4r4ftbuk" path="res://Assets/Snail/idle/snail_idle_0010.png" id="16_iw814"]
 [ext_resource type="Texture2D" uid="uid://dtwak2hosf1wx" path="res://Assets/Snail/idle/snail_idle_0011.png" id="17_06l8a"]
+[ext_resource type="Texture2D" uid="uid://bq686ggrc4u8u" path="res://Assets/Snail/WakeUp/SnailWakeUp_0011.png" id="17_6lxum"]
 [ext_resource type="Texture2D" uid="uid://cexkeayjjlaet" path="res://Assets/Snail/run/snail_run_0000.png" id="18_rwdry"]
 [ext_resource type="Texture2D" uid="uid://q3rmrea0e0xm" path="res://Assets/Snail/run/snail_run_0001.png" id="19_oivfc"]
 [ext_resource type="Texture2D" uid="uid://b6ne2gkw8w7gm" path="res://Assets/Snail/run/snail_run_0002.png" id="20_j2g7s"]
@@ -40,38 +52,56 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("18_rwdry")
+"texture": ExtResource("6_f0v31")
 }, {
 "duration": 1.0,
-"texture": ExtResource("19_oivfc")
+"texture": ExtResource("6_f0v31")
 }, {
 "duration": 1.0,
-"texture": ExtResource("20_j2g7s")
+"texture": ExtResource("6_f0v31")
 }, {
 "duration": 1.0,
-"texture": ExtResource("21_25ve3")
+"texture": ExtResource("6_f0v31")
 }, {
 "duration": 1.0,
-"texture": ExtResource("22_4xt2k")
+"texture": ExtResource("6_f0v31")
 }, {
 "duration": 1.0,
-"texture": ExtResource("23_a4mx8")
+"texture": ExtResource("7_jt57a")
 }, {
 "duration": 1.0,
-"texture": ExtResource("24_6lxum")
+"texture": ExtResource("8_m53e0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("25_gu5gd")
+"texture": ExtResource("9_iw814")
 }, {
 "duration": 1.0,
-"texture": ExtResource("26_8b82j")
+"texture": ExtResource("10_06l8a")
 }, {
 "duration": 1.0,
-"texture": ExtResource("27_c8i4v")
+"texture": ExtResource("11_rwdry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_oivfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_j2g7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_25ve3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4xt2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_a4mx8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6lxum")
 }],
 "loop": false,
 "name": &"come_out",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -112,7 +142,45 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
-"speed": 15.0
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jt57a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m53e0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jt57a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m53e0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f0v31")
+}],
+"loop": true,
+"name": &"nervous",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -201,7 +269,7 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.33389366, 0)
 sorting_offset = 15.0
 flip_h = true
 sprite_frames = SubResource("SpriteFrames_fyslw")
-animation = &"stop"
+animation = &"nervous"
 
 [node name="Letter" type="Sprite3D" parent="." unique_id=417270565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020000935, 1.5203247, 0)

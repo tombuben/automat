@@ -65,6 +65,9 @@ enum Action { DIALOGUE, NEXT_SCENE, DIALOGUE_THEN_NEXT_SCENE }
 
 @export_group("Next Scene")
 @export_file("*.tscn") var target_scene: String
+## Switching characters? Shows this "change of perspective" screen first,
+## then goes on to target_scene.
+@export_enum("None:", "Snail:snail", "Automat:automat") var perspective_screen: String = ""
 ## Optional. If empty, the trigger fades to black on its own (times below).
 @export var fade_manager: CanvasLayer
 ## Dialogue Then Next Scene: seconds to hold on the frozen snail after the
@@ -515,7 +518,7 @@ func _change_scene():
 		return
 	if fade_manager:
 		await fade_manager.fade_out()
-		get_tree().change_scene_to_file(target_scene)
+		GlobalManager.load_scene(target_scene, perspective_screen)
 		return
 
 	# Built-in fade: a black overlay on the root window, so it survives the
@@ -540,8 +543,10 @@ func _change_scene():
 	# overlay itself and starts once the new scene is in the tree.
 	var t_in := overlay.create_tween()
 	t_in.pause()
-	t_in.tween_interval(0.1)
-	t_in.tween_property(black, "modulate:a", 0.0, maxf(fade_in_time, 0.0))
+	# The perspective screen is there at once, together with its sound.
+	if perspective_screen.is_empty():
+		t_in.tween_interval(0.1)
+		t_in.tween_property(black, "modulate:a", 0.0, maxf(fade_in_time, 0.0))
 	t_in.tween_callback(overlay.queue_free)
 	get_tree().scene_changed.connect(t_in.play, CONNECT_ONE_SHOT)
-	get_tree().change_scene_to_file(target_scene)
+	GlobalManager.load_scene(target_scene, perspective_screen)

@@ -1085,6 +1085,7 @@ camera_controller = NodePath("../Camera/CameraController")
 
 [node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
 sorting_offset = 40.0
+animation = &"come_out"
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=425454372]
 
@@ -3418,6 +3419,7 @@ action = 1
 dialogue_ui = NodePath("../TextBox")
 dialogue_lines = Array[String](["Stacks and stacks of boxes", "Being delivered to different places", "mostly by delivery drones", "Just in time and right in place", "They never stay for long", "Each box a story", "Limited only by its deliverer"])
 target_scene = "uid://dymp8qwkorrf0"
+perspective_screen = "automat"
 fade_manager = NodePath("../../../../fade_manager")
 button = NodePath("AnimatedSprite3D")
 hover_scale = 1.03

@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://uacud5rfkden" path="res://Assets/SnailNightmareLayers/06_boxes_mid.png" id="18_cnx67"]
 [ext_resource type="Texture2D" uid="uid://hjj8lys6o1xg" path="res://Assets/SnailNightmareLayers/07_boxes_dark.png" id="19_i46od"]
 [ext_resource type="Texture2D" uid="uid://rpwdi5u1wn66" path="res://Assets/SnailNightmareLayers/08_boxes_front.png" id="20_2evxk"]
+[ext_resource type="Texture2D" uid="uid://ck8ca8bm0cu4y" path="res://Assets/Snail/WakeUp/SnailWakeUp_0000.png" id="20_hydpb"]
+[ext_resource type="Texture2D" uid="uid://b13703rgyvmc4" path="res://Assets/Snail/WakeUp/SnailWakeUp_0001.png" id="21_4ogjt"]
+[ext_resource type="Texture2D" uid="uid://ba5xao5thfxom" path="res://Assets/Snail/WakeUp/SnailWakeUp_0002.png" id="22_x4w2l"]
 [ext_resource type="Texture2D" uid="uid://cxfrxboilmrt7" path="res://Assets/Snail/buttons/button_watch/button_watch_0000.png" id="28_66eq3"]
 [ext_resource type="Texture2D" uid="uid://djat6oc5kj632" path="res://Assets/Snail/buttons/button_watch/button_watch_0001.png" id="29_cnx67"]
 [ext_resource type="Texture2D" uid="uid://be3pkgykipf7f" path="res://Assets/Snail/buttons/button_watch/button_watch_0002.png" id="30_i46od"]
@@ -42,7 +45,7 @@
 [ext_resource type="Material" uid="uid://c3ekxbf7k4sdl" path="res://Materials/materials/Vignette.tres" id="42_2evxk"]
 [ext_resource type="Script" uid="uid://bwfd10g6w1eij" path="res://Scenes/SnailScenes/clock_hands.gd" id="42_clock"]
 [ext_resource type="Script" uid="uid://bc1gm6n6m7g4m" path="res://Scenes/SnailScenes/monitor_countdown.gd" id="43_count"]
-[ext_resource type="Script" path="res://Scenes/SnailScenes/dialogue_zoom.gd" id="44_dzoom"]
+[ext_resource type="Script" uid="uid://bveiprnngl6ct" path="res://Scenes/SnailScenes/dialogue_zoom.gd" id="44_dzoom"]
 [ext_resource type="Script" uid="uid://dyibrbve8wim1" path="res://Scenes/SnailScenes/FadeManager.gd" id="45_fade"]
 
 [sub_resource type="Environment" id="Environment_i46od"]
@@ -58,6 +61,32 @@ size = Vector3(31.937668, 9.40213, 4.939453)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p3ms4"]
 size = Vector3(45.332275, 0.6321411, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_87h0j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_hydpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_4ogjt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_x4w2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_hydpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_hydpb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_hydpb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uth0c"]
 shader = ExtResource("36_bkt4q")
@@ -276,6 +305,7 @@ visible = false
 
 [node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
 sorting_offset = 40.0
+autoplay = "nervous"
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1845193629]
 
@@ -371,8 +401,16 @@ modulate = Color(0.865625, 0.865625, 0.865625, 1)
 texture = ExtResource("15_c24bj")
 
 [node name="NIghtmareBg5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BGs" unique_id=1749701887]
+visible = false
 sorting_offset = 3.566
 texture = ExtResource("16_c24bj")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BGs" unique_id=762797677]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0.114151, -2.3785532, 0)
+sorting_offset = 19.096
+modulate = Color(0.54673827, 0.6602746, 0.80625, 1)
+sprite_frames = SubResource("SpriteFrames_87h0j")
+autoplay = "default"
 
 [node name="NIghtmareBg6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BGs" unique_id=674219499]
 sorting_offset = 3.7

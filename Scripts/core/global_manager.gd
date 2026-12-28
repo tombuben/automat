@@ -10,17 +10,34 @@ var scenes: Array = [
 	"res://Scenes/main_scene2.tscn",
 ]
 
-func load_into_scene(index: int):
+# "Change of perspective" screens, shown when the player switches characters.
+const PERSPECTIVE_SCREENS: Dictionary[String, String] = {
+	"snail": "res://Scenes/PerspectiveScreens/SnailScreen.tscn",
+	"automat": "res://Scenes/PerspectiveScreens/AutomatScreen.tscn",
+}
+
+## Where the perspective screen goes when it is done.
+var scene_after_perspective := ""
+
+## perspective: "snail" or "automat" shows that screen first, "" goes straight there.
+func load_into_scene(index: int, perspective: String = ""):
 	if index < 0 or index >= scenes.size():
 		push_error("Invalid scene index: " + str(index))
 		return
 
-	load_scene(scenes[index])
+	load_scene(scenes[index], perspective)
 
-func load_scene(scene_path: String):
+func load_scene(scene_path: String, perspective: String = ""):
 	if not ResourceLoader.exists(scene_path):
 		push_error("Scene does not exist: " + scene_path)
 		return
+
+	if perspective != "":
+		if PERSPECTIVE_SCREENS.has(perspective):
+			scene_after_perspective = scene_path
+			scene_path = PERSPECTIVE_SCREENS[perspective]
+		else:
+			push_error("Unknown perspective screen: " + perspective)
 
 	print("loading into " + scene_path)
 	get_tree().change_scene_to_file(scene_path)

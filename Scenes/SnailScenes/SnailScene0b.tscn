@@ -556,14 +556,15 @@ size = Vector2i(1684, 924)
 render_target_update_mode = 4
 
 [node name="Player" parent="SubViewportContainer/SubViewport" unique_id=703592526 instance=ExtResource("7_pd3dq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.278244, -0.16923432, 0.4420166)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.63452, -0.16923432, 0.4420166)
 double_click_speed_multiplier = 1.2
 
 [node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
-sorting_offset = 40.0
+sorting_offset = 80.0
 
 [node name="Letter" parent="SubViewportContainer/SubViewport/Player" index="2" unique_id=417270565]
 visible = true
+sorting_offset = 80.0
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=1845193629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.6105, 0, 0)
@@ -1675,7 +1676,7 @@ letter_on_snail = NodePath("../Player/Letter")
 
 [node name="IntroManager" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=611840273 node_paths=PackedStringArray("player", "intro_camera", "game_camera", "hint")]
 script = ExtResource("106_intro")
-zoom_time = 2.0
+zoom_time = 3.0
 player = NodePath("../Player")
 intro_camera = NodePath("IntroCamera")
 game_camera = NodePath("../Camera/CameraController/CameraRig/Camera3D")
@@ -1693,11 +1694,14 @@ editor_description = "{Lady: turn} Oh hello you!
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6794028, 2.973071, 0)
 script = ExtResource("40_vidjs")
 start_mode = 1
+action = 2
 player = NodePath("../Player")
 dialogue_ui = NodePath("../TextBoxes")
 actors = [NodePath("../../../Lady/AnimatedSprite3D")]
-dialogue_lines = Array[String](["{Lady: turn} Oh hello you!", "You have something for me?", "{Give: letter}", "Thank you for the letter!", "No! Really no worries, you weren't too slow!", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that text is not quite enough to capture the world", "She says that's why she is also a singer", "{Lady: read} Here is the poem:", "(music begins) {Camera: zoom 1.5 over 25}", "[i]It was a windy afternoon[/i]", "[i]And I heard the quietest sound,[/i]", "[i]Like a feather fluttering[/i]", "[i]Like the sound of a snowflake melting in your palm[/i]", "[i]Or like the sound of two pairs of eyes meeting[/i]", "[i]...[/i]", "[i]We sat down on a blanket[/i]", "[i]Letting the moment bloom[/i]", "[i]Because without stopping[/i]", "[i]And letting the moment become itself[/i]", "[i]How could I hear you smiling?[/i]"])
+dialogue_lines = Array[String](["{Lady: turn} Oh hello you!", "You have something for me?", "{Give: letter}", "Thank you for the letter!", "No! Really no worries, you weren't too slow!", "I can tell that you cared for it a lot by how smudgy it is", "Would you like me to read it to you?", "It's a poem", "My girlfriend wrote it", "She sees the world in a very beautiful way", "She says that text is not quite enough to capture the world", "She says that's why she is also a singer", "{Lady: read} Here is the poem:", "(music begins) {Camera: zoom 1.5 over 25}", "[i]It was a windy afternoon[/i]", "[i]And I heard the quietest sound,[/i]", "[i]Like a feather fluttering[/i]", "[i]Like the sound of a snowflake melting in your palm[/i]", "[i]Or like the sound of two pairs of eyes meeting[/i]", "[i]...[/i]", "[i]We sat down on a blanket[/i]", "[i]Letting the moment bloom[/i]", "[i]Because without stopping[/i]", "[i]And letting the moment become itself[/i]", "[i]How could I hear you smile?[/i]"])
 letter_handover = NodePath("../LetterHandover")
+target_scene = "uid://ly1vphjhycta"
+perspective_screen = "automat"
 button = NodePath("sprite")
 hover_scale = 1.03
 walk_target = NodePath("sprite")

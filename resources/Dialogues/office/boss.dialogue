@@ -30,7 +30,7 @@ boss: Place
 do wait(0.5)
 do play("Cinematic0")
 do wait(24)
-do GlobalManager.load_into_scene(1)
+do GlobalManager.load_into_scene(1, "snail")
 => END!
 
 ~ medium_coffee
