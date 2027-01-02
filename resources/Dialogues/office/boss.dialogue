@@ -1,3 +1,10 @@
+~ greeting
+# label: Greeting
+boss: PLACEHOLDER boss 1
+boss: PLACEHOLDER boss 2
+boss: PLACEHOLDER boss 3
+=> END
+
 ~ intro
 do play_and_wait("boss_enter")
 do play("boss_idle")

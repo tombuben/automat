@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cudbu6j76tak7"]
 
 [ext_resource type="PackedScene" uid="uid://c4lf2a3jbp4la" path="res://Prefabs/NPCs/disposable_worker.tscn" id="2_nfcrg"]
 [ext_resource type="PackedScene" uid="uid://t6mfj7fqtyli" path="res://Prefabs/NPCs/small_worker.tscn" id="2_qo0gs"]
@@ -27,7 +27,7 @@
 [ext_resource type="Script" uid="uid://ci5q4jckgmagi" path="res://Scripts/ui/mouse_cursor.gd" id="48_vuse5"]
 [ext_resource type="Texture2D" uid="uid://d2ik0h0qqle21" path="res://Assets/VendingMachine/UI/uiHeart.png" id="50_oqhaq"]
 [ext_resource type="Texture2D" uid="uid://clc1dxuyyo7hs" path="res://Assets/ChapterAssets/office/lock.png" id="50_tm3gw"]
-[ext_resource type="Script" path="res://Scripts/map_travel/map_world_view.gd" id="53_2lywu"]
+[ext_resource type="Script" uid="uid://daytb6r6dvjpa" path="res://Scripts/map_travel/map_world_view.gd" id="53_2lywu"]
 [ext_resource type="Resource" path="res://resources/Chapters/office/office_chapter_map.tres" id="53_h3hn5"]
 [ext_resource type="Material" uid="uid://c3ekxbf7k4sdl" path="res://Materials/materials/Vignette.tres" id="54_p3h2o"]
 [ext_resource type="Material" uid="uid://dmcempgvc1imu" path="res://Materials/materials/ChromaticAbberation.tres" id="54_vuse5"]
@@ -37,7 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://b24a00qrtc7yv" path="res://Materials/ParticleEffects/circleParticle1.png" id="56_ojn8u"]
 [ext_resource type="Texture2D" uid="uid://bxm3k28htt8ed" path="res://Materials/ParticleEffects/circleParticle2.png" id="57_6i5ax"]
 [ext_resource type="Script" uid="uid://c6qs8oiugm1gg" path="res://Scripts/core/global_animation_player.gd" id="58_2cj6h"]
-[ext_resource type="Script" path="res://Scripts/map_travel/map_dialogue_manager.gd" id="59_04lfq"]
+[ext_resource type="Script" uid="uid://br3je071co51n" path="res://Scripts/map_travel/map_dialogue_manager.gd" id="59_04lfq"]
 [ext_resource type="Material" uid="uid://dajr143et87vg" path="res://Materials/materials/CameraBreathe.tres" id="61_yd3c3"]
 [ext_resource type="Texture2D" uid="uid://c6iickcdokgih" path="res://Assets/concepts/cogWheel1.png" id="62_6l1j1"]
 [ext_resource type="Shader" uid="uid://dvxk6m8fpwvt4" path="res://Materials/shaders/ScrollTexture.gdshader" id="62_c1qkb"]
@@ -82,25 +82,14 @@
 [ext_resource type="PackedScene" uid="uid://kmn6mmx4ksds" path="res://Prefabs/Automat/automat_view.tscn" id="automat_view_prefab"]
 [ext_resource type="PackedScene" path="res://Prefabs/Automat/dialogue_preview.tscn" id="dialogue_preview_prefab"]
 [ext_resource type="PackedScene" path="res://Prefabs/drag_ghost.tscn" id="drag_ghost_prefab"]
-[ext_resource type="PackedScene" uid="uid://dktgxr8kfyyo4" path="res://Prefabs/shooting_hands.tscn" id="shooting_hands_prefab"]
-[ext_resource type="Script" path="res://Scripts/map_travel/map_location.gd" id="mt_loc"]
-[ext_resource type="Script" path="res://Scripts/map_travel/map_travel.gd" id="mt_travel"]
-[ext_resource type="Script" path="res://Scripts/map_travel/map_points.gd" id="mt_points"]
-[ext_resource type="Script" path="res://Scripts/map_travel/item_name_tag.gd" id="mt_tag"]
+[ext_resource type="PackedScene" uid="uid://or16w8auq1ai" path="res://Scenes/DialogueBubble/balloon.tscn" id="mt_box"]
+[ext_resource type="Script" uid="uid://b511v0ttk7bxm" path="res://Scripts/map_travel/greeting.gd" id="mt_greeting"]
 [ext_resource type="PackedScene" path="res://Prefabs/Items/map_item.tscn" id="mt_item"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0000.png" id="mt_b0"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0001.png" id="mt_b1"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0002.png" id="mt_b2"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0003.png" id="mt_b3"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0004.png" id="mt_b4"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0005.png" id="mt_b5"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0006.png" id="mt_b6"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0007.png" id="mt_b7"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0008.png" id="mt_b8"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0009.png" id="mt_b9"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0010.png" id="mt_b10"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0011.png" id="mt_b11"]
-[ext_resource type="Texture2D" path="res://Assets/Snail/buttons/button_talk/button_talk_0012.png" id="mt_b12"]
+[ext_resource type="Script" uid="uid://cibp4xgtjvja3" path="res://Scripts/map_travel/map_location.gd" id="mt_loc"]
+[ext_resource type="Script" uid="uid://b6tbevb2ytehn" path="res://Scripts/map_travel/map_points.gd" id="mt_points"]
+[ext_resource type="Script" uid="uid://bj0s3a7fhpc5p" path="res://Scripts/map_travel/item_name_tag.gd" id="mt_tag"]
+[ext_resource type="Script" uid="uid://bss27nj08as43" path="res://Scripts/map_travel/map_travel.gd" id="mt_travel"]
+[ext_resource type="PackedScene" uid="uid://dktgxr8kfyyo4" path="res://Prefabs/shooting_hands.tscn" id="shooting_hands_prefab"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7s67"]
 transparency = 1
@@ -179,6 +168,38 @@ albedo_texture = ExtResource("57_6i5ax")
 
 [sub_resource type="QuadMesh" id="QuadMesh_4d4va"]
 material = SubResource("StandardMaterial3D_rqlcv")
+
+[sub_resource type="StyleBoxFlat" id="mt_outer"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31, 0.99, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="mt_frame"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.31, 0.99, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="mt_tagbox"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+bg_color = Color(0.01, 0.16, 0.05, 0.8)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.12, 0.74, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h2ujk"]
 shader = ExtResource("62_c1qkb")
@@ -1235,87 +1256,6 @@ size = Vector3(3.4240723, 4.498291, 9.817078)
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfcrg"]
 size = Vector3(4.4628906, 10.067139, 3.6013184)
 
-[sub_resource type="SpriteFrames" id="mt_bubble"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("mt_b0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b9")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b10")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b11")
-}, {
-"duration": 1.0,
-"texture": ExtResource("mt_b12")
-}],
-"loop": true,
-"name": &"default",
-"speed": 15.0
-}]
-
-[sub_resource type="StyleBoxFlat" id="mt_frame"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.31, 0.99, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="mt_outer"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.31, 0.99, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="mt_tagbox"]
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 14.0
-content_margin_bottom = 16.0
-bg_color = Color(0.01, 0.16, 0.05, 0.8)
-border_width_left = 7
-border_width_top = 7
-border_width_right = 7
-border_width_bottom = 7
-border_color = Color(0.12, 0.74, 0.22, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxEmpty" id="mt_none"]
-
 [node name="Cursor" type="Node3D" unique_id=350775679]
 
 [node name="World" type="Node" parent="." unique_id=1861547874]
@@ -1663,37 +1603,42 @@ sorting_offset = 29.508
 modulate = Color(0, 0.28, 0.23799998, 1)
 texture = ExtResource("15_5ls3k")
 
-[node name="Locations" type="Node" parent="World"]
+[node name="Locations" type="Node" parent="World" unique_id=326730266]
 
-[node name="Reception" type="Node" parent="World/Locations" node_paths=PackedStringArray("character")]
+[node name="Reception" type="Node" parent="World/Locations" unique_id=1146356437 node_paths=PackedStringArray("character")]
 script = ExtResource("mt_loc")
 title = "Reception"
-map_point = Vector2(0, 0)
 character = NodePath("../../Characters/Disposable_worker")
 stand_at = Vector3(-19.558, 1.038, 0.877)
+greeting_rounds = 0
+greeting_stays = 2.5
+greeting_silence = 2.5
 
-[node name="SmallDesks" type="Node" parent="World/Locations" node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
+[node name="SmallDesks" type="Node" parent="World/Locations" unique_id=1986685614 node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
 script = ExtResource("mt_loc")
 title = "Small desks"
 map_point = Vector2(-1, 0)
 connected_to = NodePath("../Reception")
 character = NodePath("../../Characters/small_worker")
 stand_at = Vector3(-19.781586, 0, 0)
+greeting_stays = 4.0
 tint = Color(0.8, 1.05, 1, 1)
 mirrored = true
 hidden_scenery = [NodePath("../../OfficeBG/pc1"), NodePath("../../OfficeBG/pc3")]
 
-[node name="PrinterRoom" type="Node" parent="World/Locations" node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
+[node name="PrinterRoom" type="Node" parent="World/Locations" unique_id=1838970237 node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
 script = ExtResource("mt_loc")
 title = "Printer room"
 map_point = Vector2(1, 0)
 connected_to = NodePath("../Reception")
 character = NodePath("../../Characters/Printer")
 stand_at = Vector3(-20.018, 0.802, 0.972)
+greeting_delay = 2.5
+greeting_silence = 6.0
 tint = Color(1.1, 0.95, 0.8, 1)
 hidden_scenery = [NodePath("../../OfficeBG/pc3"), NodePath("../../OfficeBG/pc4"), NodePath("../../OfficeBG/pc6"), NodePath("../../OfficeBG/pc5")]
 
-[node name="QuietCorner" type="Node" parent="World/Locations" node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
+[node name="QuietCorner" type="Node" parent="World/Locations" unique_id=209269406 node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
 script = ExtResource("mt_loc")
 title = "Quiet corner"
 map_point = Vector2(0, -1)
@@ -1701,11 +1646,15 @@ connected_to = NodePath("../Reception")
 opens_after = Array[String](["disposable_worker"])
 character = NodePath("../../Characters/dramatic_worker")
 stand_at = Vector3(-19.995, 0.812, 0.887)
+greeting_rounds = 0
+greeting_delay = 1.5
+greeting_stays = 3.5
+greeting_silence = 6.0
 tint = Color(0.85, 0.75, 1.1, 1)
 mirrored = true
 hidden_scenery = [NodePath("../../OfficeBG/pc2"), NodePath("../../OfficeBG/pc4"), NodePath("../../OfficeBG/pc5"), NodePath("../../OfficeBG/WalkingBGWorkers"), NodePath("../../OfficeBG/WalkingBGWorkers2")]
 
-[node name="BossOffice" type="Node" parent="World/Locations" node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
+[node name="BossOffice" type="Node" parent="World/Locations" unique_id=245845986 node_paths=PackedStringArray("connected_to", "character", "hidden_scenery")]
 script = ExtResource("mt_loc")
 title = "Boss's office"
 map_point = Vector2(0, -1.75)
@@ -1713,10 +1662,14 @@ connected_to = NodePath("../QuietCorner")
 opens_after = Array[String](["disposable_worker", "small_worker", "dramatic_worker", "printer"])
 character = NodePath("../../Characters/Boss")
 stand_at = Vector3(-19.846, 1.22, 0.847)
+greeting_rounds = 0
+greeting_delay = 0.6
+greeting_stays = 2.0
+greeting_silence = 1.5
 tint = Color(1.2, 0.7, 0.7, 1)
 hidden_scenery = [NodePath("../../OfficeBG/pc1"), NodePath("../../OfficeBG/pc2"), NodePath("../../OfficeBG/pc3"), NodePath("../../OfficeBG/pc4"), NodePath("../../OfficeBG/pc5"), NodePath("../../OfficeBG/pc6"), NodePath("../../OfficeBG/WalkingBGWorkers"), NodePath("../../OfficeBG/WalkingBGWorkers2")]
 
-[node name="EmptyRoom" type="Node" parent="World/Locations" node_paths=PackedStringArray("connected_to", "hidden_scenery")]
+[node name="EmptyRoom" type="Node" parent="World/Locations" unique_id=63382414 node_paths=PackedStringArray("connected_to", "hidden_scenery")]
 script = ExtResource("mt_loc")
 title = "Empty room"
 map_point = Vector2(0, 1)
@@ -1724,13 +1677,6 @@ connected_to = NodePath("../Reception")
 tint = Color(0.7, 0.8, 0.9, 1)
 mirrored = true
 hidden_scenery = [NodePath("../../OfficeBG/pc1"), NodePath("../../OfficeBG/pc2"), NodePath("../../OfficeBG/pc3"), NodePath("../../OfficeBG/pc4"), NodePath("../../OfficeBG/pc5"), NodePath("../../OfficeBG/pc6"), NodePath("../../OfficeBG/WalkingBGWorkers"), NodePath("../../OfficeBG/WalkingBGWorkers2")]
-
-[node name="TalkBubble" type="AnimatedSprite3D" parent="World"]
-transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 1.25, 3, 0.95)
-visible = false
-sorting_offset = 60.0
-sprite_frames = SubResource("mt_bubble")
-autoplay = "default"
 
 [node name="Automat" parent="." unique_id=1282403330 instance=ExtResource("automat_prefab")]
 
@@ -1795,18 +1741,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.21800002)
 shape = SubResource("SphereShape3D_huasi")
 debug_color = Color(0, 11.618606, 13.50434, 1)
 
-[node name="ItemSlotMap" type="Area3D" parent="Automat/itemsSlots" parent_id_path=PackedInt32Array(1282403330, 1657368285) index="6" node_paths=PackedStringArray("item_in_slot")]
+[node name="ItemSlotMap" type="Area3D" parent="Automat/itemsSlots" parent_id_path=PackedInt32Array(1282403330, 1657368285) index="6" unique_id=1561711035 node_paths=PackedStringArray("item_in_slot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037, 2.12, 0.489491)
 collision_layer = 0
 collision_mask = 16
 script = ExtResource("10_m5y8p")
 item_in_slot = NodePath("map")
 
-[node name="map" parent="Automat/itemsSlots/ItemSlotMap" instance=ExtResource("mt_item")]
+[node name="map" parent="Automat/itemsSlots/ItemSlotMap" unique_id=18211340 instance=ExtResource("mt_item")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.218)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Automat/itemsSlots/ItemSlotMap"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Automat/itemsSlots/ItemSlotMap" unique_id=184061104]
 shape = SubResource("SphereShape3D_huasi")
+debug_color = Color(0, 11.618606, 13.50434, 1)
 
 [node name="handLeft" parent="Automat" index="4" unique_id=1238663132]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 107.92022, -1.615, 0)
@@ -1919,10 +1866,9 @@ scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_4d4va")
 color_ramp = SubResource("Gradient_vdma7")
 
-[node name="MapUI" type="Control" parent="UI Control" node_paths=PackedStringArray("dialogue", "view_container", "locations", "scenery", "start_location", "talk_bubble")]
+[node name="MapUI" type="Control" parent="UI Control" unique_id=1953588107 node_paths=PackedStringArray("dialogue", "view_container", "locations", "scenery", "start_location")]
 clip_contents = true
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.384
 anchor_top = 0.101
 anchor_right = 0.873
@@ -1939,9 +1885,8 @@ view_container = NodePath("../Right viewport")
 locations = NodePath("../../World/Locations")
 scenery = NodePath("../../World/OfficeBG")
 start_location = NodePath("../../World/Locations/Reception")
-talk_bubble = NodePath("../../World/TalkBubble")
 
-[node name="TopStrip" type="ColorRect" parent="UI Control/MapUI"]
+[node name="TopStrip" type="ColorRect" parent="UI Control/MapUI" unique_id=1294054817]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1950,15 +1895,7 @@ grow_horizontal = 2
 mouse_filter = 2
 color = Color(0.03, 0.13, 0.01, 1)
 
-[node name="TalkButton" type="Button" parent="UI Control/MapUI"]
-visible = false
-layout_mode = 0
-focus_mode = 0
-theme_override_styles/normal = SubResource("mt_none")
-theme_override_styles/pressed = SubResource("mt_none")
-theme_override_styles/hover = SubResource("mt_none")
-
-[node name="Fade" type="ColorRect" parent="UI Control/MapUI"]
+[node name="Fade" type="ColorRect" parent="UI Control/MapUI" unique_id=1170526350]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1968,14 +1905,13 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="Message" type="Label" parent="UI Control/MapUI"]
+[node name="Message" type="Label" parent="UI Control/MapUI" unique_id=662114938]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 20.0
 offset_bottom = 54.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.31, 0.99, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
@@ -1985,7 +1921,7 @@ text = "(It would be rude to open the map while talking)"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MapPanel" type="Panel" parent="UI Control/MapUI"]
+[node name="MapPanel" type="Panel" parent="UI Control/MapUI" unique_id=800810819]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -1996,7 +1932,7 @@ grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("mt_outer")
 
-[node name="Header" type="ColorRect" parent="UI Control/MapUI/MapPanel"]
+[node name="Header" type="ColorRect" parent="UI Control/MapUI/MapPanel" unique_id=970682494]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -2005,7 +1941,7 @@ grow_horizontal = 2
 mouse_filter = 2
 color = Color(0.31, 0.99, 0, 1)
 
-[node name="Title" type="Label" parent="UI Control/MapUI/MapPanel/Header"]
+[node name="Title" type="Label" parent="UI Control/MapUI/MapPanel/Header" unique_id=23809930]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2019,7 +1955,7 @@ text = "The Office"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Frame" type="Panel" parent="UI Control/MapUI/MapPanel"]
+[node name="Frame" type="Panel" parent="UI Control/MapUI/MapPanel" unique_id=416946861]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2033,7 +1969,7 @@ grow_vertical = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("mt_frame")
 
-[node name="Points" type="Control" parent="UI Control/MapUI/MapPanel/Frame" node_paths=PackedStringArray("travel", "hint")]
+[node name="Points" type="Control" parent="UI Control/MapUI/MapPanel/Frame" unique_id=478057785 node_paths=PackedStringArray("travel", "hint")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2045,7 +1981,7 @@ script = ExtResource("mt_points")
 travel = NodePath("../../..")
 hint = NodePath("../Hint")
 
-[node name="Hint" type="Label" parent="UI Control/MapUI/MapPanel/Frame"]
+[node name="Hint" type="Label" parent="UI Control/MapUI/MapPanel/Frame" unique_id=399032474]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -2055,7 +1991,6 @@ offset_top = -46.0
 offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.31, 0.99, 0, 1)
 theme_override_fonts/font = ExtResource("55_u2p72")
 theme_override_font_sizes/font_size = 19
@@ -2076,6 +2011,13 @@ color = Color(0, 0, 0, 1)
 
 [node name="DialoguePreview" parent="UI Control" unique_id=539448852 instance=ExtResource("dialogue_preview_prefab")]
 letters_per_second = 100.0
+
+[node name="Greeting" parent="UI Control" unique_id=67310407 node_paths=PackedStringArray("travel", "dialogue") instance=ExtResource("mt_box")]
+script = ExtResource("mt_greeting")
+travel = NodePath("../MapUI")
+dialogue = NodePath("../../DialogueManager")
+pause_after_item = 0.6
+quiet_while_aiming = true
 
 [node name="MoralCompassUnlocked" type="CanvasLayer" parent="UI Control" unique_id=508310520]
 layer = 101
@@ -2411,14 +2353,14 @@ offset_bottom = 1107.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="ItemNameTag" type="PanelContainer" parent="UI Control"]
+[node name="ItemNameTag" type="PanelContainer" parent="UI Control" unique_id=1148708699]
 visible = false
 layout_mode = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("mt_tagbox")
 script = ExtResource("mt_tag")
 
-[node name="Label" type="Label" parent="UI Control/ItemNameTag"]
+[node name="Label" type="Label" parent="UI Control/ItemNameTag" unique_id=586230646]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.12, 0.74, 0.22, 1)
 theme_override_fonts/font = ExtResource("55_u2p72")

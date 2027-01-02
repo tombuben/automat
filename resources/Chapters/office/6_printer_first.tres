@@ -38,6 +38,7 @@ dialogue_title = "mind"
 script = ExtResource("4_i3rlu")
 character = ExtResource("1_1g4r2")
 dialogue = ExtResource("2_4pggr")
+greeting_title = "greeting"
 intro_title = "intro"
 reactions = Array[ExtResource("3_yc8n8")]([SubResource("Resource_kvqjx"), SubResource("Resource_bsho1"), SubResource("Resource_hd6br"), SubResource("Resource_kkus3"), SubResource("Resource_vwoid")])
 other_title = "silence"

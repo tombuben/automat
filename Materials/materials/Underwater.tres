@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://6j5mgdq3i2qx"]
+
+[ext_resource type="Shader" uid="uid://bro4bdqwsjy8i" path="res://Materials/shaders/Underwater.gdshader" id="1_water"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_water")
+shader_parameter/time_speed = 1.0
+shader_parameter/flip_y = true
+shader_parameter/aspect_ratio = 6.047000283972619
+shader_parameter/sea_color_dark = Color(0, 0.11076917, 0.19999999, 1)
+shader_parameter/sea_color_light = Color(1, 1, 1, 1)
+shader_parameter/refraction_color = Color(0, 0, 0, 1)
+shader_parameter/light_shaft_color = Color(0, 0, 0, 1)

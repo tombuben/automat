@@ -1,3 +1,8 @@
+~ greeting
+# label: Greeting
+small_worker: PLACEHOLDER small worker 1
+=> END
+
 ~ intro
 do play_and_wait("small_worker_enter")
 do play("small_worker_idle")

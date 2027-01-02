@@ -269,7 +269,7 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.33389366, 0)
 sorting_offset = 15.0
 flip_h = true
 sprite_frames = SubResource("SpriteFrames_fyslw")
-animation = &"nervous"
+animation = &"come_out"
 
 [node name="Letter" type="Sprite3D" parent="." unique_id=417270565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020000935, 1.5203247, 0)

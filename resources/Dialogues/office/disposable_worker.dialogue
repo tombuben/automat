@@ -1,3 +1,10 @@
+~ greeting
+# label: Greeting
+disposable_worker: PLACEHOLDER disposable worker 1
+disposable_worker: PLACEHOLDER disposable worker 2
+disposable_worker: PLACEHOLDER disposable worker 3
+=> END
+
 ~ intro
 # label: Appear
 disposable_worker: Finally

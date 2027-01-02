@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dymp8qwkorrf0"]
 
 [ext_resource type="Script" uid="uid://c56o0l1eo5f5k" path="res://Scripts/camera/world_view.gd" id="1_52fb6"]
-[ext_resource type="PackedScene" uid="uid://bujt5an0sjham" path="res://Prefabs/NPCs/mouse1.tscn" id="2_h246y"]
+[ext_resource type="PackedScene" uid="uid://bujt5an0sjham" path="res://Prefabs/NPCs/frog.tscn" id="2_h246y"]
 [ext_resource type="PackedScene" uid="uid://cuk6ihtigwb7q" path="res://Prefabs/NPCs/ants.tscn" id="2_yxgvy"]
 [ext_resource type="PackedScene" uid="uid://ceitxim1blnch" path="res://Prefabs/NPCs/SuperIntelligence.tscn" id="3_h246y"]
 [ext_resource type="Script" uid="uid://7mv8rlcaqlga" path="res://Scripts/items/item_slot.gd" id="3_maf8m"]
@@ -92,12 +92,9 @@
 [ext_resource type="AudioStream" uid="uid://cqekfl4y7axw8" path="res://Assets/Audio/Music/Komiku - Serenity Temple.mp3" id="93_ibg2r"]
 [ext_resource type="Script" uid="uid://c6qs8oiugm1gg" path="res://Scripts/core/global_animation_player.gd" id="94_c2j23"]
 [ext_resource type="PackedScene" path="res://Prefabs/drag_ghost.tscn" id="drag_ghost_prefab"]
-[ext_resource type="PackedScene" path="res://Prefabs/shooting_hands.tscn" id="shooting_hands_prefab"]
-
-[ext_resource type="PackedScene" path="res://Prefabs/Automat/automat.tscn" id="automat_prefab"]
-
-[ext_resource type="PackedScene" path="res://Prefabs/Automat/automat_view.tscn" id="automat_view_prefab"]
-
+[ext_resource type="PackedScene" uid="uid://dktgxr8kfyyo4" path="res://Prefabs/shooting_hands.tscn" id="shooting_hands_prefab"]
+[ext_resource type="PackedScene" uid="uid://bu3we1qkfk8u7" path="res://Prefabs/Automat/automat.tscn" id="automat_prefab"]
+[ext_resource type="PackedScene" uid="uid://kmn6mmx4ksds" path="res://Prefabs/Automat/automat_view.tscn" id="automat_view_prefab"]
 [ext_resource type="PackedScene" path="res://Prefabs/Automat/dialogue_preview.tscn" id="dialogue_preview_prefab"]
 
 [sub_resource type="Environment" id="Environment_lhp3t"]

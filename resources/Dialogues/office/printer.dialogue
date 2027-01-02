@@ -1,3 +1,9 @@
+~ greeting
+# label: Greeting
+printer: PLACEHOLDER printer 1
+printer: PLACEHOLDER printer 2
+=> END
+
 ~ intro
 do play_and_wait("printer_enter")
 do play("printer_idle")

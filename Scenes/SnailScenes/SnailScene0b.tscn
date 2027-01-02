@@ -38,10 +38,12 @@
 [ext_resource type="PackedScene" uid="uid://d3qjh1ync778x" path="res://Subscenes (prefabs)/PlantRocksAssets/plant_12.tscn" id="34_gs4p3"]
 [ext_resource type="Script" uid="uid://bwod8tay0rfot" path="res://Scenes/SnailScenes/SnailDialogue.gd" id="35_717yo"]
 [ext_resource type="Shader" uid="uid://6l28ku40rdyk" path="res://Scenes/SnailScenes/wobble.gdshader" id="36_o1itd"]
+[ext_resource type="Texture2D" uid="uid://c6gygofqcv0p8" path="res://Assets/Snail/Snekce1/PipeBG/plant4.png" id="37_gj3ms"]
 [ext_resource type="Texture2D" uid="uid://ch4c67k8mjan" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage2.png" id="37_iwdyo"]
 [ext_resource type="Texture2D" uid="uid://bbcqcr07tnijt" path="res://Scenes/SnailScenes/dialogue_box.png" id="37_ns2w8"]
 [ext_resource type="Texture2D" uid="uid://1l7ra2oshxu7" path="res://Assets/ChapterAssets/office/pc4.png" id="37_ntdj0"]
 [ext_resource type="FontFile" uid="uid://cvd5j8d7y4hxx" path="res://Assets/Fonts/WinkySans-VariableFont_wght.ttf" id="38_32vv6"]
+[ext_resource type="Texture2D" uid="uid://c3x3xrnkts1vu" path="res://Assets/Snail/Snekce1/PipeBG/plant2.png" id="38_iu4h7"]
 [ext_resource type="Texture2D" uid="uid://caekwxocv5mjy" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage2Crown.png" id="38_vidjs"]
 [ext_resource type="Texture2D" uid="uid://cwwnusls20bts" path="res://Scenes/SnailScenes/continue_arrow.png" id="39_iwdyo"]
 [ext_resource type="Texture2D" uid="uid://cay2erkv5hxyt" path="res://Assets/ChapterAssets/VillageAssets/TreeVillage1.png" id="39_p1r7p"]
@@ -168,6 +170,33 @@ shader_parameter/sway_strength = 0.5
 shader_parameter/sway_speed = 0.5
 shader_parameter/sway_frequency = 0.8
 shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_32wqb"]
+render_priority = 0
+shader = ExtResource("12_otwhy")
+shader_parameter/albedo_texture = ExtResource("37_gj3ms")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iksh5"]
+render_priority = 0
+shader = ExtResource("12_otwhy")
+shader_parameter/albedo_texture = ExtResource("38_iu4h7")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iu4h7"]
+render_priority = 0
+shader = ExtResource("12_otwhy")
+shader_parameter/albedo_texture = ExtResource("37_gj3ms")
+shader_parameter/sway_strength = 0.5
+shader_parameter/sway_speed = 0.5
+shader_parameter/sway_frequency = 0.8
+shader_parameter/random_enabled = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt80e"]
 transparency = 1
@@ -556,13 +585,14 @@ size = Vector2i(1684, 924)
 render_target_update_mode = 4
 
 [node name="Player" parent="SubViewportContainer/SubViewport" unique_id=703592526 instance=ExtResource("7_pd3dq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.63452, -0.16923432, 0.4420166)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.52234, -0.1423326, 0.4420166)
 double_click_speed_multiplier = 1.2
 
 [node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
 sorting_offset = 80.0
 
 [node name="Letter" parent="SubViewportContainer/SubViewport/Player" index="2" unique_id=417270565]
+transform = Transform3D(0.797, 0, 0, 0, 0.797, 0, 0, 0, 0.797, 0.108039856, 1.4737866, 0)
 visible = true
 sorting_offset = 80.0
 
@@ -780,13 +810,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.32533, 0.23633099, 0)
 sorting_offset = 6.0
 texture = ExtResource("11_6stx2")
 
+[node name="ground21" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ground" unique_id=642076481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.26678, 0.23633099, 0)
+sorting_offset = 4.833
+texture = ExtResource("11_6stx2")
+
 [node name="ground16" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ground" unique_id=519424504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.49344, 0.19663906, 0)
 sorting_offset = 6.0
 texture = ExtResource("11_6stx2")
 
 [node name="ground17" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ground" unique_id=57380250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.604935, 0.14316988, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.604935, 0.14316964, 0)
 sorting_offset = 6.0
 texture = ExtResource("11_6stx2")
 
@@ -816,37 +851,49 @@ material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BGGrass" unique_id=973723401]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7548523, -0.14713717, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.662067, -2.1583354, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass7" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1227425344]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -79.63673, 1.1875286, 0)
+transform = Transform3D(0.454, 0, 0, 0, 0.454, 0, 0, 0, 0.454, -78.57842, 1.0811617, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BGGrass7" unique_id=359024014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7548523, -0.14713717, 0)
+transform = Transform3D(0.797, 0, 0, 0, 0.797, 0, 0, 0, 0.797, 2.0395126, -0.25813693, 0)
+sorting_offset = -2.807
+material_override = SubResource("ShaderMaterial_ulqfx")
+texture = ExtResource("14_oe8od")
+
+[node name="BGGrass9" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1203023175]
+transform = Transform3D(0.454, 0, 0, 0, 0.454, 0, 0, 0, 0.454, -85.411865, 1.3448259, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1530844507]
+transform = Transform3D(0.36183798, 0, 0, 0, 0.36183798, 0, 0, 0, 0.36183798, -74.44226, 0.97256494, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass8" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=670812453]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -15.113059, 2.1307359, 0)
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -12.465151, 1.8601466, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BGGrass8" unique_id=996803510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7548523, -0.14713717, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0366516, -1.9186125, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass2" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1011011182]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -7.725456, 1.7016631, 0)
+transform = Transform3D(0.497, 0, 0, 0, 0.497, 0, 0, 0, 0.497, -7.464754, 1.8703527, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
@@ -863,14 +910,44 @@ sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
-[node name="BGGrass5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1017729032]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -74.80394, 1.3525589, 0)
+[node name="BGGrass12" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1526739191]
+transform = Transform3D(0.562, 0, 0, 0, 0.562, 0, 0, 0, 0.562, -54.819286, 1.2057863, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass13" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1090548465]
+transform = Transform3D(0.562, 0, 0, 0, 0.562, 0, 0, 0, 0.562, -60.54031, 1.4763753, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass14" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1967013462]
+transform = Transform3D(0.562, 0, 0, 0, 0.562, 0, 0, 0, 0.562, -44.692253, 1.6910217, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass15" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=107542497]
+transform = Transform3D(0.562, 0, 0, 0, 0.562, 0, 0, 0, 0.562, -40.95833, 1.2177073, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="BGGrass6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1578814705]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -100.529594, 3.751936, 0)
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -90.31393, 1.2144537, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass10" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=1664920900]
+transform = Transform3D(0.5989251, 0.3025388, 0, -0.3025388, 0.5989251, 0, 0, 0, 0.671, -98.59655, 2.9576778, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass11" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass" unique_id=404610811]
+transform = Transform3D(0.5989251, 0.3025388, 0, -0.3025388, 0.5989251, 0, 0, 0, 0.671, -101.53663, 3.7601073, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
@@ -879,7 +956,7 @@ texture = ExtResource("13_5l674")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.382534, 0.19778991, 0)
 
 [node name="BGGrass" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=232567917]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -3.9162025, 2.4772444, 0)
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -3.9387474, 2.0601814, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
@@ -891,7 +968,13 @@ material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="BGGrass10" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=2127127662]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -56.336536, 1.0826699, 0)
+transform = Transform3D(0.548, 0, 0, 0, 0.548, 0, 0, 0, 0.548, -58.15958, 0.9223739, 0)
+sorting_offset = -3.0
+material_override = SubResource("ShaderMaterial_5afwj")
+texture = ExtResource("13_5l674")
+
+[node name="BGGrass13" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1013063801]
+transform = Transform3D(0.548, 0, 0, 0, 0.548, 0, 0, 0, 0.548, -62.05958, 1.0223739, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
@@ -909,9 +992,23 @@ material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
 
 [node name="ground3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1928225283]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -1.2826023, 1.8967563, 0)
+transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, -4.6722965, 1.9386281, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
+texture = ExtResource("14_oe8od")
+
+[node name="ground5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1163719392]
+transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, -1.9084225, 1.7743416, 0)
+sorting_offset = -2.807
+material_override = SubResource("ShaderMaterial_ulqfx")
+flip_h = true
+texture = ExtResource("14_oe8od")
+
+[node name="ground6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1255314422]
+transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 5.78294, 0.9854841, 0)
+sorting_offset = -2.807
+material_override = SubResource("ShaderMaterial_ulqfx")
+flip_h = true
 texture = ExtResource("14_oe8od")
 
 [node name="ground4" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=424913582]
@@ -921,43 +1018,37 @@ material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass2" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=597573364]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -10.740913, 1.9514648, 0)
-sorting_offset = -2.807
-material_override = SubResource("ShaderMaterial_ulqfx")
-texture = ExtResource("14_oe8od")
-
-[node name="BGGrass11" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=225578180]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -64.93115, 0.9802319, 0)
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -9.843243, 1.9665985, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass12" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1409292863]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -72.85881, 3.2628052, 0)
+transform = Transform3D(0.62344795, 0.24810007, 0, -0.24810007, 0.62344795, 0, 0, 0, 0.671, -66.942215, 1.1312505, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass7" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=2126257015]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -30.56446, 0.7381418, 0)
+transform = Transform3D(0.519, 0, 0, 0, 0.519, 0, 0, 0, 0.519, -32.53208, 0.77025414, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass8" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=940663024]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -44.464138, 1.8087204, 0)
+transform = Transform3D(0.49, 0, 0, 0, 0.49, 0, 0, 0, 0.49, -39.038364, 1.5526217, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass9" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1362473906]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -36.11362, 1.0771581, 0)
+transform = Transform3D(0.584, 0, 0, 0, 0.584, 0, 0, 0, 0.584, -36.314377, 0.99222237, 0)
 sorting_offset = -2.807
 material_override = SubResource("ShaderMaterial_ulqfx")
 texture = ExtResource("14_oe8od")
 
 [node name="BGGrass3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/BgGrass/BgGrass2" unique_id=1681118219]
-transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -8.36396, 2.4033904, 0)
+transform = Transform3D(0.671, 0, 0, 0, 0.671, 0, 0, 0, 0.671, -8.397778, 2.0088713, 0)
 sorting_offset = -3.0
 material_override = SubResource("ShaderMaterial_5afwj")
 texture = ExtResource("13_5l674")
@@ -968,7 +1059,7 @@ sorting_offset = 2.0
 texture = ExtResource("15_gs4p3")
 
 [node name="Pipe2" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=1439545002]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 6.352129, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 6.352129, 0, 0)
 sorting_offset = 1.0
 flip_h = true
 texture = ExtResource("15_gs4p3")
@@ -989,6 +1080,11 @@ sorting_offset = 4.0
 flip_h = true
 texture = ExtResource("16_f3c17")
 
+[node name="BigPipe3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe/BigPipe2" unique_id=944203225]
+transform = Transform3D(0.83874995, 0, 0, 0, 0.9882179, 0, 0, 0, 0.9882179, -123.912094, 0.6417912, 0)
+sorting_offset = 3.529
+texture = ExtResource("16_f3c17")
+
 [node name="BigPipe3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=1662411621]
 transform = Transform3D(0.83875, 0, 0, 0, 0.9882179, 0, 0, 0, 0.9882179, -36.877533, -1.3546914, 0)
 sorting_offset = 4.305
@@ -1006,17 +1102,6 @@ sorting_offset = -8.119204
 flip_h = true
 texture = ExtResource("17_ylies")
 
-[node name="BgPipe2" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=252569151]
-transform = Transform3D(0.9418163, 0, 0, 0, 0.9418163, 0, 0, 0, 0.9418163, -48.719524, -4.1958747, -0.07375)
-sorting_offset = -6.119203
-texture = ExtResource("17_ylies")
-
-[node name="BgPipe2" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe/BgPipe2" unique_id=7136603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4331665, -0.0013723373, 0)
-sorting_offset = -8.119204
-flip_h = true
-texture = ExtResource("17_ylies")
-
 [node name="Pipe3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=2040129060]
 transform = Transform3D(0.9418163, 0, 0, 0, 0.9418158, 0, 0, 0, 0.9418158, -78.2998, -0.3727114, -0.07374996)
 sorting_offset = 1.0
@@ -1024,6 +1109,17 @@ flip_h = true
 texture = ExtResource("15_gs4p3")
 
 [node name="Pipe4" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe/Pipe3" unique_id=436889510]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -5.2069626, 0, 2.2351742e-08)
+sorting_offset = 1.711
+texture = ExtResource("15_gs4p3")
+
+[node name="Pipe6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=981027457]
+transform = Transform3D(0.9418163, 0, 0, 0, 0.9418151, 0, 0, 0, 0.9418151, -104.744484, -1.0443586, -0.07374991)
+sorting_offset = 1.0
+flip_h = true
+texture = ExtResource("15_gs4p3")
+
+[node name="Pipe4" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe/Pipe6" unique_id=1783963166]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -5.2069626, 0, 2.2351742e-08)
 sorting_offset = 1.711
 texture = ExtResource("15_gs4p3")
@@ -1050,8 +1146,13 @@ transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -5.2069626, 0
 sorting_offset = 1.711
 texture = ExtResource("15_gs4p3")
 
+[node name="Pipe5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe/Pipe5" unique_id=161843102]
+transform = Transform3D(-0.99970794, 0.024152964, 0, -0.024153084, -0.99970794, 0, 0, 0, 0.9999999, -11.124054, -3.634674, 2.9802322e-08)
+sorting_offset = -1.298
+texture = ExtResource("15_gs4p3")
+
 [node name="BgPipe3" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/BgStuff/Pipe" unique_id=627296413]
-transform = Transform3D(0.8870179, 0, 0, 0, 0.88701755, 0, 0, 0, 0.88701755, -88.15505, -2.9508967, -0.1432089)
+transform = Transform3D(0.8870179, 0, 0, 0, 0.8870169, 0, 0, 0, 0.8870169, -88.44163, -4.260211, -0.1432089)
 sorting_offset = -6.119203
 texture = ExtResource("17_ylies")
 
@@ -1101,19 +1202,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.83091, 0.020317078, 0)
 sorting_offset = 15.0
 texture = ExtResource("18_7jydt")
 
-[node name="ForegroundPlants5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ForegroundPlants" unique_id=2067866160]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.38927, 0.020317078, 0)
-sorting_offset = 15.0
-texture = ExtResource("18_7jydt")
-
 [node name="ForegroundPlants6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ForegroundPlants" unique_id=1453589125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.38927, 0.020317078, 0)
 sorting_offset = 15.0
 texture = ExtResource("18_7jydt")
 
 [node name="ForegroundPlants7" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ForegroundPlants" unique_id=385027930]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.16884, 0.020317078, 0)
-sorting_offset = 15.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.43866, -0.0013512373, 0)
+sorting_offset = 97.415
 texture = ExtResource("18_7jydt")
 
 [node name="ForegroundPlants11" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/ForegroundPlants" unique_id=873263877]
@@ -1129,68 +1225,68 @@ texture = ExtResource("18_7jydt")
 [node name="PlantsAndRocks" type="Node3D" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2093952266]
 
 [node name="rock7" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1249557643 instance=ExtResource("32_5l674")]
-transform = Transform3D(0.783665, 0, 0, 0, 0.783665, 0, 0, 0, 0.783665, -26.24033, 1.9070307, 0.207)
+transform = Transform3D(0.443, 0, 0, 0, 0.443, 0, 0, 0, 0.443, -25.673838, 2.0082011, 0.207)
 sorting_offset = 9.924714
 
 [node name="rock8" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1518004695 instance=ExtResource("33_oe8od")]
-transform = Transform3D(0.7397372, 0, 0, 0, 0.7397372, 0, 0, 0, 0.7397372, -32.524925, 0.5860759, 0.141)
+transform = Transform3D(0.566, 0, 0, 0, 0.566, 0, 0, 0, 0.566, -28.521147, 0.823558, 0.141)
 sorting_offset = 9.75398
 
 [node name="rock9" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=956280613 instance=ExtResource("31_otwhy")]
-transform = Transform3D(0.6283513, 0, 0, 0, 0.6283513, 0, 0, 0, 0.6283513, -27.15635, 0.9893057, -0.067)
+transform = Transform3D(0.519, 0, 0, 0, 0.519, 0, 0, 0, 0.519, -27.303652, 0.82278967, -0.067)
 sorting_offset = 4.733504
 
 [node name="plant7" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1533111805 instance=ExtResource("22_p6v71")]
-transform = Transform3D(1.074905, 0, 0, 0, 1.074905, 0, 0, 0, 1.074905, -39.218037, 0.2510038, 0.452)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -43.17672, 1.4515424, 0.452)
 sorting_offset = 13.589016
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant7" index="0" unique_id=444099138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.102867, 1.5333736, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.557632, -0.15093523, 0)
 sorting_offset = 13.589016
 
 [node name="plant3" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant7" index="1" unique_id=549258480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.328171, -0.31569433, 0)
+transform = Transform3D(0.84800005, 0, 0, 0, 0.84800005, 0, 0, 0, 0.84800005, -3.6588135, -0.38344234, 0)
 sorting_offset = 13.589016
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant7" index="2" unique_id=2077772446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.968983, -0.5379177, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9356, -0.25443667, 0)
 sorting_offset = 13.589016
 
 [node name="plant1" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1388131367]
-transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 4.8944473, 1.3520446, 0)
+transform = Transform3D(0.649, 0, 0, 0, 0.649, 0, 0, 0, 0.649, 4.8944473, 1.3520446, 0)
 sorting_offset = 5.0
 material_override = SubResource("ShaderMaterial_7twsa")
 texture = ExtResource("19_d6go1")
 
 [node name="plant13" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant1" unique_id=192446082 instance=ExtResource("20_hqbyb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1028633, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1028633, -0.099315464, 0)
 
 [node name="plant14" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant1" unique_id=1646153212 instance=ExtResource("21_p6v71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.817046, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.263965, -0.14897281, 0)
 
 [node name="plant15" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant1" unique_id=565866516 instance=ExtResource("22_ntdj0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.119308, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.232929, -0.17367053, 0)
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=322628065 instance=ExtResource("23_xpa8k")]
-transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -7.069252, 2.1975548, 0)
+transform = Transform3D(0.588, 0, 0, 0, 0.588, 0, 0, 0, 0.588, -7.0294843, 2.0683107, 0)
 
 [node name="plant3" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1707449838 instance=ExtResource("24_0xkg5")]
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 7.489579, 0.6304095, 0)
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1193791816 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 0.9991989, 2.6625385, 0)
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, 1.0668459, 2.4789243, 0)
 
 [node name="plant5" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=895560525 instance=ExtResource("26_pd3dq")]
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 3.013012, 2.566525, 0)
 
 [node name="plant6" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1138049951 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 4.494568, 2.5543003, 0)
+transform = Transform3D(0.566, 0, 0, 0, 0.566, 0, 0, 0, 0.566, 4.4860444, 2.4179237, 0)
 
 [node name="rock1" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=880164786 instance=ExtResource("28_mq4ix")]
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 9.057388, 0.91154504, 0)
 
 [node name="rock2" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=683955704 instance=ExtResource("29_4jg3e")]
-transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -10.044674, 1.7872391, 0)
+transform = Transform3D(0.602, 0, 0, 0, 0.602, 0, 0, 0, 0.602, -10.178219, 1.708954, 0)
 
 [node name="rock3" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=975915548 instance=ExtResource("30_6stx2")]
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -6.066719, 1.5742173, 0)
@@ -1208,55 +1304,67 @@ transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -8.028475, 0.8733624
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -9.712039, 0.8567648, 0)
 
 [node name="plant8" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=384132597 instance=ExtResource("23_xpa8k")]
-transform = Transform3D(0.978, 0, 0, 0, 0.978, 0, 0, 0, 0.978, -48.510677, 2.116253, 0.569)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -48.053238, 1.3860607, 0.569)
 sorting_offset = 14.808441
 
 [node name="plant9" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=438028211 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(0.7320959, 0, 0, 0, 0.7320959, 0, 0, 0, 0.7320959, -32.261772, 2.4617114, 0.129)
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -32.35269, 2.407658, 0.129)
+sorting_offset = 6.4569373
+
+[node name="plant30" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1197846727 instance=ExtResource("25_xwrgd")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, 22.652721, 0.9853065, 0.129)
+sorting_offset = 6.4569373
+
+[node name="plant29" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=180835780 instance=ExtResource("25_xwrgd")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, 29.804573, 0.9573724, 0.129)
 sorting_offset = 6.4569373
 
 [node name="plant10" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=197251128 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.7320959, 0, 0, 0, 0.7320959, 0, 0, 0, 0.7320959, -29.031672, 2.1739962, 0.129)
+transform = Transform3D(0.435, 0, 0, 0, 0.435, 0, 0, 0, 0.435, -29.184118, 2.1382055, 0.129)
 sorting_offset = 6.4569373
 
 [node name="plant13" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=159526569 instance=ExtResource("20_hqbyb")]
-transform = Transform3D(1.1092362, 0, 0, 0, 1.1092362, 0, 0, 0, 1.1092362, -30.501457, 1.9791675, 0.129)
+transform = Transform3D(0.602, 0, 0, 0, 0.602, 0, 0, 0, 0.602, -30.135738, 1.2636583, 0.129)
 sorting_offset = 7.4569373
 
 [node name="plant11" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=408034804 instance=ExtResource("23_xpa8k")]
-transform = Transform3D(0.7736682, 0, 0, 0, 0.7736682, 0, 0, 0, 0.7736682, -21.364687, 1.6206447, 0.192)
+transform = Transform3D(0.593, 0, 0, 0, 0.593, 0, 0, 0, 0.593, -21.19709, 1.359142, 0.192)
+sorting_offset = 7.6562667
+
+[node name="plant22" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=164314871 instance=ExtResource("23_xpa8k")]
+transform = Transform3D(0.593, 0, 0, 0, 0.593, 0, 0, 0, 0.593, 28.385601, 1.0347687, 0.192)
 sorting_offset = 7.6562667
 
 [node name="plant14" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1203574376 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.7736682, 0, 0, 0, 0.7736682, 0, 0, 0, 0.7736682, -39.03534, 2.0340161, 0.192)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -38.98857, 1.9872472, 0.192)
 sorting_offset = 8.656266
 
 [node name="plant15" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=744525248 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.7320959, 0, 0, 0, 0.7320959, 0, 0, 0, 0.7320959, -35.609787, 2.313326, 0.129)
+transform = Transform3D(0.566, 0, 0, 0, 0.566, 0, 0, 0, 0.566, -35.609787, 2.313326, 0.129)
 sorting_offset = 6.4569373
 
 [node name="plant16" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1078894391 instance=ExtResource("22_ntdj0")]
-transform = Transform3D(1.0606027, 0, 0, 0, 1.0606027, 0, 0, 0, 1.0606027, -13.861084, 1.7535177, 0.075)
+transform = Transform3D(0.711, 0, 0, 0, 0.711, 0, 0, 0, 0.711, -14.09122, 1.3273389, 0.075)
 sorting_offset = 6.4286623
 
 [node name="plant17" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=530081121 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(0.7736682, 0, 0, 0, 0.7736682, 0, 0, 0, 0.7736682, -17.105247, 1.3829687, 0.192)
+transform = Transform3D(0.462, 0, 0, 0, 0.462, 0, 0, 0, 0.462, -6.432224, 0.9724201, 0.192)
 sorting_offset = 7.6562667
 
 [node name="plant18" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1371484243 instance=ExtResource("23_xpa8k")]
-transform = Transform3D(0.744437, 0, 0, 0, 0.744437, 0, 0, 0, 0.744437, -12.037216, 1.1909122, 0.192)
+transform = Transform3D(0.548, 0, 0, 0, 0.548, 0, 0, 0, 0.548, -11.798556, 1.1397709, 0.192)
 sorting_offset = 7.6562667
 
 [node name="plant19" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=687304930 instance=ExtResource("34_gs4p3")]
-transform = Transform3D(0.7736682, 0, 0, 0, 0.7736682, 0, 0, 0, 0.7736682, -24.887444, 1.0269194, 0.192)
+transform = Transform3D(0.513, 0, 0, 0, 0.513, 0, 0, 0, 0.513, -25.088963, 0.82671845, 0.192)
 sorting_offset = 9.845266
 
 [node name="rock10" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=96376135 instance=ExtResource("30_6stx2")]
-transform = Transform3D(0.7736682, 0, 0, 0, 0.7736682, 0, 0, 0, 0.7736682, -19.509308, 0.85407317, 0.192)
+transform = Transform3D(0.658, 0, 0, 0, 0.658, 0, 0, 0, 0.658, -19.829811, 0.7654122, 0.192)
 sorting_offset = 9.656266
 
 [node name="plant20" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=2133704691 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(0.744437, 0, 0, 0, 0.744437, 0, 0, 0, 0.744437, -57.582962, 1.3309975, 0.192)
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -57.682705, 1.0931332, 0.192)
 sorting_offset = 7.6562667
 
 [node name="plant21" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1984310067 instance=ExtResource("22_p6v71")]
@@ -1264,48 +1372,60 @@ transform = Transform3D(0.7156252, 0, 0, 0, 0.7156252, 0, 0, 0, 0.7156252, -16.5
 sorting_offset = 5.546928
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant21" index="0" unique_id=444099138]
+transform = Transform3D(0.746, 0, 0, 0, 0.746, 0, 0, 0, 0.746, -13.769157, -0.27852005, 0)
 sorting_offset = 5.546928
 
 [node name="plant3" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant21" index="1" unique_id=549258480]
+transform = Transform3D(0.69600004, 0, 0, 0, 0.69600004, 0, 0, 0, 0.69600004, -9.795464, -0.37164202, 0)
 sorting_offset = 5.546928
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant21" index="2" unique_id=2077772446]
+transform = Transform3D(0.942, 0, 0, 0, 0.942, 0, 0, 0, 0.942, -21.987247, -0.4573721, 0)
 sorting_offset = 5.546928
 
+[node name="plant6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant21" unique_id=107980994]
+transform = Transform3D(0.942, 0, 0, 0, 0.942, 0, 0, 0, 0.942, -89.00218, -0.45737228, 0)
+sorting_offset = 3.967
+material_override = SubResource("ShaderMaterial_32wqb")
+texture = ExtResource("37_gj3ms")
+
+[node name="plant5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant21" unique_id=1048286258]
+transform = Transform3D(0.746, 0, 0, 0, 0.746, 0, 0, 0, 0.746, -29.736275, -0.37503988, 0)
+sorting_offset = 5.546928
+material_override = SubResource("ShaderMaterial_iksh5")
+texture = ExtResource("38_iu4h7")
+
 [node name="rock11" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=833679833 instance=ExtResource("32_5l674")]
-transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -35.21021, 0.9098866, 0.174)
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, -35.13071, 0.798127, 0.174)
 sorting_offset = 9.305614
+modulate = Color(0.590625, 0.590625, 0.590625, 1)
 
 [node name="rock12" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1602143635 instance=ExtResource("33_oe8od")]
-transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -34.323303, 2.2965708, 0.174)
+transform = Transform3D(0.594, 0, 0, 0, 0.594, 0, 0, 0, 0.594, -34.323303, 2.1822894, 0.174)
 sorting_offset = 10.371614
 
 [node name="rock13" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=2064232164 instance=ExtResource("30_6stx2")]
-transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -37.414772, 0.3149516, 0.174)
-sorting_offset = 9.305614
+transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -41.200645, 0.8115636, 0.174)
+sorting_offset = 9.002
 
 [node name="rock14" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1682657935 instance=ExtResource("29_4jg3e")]
-transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -33.715466, 0.98184633, 0.174)
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, -33.904976, 0.80553854, 0.174)
 sorting_offset = 10.305614
 
 [node name="rock15" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=469464168 instance=ExtResource("32_5l674")]
-transform = Transform3D(0.6497052, 0, 0, 0, 0.6497052, 0, 0, 0, 0.6497052, -37.389668, 2.1884606, -0.021)
+transform = Transform3D(0.549, 0, 0, 0, 0.549, 0, 0, 0, 0.549, -37.389668, 2.1157362, -0.021)
 sorting_offset = 5.6022987
 
 [node name="rock16" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1309922008 instance=ExtResource("29_4jg3e")]
-transform = Transform3D(0.8118834, 0, 0, 0, 0.8118834, 0, 0, 0, 0.8118834, -17.875883, 1.098072, 0.245)
+transform = Transform3D(0.602, 0, 0, 0, 0.602, 0, 0, 0, 0.602, -18.479414, 0.89119613, 0.245)
 sorting_offset = 11.645625
 
-[node name="plant22" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1415585959 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(0.7353669, 0, 0, 0, 0.7353669, 0, 0, 0, 0.7353669, 12.127869, 0.882559, 0.174)
-sorting_offset = 7.3056145
-
 [node name="plant23" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1025173373 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.8173718, 0, 0, 0, 0.8173718, 0, 0, 0, 0.8173718, 21.877079, 0.9016162, 0.174)
+transform = Transform3D(0.588, 0, 0, 0, 0.588, 0, 0, 0, 0.588, 21.403677, 0.8475131, 0.174)
 sorting_offset = 7.3056145
 
 [node name="plant24" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=2095392935 instance=ExtResource("22_p6v71")]
-transform = Transform3D(0.8669094, 0, 0, 0, 0.8669094, 0, 0, 0, 0.8669094, 22.191608, 1.309692, 0.174)
+transform = Transform3D(0.664, 0, 0, 0, 0.664, 0, 0, 0, 0.664, 18.897701, 1.2251292, 0.174)
 sorting_offset = 8.305614
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant24" index="0" unique_id=444099138]
@@ -1317,47 +1437,65 @@ sorting_offset = 8.305614
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant24" index="2" unique_id=2077772446]
 sorting_offset = 8.305614
 
+[node name="plant4" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks/plant24/plant4" index="0" unique_id=1918513396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7808228, 0.026180983, 0)
+sorting_offset = 1.114
+material_override = SubResource("ShaderMaterial_iu4h7")
+texture = ExtResource("37_gj3ms")
+
 [node name="plant25" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1803710406 instance=ExtResource("21_p6v71")]
-transform = Transform3D(1.2384421, 0, 0, 0, 1.2384421, 0, 0, 0, 1.2384421, 25.68111, 1.8756101, 0.174)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, 24.68597, 1.2195663, 0.174)
 sorting_offset = 8.305614
 
 [node name="plant26" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1609425814 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(1.0392411, 0, 0, 0, 1.0392411, 0, 0, 0, 1.0392411, 18.103891, 0.9455482, 0.327)
+transform = Transform3D(0.655, 0, 0, 0, 0.655, 0, 0, 0, 0.655, -5.3093505, 1.7715377, 0.327)
 sorting_offset = 10.209499
 
 [node name="plant27" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1598223092 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(1.0392411, 0, 0, 0, 1.0392411, 0, 0, 0, 1.0392411, 27.171604, 0.3359219, 0.327)
+transform = Transform3D(0.691, 0, 0, 0, 0.691, 0, 0, 0, 0.691, 20.225475, 0.56784666, 0.327)
 sorting_offset = 11.209499
 
 [node name="plant28" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1666055562 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.7610129, 0, 0, 0, 0.7610129, 0, 0, 0, 0.7610129, -27.939474, 1.8088242, 0.174)
+transform = Transform3D(0.638, 0, 0, 0, 0.638, 0, 0, 0, 0.638, -27.902147, 2.0214803, 0.174)
+sorting_offset = 8.305614
+
+[node name="plant31" parent="SubViewportContainer/SubViewport/SceneArt/PlantsAndRocks" unique_id=1338817220 instance=ExtResource("24_0xkg5")]
+transform = Transform3D(0.638, 0, 0, 0, 0.638, 0, 0, 0, 0.638, -19.403324, 0.7025001, 0.174)
 sorting_offset = 8.305614
 
 [node name="rock6" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1428225764 instance=ExtResource("33_oe8od")]
 transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -87.706, 0.965, 0)
 
 [node name="rock2" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1272377585 instance=ExtResource("29_4jg3e")]
-transform = Transform3D(1.009, 0, 0, 0, 1.009, 0, 0, 0, 1.009, -69.87949, 1.2428017, 0.618)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -69.89953, 1.0124658, 0.618)
 sorting_offset = 18.749554
 
 [node name="plant15" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=150959922 instance=ExtResource("22_ntdj0")]
-transform = Transform3D(1.1419737, 0, 0, 0, 1.1419737, 0, 0, 0, 1.1419737, -59.687298, 1.9352348, 0.163)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -59.687298, 1.3104553, 0.163)
 sorting_offset = 8.097498
 
 [node name="plant3" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1611476665 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.7537026, 0, 0, 0, 0.7537026, 0, 0, 0, 0.7537026, -56.262573, 0.7660204, 0.163)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -56.17424, 0.76341605, 0.163)
 sorting_offset = 8.097498
 
 [node name="plant12" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1367060943 instance=ExtResource("34_gs4p3")]
 transform = Transform3D(0.7537026, 0, 0, 0, 0.7537026, 0, 0, 0, 0.7537026, -65.97532, 2.0549755, 0.163)
 sorting_offset = 9.286498
 
+[node name="plant32" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=636676640 instance=ExtResource("34_gs4p3")]
+transform = Transform3D(0.7537026, 0, 0, 0, 0.7537026, 0, 0, 0, 0.7537026, -78.575806, 1.0273825, 0.163)
+sorting_offset = 9.286498
+
 [node name="plant13" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=252181373 instance=ExtResource("20_hqbyb")]
-transform = Transform3D(1.1419737, 0, 0, 0, 1.1419737, 0, 0, 0, 1.1419737, -92.64628, 2.1133564, 0.163)
+transform = Transform3D(0.772, 0, 0, 0, 0.772, 0, 0, 0, 0.772, -92.657745, 1.6201711, 0.163)
+sorting_offset = 8.097498
+
+[node name="plant30" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1808763999 instance=ExtResource("20_hqbyb")]
+transform = Transform3D(0.591, 0, 0, 0, 0.591, 0, 0, 0, 0.591, -71.59866, 1.3208878, 0.163)
 sorting_offset = 8.097498
 
 [node name="plant6" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1444654617 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.9468585, 0, 0, 0, 0.9468585, 0, 0, 0, 0.9468585, -100.82135, 3.0566971, 0.394)
+transform = Transform3D(0.621, 0, 0, 0, 0.621, 0, 0, 0, 0.621, -100.37403, 2.6323285, 0.394)
 sorting_offset = 11.478192
 
 [node name="plant14" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1242930505 instance=ExtResource("34_gs4p3")]
@@ -1365,19 +1503,35 @@ transform = Transform3D(0.9468585, 0, 0, 0, 0.9468585, 0, 0, 0, 0.9468585, -98.7
 sorting_offset = 13.667192
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1409479389 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.9468585, 0, 0, 0, 0.9468585, 0, 0, 0, 0.9468585, -86.55244, 0.8623388, 0.394)
+transform = Transform3D(0.664, 0, 0, 0, 0.664, 0, 0, 0, 0.664, -89.09468, 0.7445103, 0.394)
+sorting_offset = 12.478192
+
+[node name="plant29" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2066300854 instance=ExtResource("24_0xkg5")]
+transform = Transform3D(0.664, 0, 0, 0, 0.664, 0, 0, 0, 0.664, -64.58829, 1.8271511, 0.394)
 sorting_offset = 12.478192
 
 [node name="plant5" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2065999514 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.9267756, 0, 0, 0, 0.9267756, 0, 0, 0, 0.9267756, -95.67396, 4.0370317, 0.374)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -96.76372, 2.6477716, 0.374)
 sorting_offset = 11.111108
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2025688637 instance=ExtResource("23_xpa8k")]
-transform = Transform3D(0.9267756, 0, 0, 0, 0.9267756, 0, 0, 0, 0.9267756, -67.34601, 1.9743345, 0.374)
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -68.068886, 1.2290443, 0.374)
+sorting_offset = 11.111108
+
+[node name="plant27" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=835018492 instance=ExtResource("23_xpa8k")]
+transform = Transform3D(0.53, 0, 0, 0, 0.53, 0, 0, 0, 0.53, -107.43871, 1.1581117, 0.374)
+sorting_offset = 11.111108
+
+[node name="plant26" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2066911878 instance=ExtResource("23_xpa8k")]
+transform = Transform3D(0.478, 0, 0, 0, 0.478, 0, 0, 0, 0.478, 14.837292, 0.9541011, 0)
 sorting_offset = 11.111108
 
 [node name="plant7" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=169364587 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.9267756, 0, 0, 0, 0.9267756, 0, 0, 0, 0.9267756, -64.82913, 0.8425931, 0.374)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -65.850624, 0.7724906, 0.374)
+sorting_offset = 12.111108
+
+[node name="plant31" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=120220099 instance=ExtResource("24_0xkg5")]
+transform = Transform3D(0.566, 0, 0, 0, 0.566, 0, 0, 0, 0.566, -73.18345, 0.74256074, 0.374)
 sorting_offset = 12.111108
 
 [node name="plant16" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=898175093 instance=ExtResource("34_gs4p3")]
@@ -1385,11 +1539,15 @@ transform = Transform3D(0.9267756, 0, 0, 0, 0.9267756, 0, 0, 0, 0.9267756, -47.0
 sorting_offset = 13.300107
 
 [node name="plant8" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1969786335 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.644, 0, 0, 0, 0.644, 0, 0, 0, 0.644, -84.97595, 1.045162, 0.214)
+transform = Transform3D(0.543, 0, 0, 0, 0.543, 0, 0, 0, 0.543, -84.05153, 1.0113211, 0.214)
+sorting_offset = 8.06957
+
+[node name="plant28" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=952789426 instance=ExtResource("27_yyn4l")]
+transform = Transform3D(0.543, 0, 0, 0, 0.543, 0, 0, 0, 0.543, -67.01869, 2.0196378, 0.214)
 sorting_offset = 8.06957
 
 [node name="plant1" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=21479901 instance=ExtResource("22_p6v71")]
-transform = Transform3D(0.889, 0, 0, 0, 0.889, 0, 0, 0, 0.889, -99.81397, 1.7794137, 0.592)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -99.50993, 1.4840629, 0.592)
 sorting_offset = 16.248697
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/plant1" index="0" unique_id=444099138]
@@ -1399,84 +1557,115 @@ sorting_offset = 16.248697
 sorting_offset = 16.248697
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/plant1" index="2" unique_id=2077772446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5305557, 1.6956179, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2915344, 2.3087358, 0)
 sorting_offset = 16.248697
 
-[node name="plant9" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1966596847 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(1.0420744, 0, 0, 0, 1.0420744, 0, 0, 0, 1.0420744, -98.5181, 2.5838227, 0.475)
-sorting_offset = 14.020605
+[node name="plant6" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/plant1" unique_id=397988769]
+transform = Transform3D(0.826, 0, 0, 0, 0.826, 0, 0, 0, 0.826, 25.79206, -0.36372602, 0)
+sorting_offset = 6.592
+material_override = SubResource("ShaderMaterial_iksh5")
+texture = ExtResource("38_iu4h7")
 
-[node name="plant25" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=111731443 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(1.0859191, 0, 0, 0, 1.0859191, 0, 0, 0, 1.0859191, -80.31882, 0.83828187, 0.96998537)
+[node name="plant5" type="Sprite3D" parent="SubViewportContainer/SubViewport/SceneArt/plant1" unique_id=149704783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.0616, -0.26697242, 0)
+sorting_offset = 16.248697
+material_override = SubResource("ShaderMaterial_iu4h7")
+texture = ExtResource("37_gj3ms")
+
+[node name="plant9" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1966596847 instance=ExtResource("24_0xkg5")]
+transform = Transform3D(0.752, 0, 0, 0, 0.752, 0, 0, 0, 0.752, -98.524185, 2.4367056, 0.475)
 sorting_offset = 14.020605
-flip_h = true
 
 [node name="plant10" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=856720743 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(1.0420744, 0, 0, 0, 1.0420744, 0, 0, 0, 1.0420744, -96.67877, 1.7643696, 0.475)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -95.84151, 1.3514705, 0.475)
 sorting_offset = 13.020605
 
 [node name="plant11" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=156674442 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(1.0420744, 0, 0, 0, 1.0420744, 0, 0, 0, 1.0420744, -100.74109, 1.6428248, 0.475)
+transform = Transform3D(0.607, 0, 0, 0, 0.607, 0, 0, 0, 0.607, -102.083015, 2.6865423, 0.475)
 sorting_offset = 13.020605
 
 [node name="plant17" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=972545236 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.73, 0, 0, 0, 0.73, 0, 0, 0, 0.73, -102.94467, 2.8261175, 0.475)
+transform = Transform3D(0.549, 0, 0, 0, 0.549, 0, 0, 0, 0.549, -103.67107, 1.0264618, 0.475)
 sorting_offset = 13.020605
 
 [node name="rock3" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=980561299 instance=ExtResource("29_4jg3e")]
-transform = Transform3D(1.0420744, 0, 0, 0, 1.0420744, 0, 0, 0, 1.0420744, -93.32427, 1.476419, 0.475)
+transform = Transform3D(0.694, 0, 0, 0, 0.694, 0, 0, 0, 0.694, -94.37946, 1.0520502, 0.475)
 sorting_offset = 16.020605
 
 [node name="plant18" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=359200580 instance=ExtResource("25_xwrgd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.898026, 1.6352452, 0.475)
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, -62.346256, 1.1180736, 0.475)
 sorting_offset = 13.020605
 
 [node name="rock1" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=90051756 instance=ExtResource("28_mq4ix")]
-transform = Transform3D(1.0420744, 0, 0, 0, 1.0420744, 0, 0, 0, 1.0420744, -77.03533, 1.466367, 0.475)
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, -79.14187, 0.96890736, 0.475)
 sorting_offset = 13.020605
 
 [node name="rock4" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=854378030 instance=ExtResource("30_6stx2")]
-transform = Transform3D(0.745725, 0, 0, 0, 0.745725, 0, 0, 0, 0.745725, -89.83687, 0.88545257, 0.151)
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -90.036865, 0.857726, 0.151)
+sorting_offset = 8.865479
+
+[node name="rock8" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1036954056 instance=ExtResource("30_6stx2")]
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -75.1996, 0.8409495, 0.151)
+sorting_offset = 8.865479
+
+[node name="rock9" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=608576650 instance=ExtResource("30_6stx2")]
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -67.26156, 0.81528926, 0.151)
+sorting_offset = 8.865479
+
+[node name="rock12" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=864592695 instance=ExtResource("30_6stx2")]
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -73.676575, 0.840949, 0.151)
+sorting_offset = 8.865479
+
+[node name="rock10" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=918057734 instance=ExtResource("30_6stx2")]
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -55.27704, 0.7519633, 0.151)
+sorting_offset = 8.865479
+
+[node name="rock11" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1382965351 instance=ExtResource("30_6stx2")]
+transform = Transform3D(0.652, 0, 0, 0, 0.652, 0, 0, 0, 0.652, -58.752922, 0.7519633, 0.151)
 sorting_offset = 8.865479
 
 [node name="rock7" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=2135848252 instance=ExtResource("30_6stx2")]
-transform = Transform3D(0.745725, 0, 0, 0, 0.745725, 0, 0, 0, 0.745725, -82.86395, 0.870956, 0.151)
+transform = Transform3D(0.601, 0, 0, 0, 0.601, 0, 0, 0, 0.601, -86.04946, 0.8224458, 0.151)
 sorting_offset = 8.865479
 
 [node name="rock5" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1527681735 instance=ExtResource("32_5l674")]
-transform = Transform3D(0.745725, 0, 0, 0, 0.745725, 0, 0, 0, 0.745725, -81.642815, 0.9688403, 0.151)
+transform = Transform3D(0.493, 0, 0, 0, 0.493, 0, 0, 0, 0.493, -80.82642, 0.81972146, 0.151)
 sorting_offset = 8.865479
 
 [node name="plant19" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1816573198 instance=ExtResource("22_ntdj0")]
-transform = Transform3D(1.217, 0, 0, 0, 1.217, 0, 0, 0, 1.217, -74.84248, 2.0553932, 0.475)
+transform = Transform3D(0.559, 0, 0, 0, 0.559, 0, 0, 0, 0.559, -76.7187, 1.244036, 0.475)
 sorting_offset = 14.020605
 
 [node name="plant20" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1848280158 instance=ExtResource("27_yyn4l")]
-transform = Transform3D(0.7891657, 0, 0, 0, 0.7891657, 0, 0, 0, 0.7891657, -63.398174, 2.3218665, 0.214)
+transform = Transform3D(0.508, 0, 0, 0, 0.508, 0, 0, 0, 0.508, -64.451996, 0.88835883, 0.214)
 sorting_offset = 8.06957
 
 [node name="plant21" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=530965349 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.8422714, 0, 0, 0, 0.8422714, 0, 0, 0, 0.8422714, -53.787395, 0.5038231, 0.282)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -53.985973, 1.0411518, 0.282)
 sorting_offset = 9.365949
 
 [node name="plant21" parent="SubViewportContainer/SubViewport/SceneArt/plant21" unique_id=1302790259 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.8422714, 0, 0, 0, 0.8422714, 0, 0, 0, 0.8422714, -41.296326, 0.9007875, 0.282)
+transform = Transform3D(0.8422715, 0, 0, 0, 0.8422715, 0, 0, 0, 0.8422715, -47.148705, -0.036207497, 0.282)
+sorting_offset = 9.365949
+
+[node name="plant24" parent="SubViewportContainer/SubViewport/SceneArt/plant21" unique_id=9822753 instance=ExtResource("26_pd3dq")]
+transform = Transform3D(0.8422715, 0, 0, 0, 0.8422715, 0, 0, 0, 0.8422715, -55.432335, -0.08155635, 0.282)
 sorting_offset = 9.365949
 
 [node name="plant22" parent="SubViewportContainer/SubViewport/SceneArt/plant21" unique_id=1788196983 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.8422714, 0, 0, 0, 0.8422714, 0, 0, 0, 0.8422714, -21.248985, 0.65497553, 0.282)
+transform = Transform3D(0.6600001, 0, 0, 0, 0.6600001, 0, 0, 0, 0.6600001, -23.438606, 1.4717371, 0.282)
 sorting_offset = 9.365949
 
 [node name="plant23" parent="SubViewportContainer/SubViewport/SceneArt/plant21" unique_id=1136298555 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.8422714, 0, 0, 0, 0.8422714, 0, 0, 0, 0.8422714, -10.672371, 0.5594039, 0.282)
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -10.672371, 0.5594039, 0.282)
 sorting_offset = 9.365949
 
 [node name="plant22" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=522185280 instance=ExtResource("24_0xkg5")]
-transform = Transform3D(0.7430407, 0, 0, 0, 0.7430407, 0, 0, 0, 0.7430407, -41.14412, 0.3412376, 0.147)
+transform = Transform3D(0.7430407, 0, 0, 0, 0.7430407, 0, 0, 0, 0.7430407, -39.889153, 0.78554225, 0.147)
 sorting_offset = 7.7862277
 
 [node name="plant23" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1902772636 instance=ExtResource("26_pd3dq")]
-transform = Transform3D(0.6811178, 0, 0, 0, 0.6811178, 0, 0, 0, 0.6811178, -104.97043, 2.8169281, 0.041)
+transform = Transform3D(0.58, 0, 0, 0, 0.58, 0, 0, 0, 0.58, -105.401245, 2.6554117, 0.041)
 sorting_offset = 4.776261
 
 [node name="plant24" parent="SubViewportContainer/SubViewport/SceneArt" unique_id=1082171961 instance=ExtResource("22_p6v71")]
@@ -1484,12 +1673,15 @@ transform = Transform3D(1.0852655, 0, 0, 0, 1.0852655, 0, 0, 0, 1.0852655, 38.30
 sorting_offset = 11.043817
 
 [node name="plant2" parent="SubViewportContainer/SubViewport/SceneArt/plant24" index="0" unique_id=444099138]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -5.523985, 0.117536366, 0)
 sorting_offset = 11.043817
 
 [node name="plant3" parent="SubViewportContainer/SubViewport/SceneArt/plant24" index="1" unique_id=549258480]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -3.1766167, 0.11412716, 0)
 sorting_offset = 11.043817
 
 [node name="plant4" parent="SubViewportContainer/SubViewport/SceneArt/plant24" index="2" unique_id=2077772446]
+transform = Transform3D(0.66, 0, 0, 0, 0.66, 0, 0, 0, 0.66, -11.206957, 0.043419003, 0)
 sorting_offset = 11.043817
 
 [node name="Sprite3D" type="Sprite3D" parent="SubViewportContainer/SubViewport" unique_id=71388064]
@@ -1517,6 +1709,16 @@ texture = ExtResource("39_p1r7p")
 [node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Sprite3D3" unique_id=102621083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025287628, -0.17700529, 0)
 sorting_offset = 0.871
+texture = ExtResource("40_nl7ua")
+
+[node name="Sprite3D4" type="Sprite3D" parent="SubViewportContainer/SubViewport" unique_id=579115215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.56201, 3.1715002, 0)
+sorting_offset = 4.14
+texture = ExtResource("39_p1r7p")
+
+[node name="Sprite3D2" type="Sprite3D" parent="SubViewportContainer/SubViewport/Sprite3D4" unique_id=1159100369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025287628, -0.17700529, 0)
+sorting_offset = 6.113
 texture = ExtResource("40_nl7ua")
 
 [node name="CirclePartilcles" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1260425996]
@@ -1563,6 +1765,28 @@ color_ramp = SubResource("Gradient_lvb8c")
 
 [node name="LeavesParticles2" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1834805292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.082069, 7.716835, 0)
+sorting_offset = -4.0
+amount = 14
+lifetime = 25.92
+preprocess = 10.0
+draw_order = 1
+mesh = SubResource("QuadMesh_32vv6")
+emission_shape = 3
+emission_box_extents = Vector3(0.696, 3.249, 1)
+particle_flag_rotate_y = true
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 1.3
+angular_velocity_min = 60.85
+angular_velocity_max = 111.55
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+color = Color(0.90625, 0.8655901, 0.71650386, 1)
+color_ramp = SubResource("Gradient_lvb8c")
+
+[node name="LeavesParticles3" type="CPUParticles3D" parent="SubViewportContainer/SubViewport" unique_id=1585706829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.93747, 6.5764303, 0)
 sorting_offset = -4.0
 amount = 14
 lifetime = 25.92
@@ -1684,7 +1908,7 @@ hint = NodePath("../Label3D")
 
 [node name="IntroCamera" type="Camera3D" parent="SubViewportContainer/SubViewport/IntroManager" unique_id=1420957316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.278, 1.25, 27.078)
-fov = 11.0
+fov = 13.9
 
 [node name="TextboxTriggerArea1" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=955185111 node_paths=PackedStringArray("player", "dialogue_ui", "actors", "letter_handover", "button", "walk_target")]
 editor_description = "{Lady: turn} Oh hello you!
@@ -1738,7 +1962,7 @@ sprite_frames = SubResource("SpriteFrames_llpvu")
 autoplay = "default"
 
 [node name="TextboxTriggerArea3" type="Area3D" parent="SubViewportContainer/SubViewport" unique_id=262347254 node_paths=PackedStringArray("player", "dialogue_ui", "button", "walk_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.9194, 2.973071, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.412544, 2.973071, 0)
 script = ExtResource("40_vidjs")
 start_mode = 1
 player = NodePath("../Player")

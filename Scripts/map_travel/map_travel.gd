@@ -2,16 +2,14 @@ extends Control
 ## PROTOTYPE. The map: slides in from the right while the map item is in the hands, squeezing the
 ## world view, and takes the automat to another place with a fade to black.
 
-const MapLocation := preload("res://Scripts/map_travel/map_location.gd")
+const MapPlace := preload("res://Scripts/map_travel/map_place.gd")
 
 @export var dialogue : Node
 @export var view_container : SubViewportContainer
 ## Its children are the places.
 @export var locations : Node
 @export var scenery : Node3D
-@export var start_location : MapLocation
-## Shown over the head of someone who can be talked to.
-@export var talk_bubble : AnimatedSprite3D
+@export var start_location : MapPlace
 @export var map_item_name := "map"
 
 @export_group("Timing")
@@ -25,25 +23,19 @@ const MapLocation := preload("res://Scripts/map_travel/map_location.gd")
 @export_group("Texts")
 @export var rude_message := "(It would be rude to open the map while talking)"
 
-@export_group("Talk bubble")
-@export var bubble_gap := 0.05
-@export var bubble_hover_scale := 1.12
-
 @onready var panel : Control = $MapPanel
 @onready var points : Control = $MapPanel/Frame/Points
 @onready var fade : ColorRect = $Fade
 @onready var message : Label = $Message
-@onready var talk_button : Button = $TalkButton
 
-var current : MapLocation
+var current : MapPlace
 ## Places the automat has been to.
-var visited : Array[MapLocation] = []
+var visited : Array[MapPlace] = []
 var travelling := false
 ## 0 = closed, 1 = open.
 var open_amount := 0.0
 var was_rude := false
 var view_right_edge : float
-var bubble_scale : Vector3
 ## Every picture and block of the room with its own colour, so tints never pile up.
 var scenery_colors := {}
 var scenery_visible := {}
@@ -53,12 +45,9 @@ var message_tween : Tween
 
 func _ready() -> void:
 	view_right_edge = view_container.offset_right
-	bubble_scale = talk_bubble.scale
-	talk_bubble.visible = false
 	fade.color.a = 0.0
 	message.modulate.a = 0.0
 	view_container.resized.connect(func(): GlobalManager.world_view._set_ui_size())
-	talk_button.pressed.connect(_on_talk_pressed)
 	points.picked.connect(travel_to)
 
 	_remember_scenery()
@@ -80,7 +69,6 @@ func _process(delta : float) -> void:
 		open_amount = move_toward(open_amount, target, delta / maxf(slide_time, 0.001))
 		_place_panel()
 	_hide_aim_boxes(target > 0.0)
-	_update_talk_bubble()
 
 
 # -----------------------------
@@ -95,23 +83,23 @@ func is_map_allowed() -> bool:
 	return has_map_in_hands() and not travelling and not dialogue.in_interaction()
 
 
-func is_open(location : MapLocation) -> bool:
+func is_open(location : MapPlace) -> bool:
 	return location.opens_after.all(dialogue.is_finished)
 
 
-func is_someone_at(location : MapLocation) -> bool:
+func is_someone_at(location : MapPlace) -> bool:
 	return location.character != null and not dialogue.is_finished(location.character.person_name)
 
 
 ## Not visited yet, or someone there still has something to say.
-func has_something_new(location : MapLocation) -> bool:
+func has_something_new(location : MapPlace) -> bool:
 	return location not in visited or is_someone_at(location)
 
 
-func get_locations() -> Array[MapLocation]:
-	var found : Array[MapLocation] = []
+func get_locations() -> Array[MapPlace]:
+	var found : Array[MapPlace] = []
 	for child in locations.get_children():
-		if child is MapLocation:
+		if child is MapPlace:
 			found.append(child)
 	return found
 
@@ -162,7 +150,7 @@ func hide_message() -> void:
 # -----------------------------
 # TRAVEL
 # -----------------------------
-func travel_to(location : MapLocation) -> void:
+func travel_to(location : MapPlace) -> void:
 	if location == current or not is_map_allowed() or not is_open(location):
 		return
 	travelling = true
@@ -182,7 +170,7 @@ func travel_to(location : MapLocation) -> void:
 	travelling = false
 
 
-func _arrive_at(location : MapLocation) -> void:
+func _arrive_at(location : MapPlace) -> void:
 	current = location
 	if location not in visited:
 		visited.append(location)
@@ -190,6 +178,12 @@ func _arrive_at(location : MapLocation) -> void:
 	for child in GlobalManager.world_view.get_parent().get_children():
 		if child is RandomItem:
 			child.queue_free()
+	_show_place(location)
+	points.queue_redraw_all()
+
+
+## What the automat sees there. Levels with real rooms do this in their own way (level_travel.gd).
+func _show_place(location : MapPlace) -> void:
 	for each in get_locations():
 		if each.character:
 			_set_present(each.character, false)
@@ -197,8 +191,6 @@ func _arrive_at(location : MapLocation) -> void:
 	if is_someone_at(location):
 		location.character.position = location.stand_at
 		_set_present(location.character, true)
-		_place_bubble(location.character)
-	points.queue_redraw_all()
 
 
 func _set_present(person : RandomPerson, present : bool) -> void:
@@ -220,7 +212,7 @@ func _remember_scenery() -> void:
 			scenery_colors[part] = part.material_override.albedo_color
 
 
-func _dress_room(location : MapLocation) -> void:
+func _dress_room(location : MapPlace) -> void:
 	for part in scenery_visible:
 		part.visible = scenery_visible[part] and part not in location.hidden_scenery
 	for part in scenery_colors:
@@ -233,47 +225,3 @@ func _dress_room(location : MapLocation) -> void:
 	var middle : float = GlobalManager.world_view.get_parent().global_position.x
 	scenery.scale.x = -1.0 if location.mirrored else 1.0
 	scenery.position.x = 2.0 * middle - scenery_position.x if location.mirrored else scenery_position.x
-
-
-# -----------------------------
-# TALK BUBBLE
-# -----------------------------
-## Right above the drawn head, whatever empty space the picture has around it.
-func _place_bubble(person : RandomPerson) -> void:
-	var sprite := person.squish_target
-	var texture : Texture2D = sprite.texture if sprite is Sprite3D else sprite.sprite_frames.get_frame_texture(&"idle", 0)
-	var image := texture.get_image()
-	if image.is_compressed():
-		image.decompress()
-	var drawn := image.get_used_rect()
-	var head := Vector2(drawn.get_center().x - image.get_width() / 2.0, image.get_height() / 2.0 - drawn.position.y) * sprite.pixel_size
-	var bubble_image := talk_bubble.sprite_frames.get_frame_texture(talk_bubble.animation, 0).get_image()
-	if bubble_image.is_compressed():
-		bubble_image.decompress()
-	var bubble_bottom := (bubble_image.get_used_rect().end.y - bubble_image.get_height() / 2.0) * talk_bubble.pixel_size * bubble_scale.y
-	talk_bubble.global_position = sprite.global_transform * Vector3(head.x, head.y, 0.0) + Vector3.UP * (bubble_bottom + bubble_gap)
-	talk_bubble.play()
-
-
-func _update_talk_bubble() -> void:
-	var view := GlobalManager.world_view
-	var hands_free := view.object_to_shoot == null and not view.throw_in_flight and not GlobalManager.cursor_body.dragging
-	var can_talk : bool = current != null and is_someone_at(current) and not dialogue.in_interaction() and not dialogue.in_conversation
-	talk_bubble.visible = can_talk and hands_free
-	talk_button.visible = talk_bubble.visible and not travelling
-	if not talk_button.visible:
-		return
-
-	# An unseen button over the bubble, so the cursor reacts and the click never charges a throw.
-	var to_pixels := view_container.size / view.get_viewport().get_visible_rect().size
-	var middle := view.unproject_position(talk_bubble.global_position) * to_pixels
-	var above := view.unproject_position(talk_bubble.global_position + Vector3.UP * talk_bubble.pixel_size * bubble_scale.y * 130.0) * to_pixels
-	var half := middle.distance_to(above)
-	talk_button.size = Vector2.ONE * half * 2.0
-	talk_button.position = middle - Vector2.ONE * half
-	talk_bubble.scale = bubble_scale * (bubble_hover_scale if talk_button.is_hovered() else 1.0)
-
-
-func _on_talk_pressed() -> void:
-	if not travelling and is_someone_at(current):
-		dialogue.start_interaction(current.character.person_name)

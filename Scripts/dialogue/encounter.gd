@@ -5,6 +5,9 @@ class_name Encounter extends Resource
 
 @export var character : CharacterData
 @export var dialogue : DialogueResource
+## Title they call out from until an item hits them, without stopping the player. Empty = silent.
+## Only used in the map scene, and only in a character's first encounter.
+@export var greeting_title : String
 ## Title played when the encounter starts. Empty = no intro.
 @export var intro_title : String
 @export var reactions : Array[ItemReaction]

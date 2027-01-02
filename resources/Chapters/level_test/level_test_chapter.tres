@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Chapter" format=3 uid="uid://cwjp5i7fj68i4"]
+
+[ext_resource type="Script" uid="uid://bvdc7166winy6" path="res://Scripts/dialogue/encounter.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dxwjoiqpjycy1" path="res://resources/Chapters/office/3_small_worker.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dgv5lnmv5lp88" path="res://resources/Chapters/office/6_printer_first.tres" id="3"]
+[ext_resource type="Resource" uid="uid://ql60byp68vwb" path="res://resources/Chapters/level_test/small_worker_stage_2.tres" id="3_l4o2p"]
+[ext_resource type="Resource" uid="uid://b6cgkqabtaypf" path="res://resources/Chapters/office/7_printer_second.tres" id="4"]
+[ext_resource type="Script" uid="uid://cqatbc82djfd8" path="res://Scripts/dialogue/chapter.gd" id="5"]
+
+[resource]
+script = ExtResource("5")
+encounters = Array[ExtResource("1")]([ExtResource("2"), ExtResource("3_l4o2p"), ExtResource("3"), ExtResource("4")])
+scene_path = "res://Scenes/level_test.tscn"

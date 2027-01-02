@@ -28,6 +28,7 @@ const ANIMATION_COLUMN := 130.0
 const PORT_INTRO := 0
 const PORT_ITEMS := 1
 const PORT_OTHER := 2
+const PORT_GREETING := 3
 const TYPE_DIALOGUE := 0
 const TYPE_FLOW := 1
 const MENU_CONVERSATION := 0
@@ -239,10 +240,8 @@ func _load_lists() -> void:
 	_collect_items(scene)
 	if items.is_empty():
 		_use_default_items()
-	var player := scene.get_node_or_null("AnimationPlayer") as AnimationPlayer
-	if player:
-		scene_animations = Array(player.get_animation_list())
-		scene_animations.sort()
+	scene_animations = Array(chapter.get_scene_animations(scene))
+	scene_animations.sort()
 	for id in speakers:
 		var names := Array(chapter.get_character_animations(scene, id))
 		names.sort()
@@ -351,12 +350,16 @@ func _show_empty_chapter() -> void:
 	doc = null
 	dirty = false
 	conversation_nodes = {}
+	_clear_graph()
+	_set_status("This chapter is empty. Click + Character to start", colors.status_ok)
+
+
+func _clear_graph() -> void:
 	graph.clear_connections()
 	for child in graph.get_children():
 		if child is GraphNode:
 			graph.remove_child(child)
 			child.queue_free()
-	_set_status("This chapter is empty. Click + Character to start", colors.status_ok)
 
 
 func _ask(title : String, fields : Array, on_confirm : Callable) -> void:
@@ -542,11 +545,15 @@ func open_character(index : int) -> void:
 	for source in chapter.encounters:
 		if source.character.id == character_id:
 			stages.append({ name = _encounter_name(source), source = source, encounter = source.duplicate(true), is_new = false })
-	doc = DialogueDoc.load_file(stages[0].source.dialogue.resource_path)
+	var path : String = stages[0].source.dialogue.resource_path
+	if doc and doc.path != path:
+		# Otherwise windows with the same title would take the last character's places
+		_clear_graph()
+	doc = DialogueDoc.load_file(path)
 	dirty = false
 	_load_layout()
 	_build_graph()
-	graph.set_deferred("scroll_offset", Vector2(-40, -40))
+	_scroll_to_start()
 
 
 func _open_character_id(id : String) -> void:
@@ -569,6 +576,7 @@ func save() -> void:
 		if result != OK:
 			break
 		var source : Encounter = stage.source
+		source.greeting_title = stage.encounter.greeting_title
 		source.intro_title = stage.encounter.intro_title
 		source.other_title = stage.encounter.other_title
 		source.other_animation = stage.encounter.other_animation
@@ -639,8 +647,16 @@ func arrange() -> void:
 			graph.remove_child(child)
 			child.queue_free()
 	_build_graph()
-	graph.set_deferred("scroll_offset", Vector2(-40, -40))
+	_scroll_to_start()
 	_mark_dirty()
+
+
+## Starts at the first stage with its greeting in view, or in the corner when there is none.
+func _scroll_to_start() -> void:
+	var start := Vector2.ZERO
+	if conversation_nodes.has(stages[0].encounter.greeting_title):
+		start = positions[_stage_key(stages[0])].min(positions[stages[0].encounter.greeting_title])
+	graph.set_deferred("scroll_offset", start * graph.zoom - Vector2(40, 40))
 
 
 func _load_layout() -> void:
@@ -790,11 +806,34 @@ func _place_defaults() -> void:
 			if not positions.has(_next_box_name(stage)):
 				positions[_next_box_name(stage)] = Vector2(x, 0)
 			x += STAGE_WIDTH + GAP
+	for stage in stages:
+		var greeting = doc.get_conversation(stage.encounter.greeting_title)
+		if greeting != null and not positions.has(greeting.title):
+			positions[greeting.title] = _free_spot_above(stage, greeting)
 	var loose_y := 0.0
 	for conversation in doc.conversations:
 		if not positions.has(conversation.title):
 			positions[conversation.title] = Vector2(x, loose_y)
 			loose_y += _estimated_height(conversation)
+
+
+## Next to a stage and a bit higher, moved up until it covers nothing.
+func _free_spot_above(stage : Dictionary, conversation : Dictionary) -> Vector2:
+	var height := _estimated_height(conversation)
+	var spot := Rect2(positions[_stage_key(stage)] + Vector2(STAGE_WIDTH + GAP, -height), Vector2(NODE_WIDTH, height))
+	var others := []
+	for other in doc.conversations:
+		if other != conversation and positions.has(other.title):
+			var width := COLLAPSED_WIDTH if collapsed.has(other.title) else NODE_WIDTH
+			others.append(Rect2(positions[other.title], Vector2(width, _estimated_height(other))))
+	for other in stages:
+		if positions.has(_stage_key(other)):
+			others.append(Rect2(positions[_stage_key(other)], Vector2(STAGE_WIDTH, 200)))
+	others.sort_custom(func(a, b): return a.position.y > b.position.y)
+	for other in others:
+		if spot.intersects(other):
+			spot.position.y = other.position.y - height
+	return spot.position
 
 
 ## Columns tighten up when every conversation is collapsed.
@@ -838,6 +877,8 @@ func _draw_connections() -> void:
 		var encounter : Encounter = stage.encounter
 		if conversation_nodes.has(encounter.intro_title):
 			graph.connect_node(key, PORT_INTRO, encounter.intro_title, 0)
+		if conversation_nodes.has(encounter.greeting_title):
+			graph.connect_node(key, PORT_GREETING, encounter.greeting_title, 0)
 		var wired := {}
 		for reaction in encounter.reactions:
 			if conversation_nodes.has(reaction.dialogue_title) and not wired.has(reaction.dialogue_title):
@@ -865,7 +906,7 @@ func _draw_connections() -> void:
 func _stages_reaching(title : String) -> Array:
 	var reaching := []
 	for stage in stages:
-		var queue := _stage_titles(stage.encounter)
+		var queue := _stage_titles(stage.encounter) + [stage.encounter.greeting_title]
 		var seen := {}
 		while not queue.is_empty():
 			var current : String = queue.pop_front()
@@ -976,6 +1017,10 @@ func _build_stage_node(stage : Dictionary) -> GraphNode:
 	node.set_slot(PORT_INTRO, true, TYPE_FLOW, colors.flow, true, TYPE_DIALOGUE, colors.wire)
 	node.set_slot(PORT_ITEMS, false, 0, colors.wire, true, TYPE_DIALOGUE, colors.wire)
 	node.set_slot(PORT_OTHER, false, 0, colors.wire, true, TYPE_DIALOGUE, colors.wire)
+	# Once an item has hit them the talk goes on by itself, so only the first stage can greet
+	if stages.find(stage) == 0 or encounter.greeting_title != "":
+		node.add_child(_port_label("Until an item hits them"))
+		node.set_slot(PORT_GREETING, false, 0, colors.wire, true, TYPE_DIALOGUE, colors.wire)
 	return node
 
 
@@ -1037,6 +1082,8 @@ func _build_conversation_node(conversation : Dictionary) -> GraphNode:
 func _add_start_rows(node : GraphNode, stage : Dictionary, conversation : Dictionary) -> void:
 	var encounter : Encounter = stage.encounter
 	var prefix := _stage_label(stage) + ": " if stages.size() > 1 else ""
+	if encounter.greeting_title == conversation.title:
+		node.add_child(_muted_label(prefix + "Until an item hits them. The player can do things meanwhile"))
 	if encounter.intro_title == conversation.title:
 		node.add_child(_muted_label(prefix + "When they appear"))
 	var has_items := false
@@ -1121,10 +1168,17 @@ func _refresh_endings() -> void:
 		elif doc.get_conversation(conversation.exit) != null:
 			ending.text = "Then: continues"
 			ending.remove_theme_color_override("font_color")
+		elif _is_greeting(title):
+			ending.text = "Then: silent, or starts over (Greeting Rounds on their place in the map scene)"
+			ending.remove_theme_color_override("font_color")
 		else:
 			ending.text = "Then: back to choosing items (drag from here to continue)"
 			ending.remove_theme_color_override("font_color")
 		_update_collapsed_summary(conversation, conversation_nodes[title])
+
+
+func _is_greeting(title : String) -> bool:
+	return stages.any(func(stage): return stage.encounter.greeting_title == title)
 
 
 func _build_row(conversation : Dictionary, data : Dictionary) -> HBoxContainer:
@@ -1375,6 +1429,8 @@ func _update_collapsed_summary(conversation : Dictionary, node : GraphNode) -> v
 		return
 	var starts := []
 	for stage in stages:
+		if stage.encounter.greeting_title == conversation.title:
+			starts.append("until hit")
 		if stage.encounter.intro_title == conversation.title:
 			starts.append("appears")
 		if stage.encounter.other_title == conversation.title and "any other item" not in starts:
@@ -1511,6 +1567,8 @@ func _add_reaction(stage : Dictionary, conversation : Dictionary) -> bool:
 func _delete_conversation(title : String) -> void:
 	for stage in stages:
 		var encounter : Encounter = stage.encounter
+		if encounter.greeting_title == title:
+			encounter.greeting_title = ""
 		if encounter.intro_title == title:
 			encounter.intro_title = ""
 		if encounter.other_title == title:
@@ -1545,6 +1603,8 @@ func _set_target(from_node : String, from_port : int, title : String) -> void:
 	match from_port:
 		PORT_INTRO:
 			encounter.intro_title = title
+		PORT_GREETING:
+			encounter.greeting_title = title
 		PORT_OTHER:
 			encounter.other_title = title
 		PORT_ITEMS:
@@ -1631,6 +1691,8 @@ func _create_conversation_from(from : String, from_port : int, at : Vector2) -> 
 	var base := "conversation"
 	if stage and from_port == PORT_INTRO:
 		base = "intro"
+	elif stage and from_port == PORT_GREETING:
+		base = "greeting"
 	var conversation := doc.add_conversation(base)
 	conversation.rows.append({ kind = "line", speaker = character_id, text = "", anim = "", tint = "" })
 	positions[conversation.title] = at
@@ -1656,6 +1718,7 @@ func _problems() -> Array:
 		var encounter : Encounter = stage.encounter
 		for title in _stage_titles(encounter):
 			wired[title] = true
+		wired[encounter.greeting_title] = true
 		for reaction in encounter.reactions:
 			if reaction.preview.strip_edges() == "":
 				problems.append("%s in %s has no preview" % [reaction.item, _stage_label(stage).to_lower()])
@@ -1664,6 +1727,8 @@ func _problems() -> Array:
 		for row in conversation.rows:
 			if row.kind == "shared":
 				wired[row.title] = true
+		if conversation.moves_on and _is_greeting(conversation.title):
+			problems.append("a greeting can't move on to what comes next")
 		if conversation.moves_on:
 			for stage in _stages_reaching(conversation.title):
 				if _next_encounter(stage) == null:

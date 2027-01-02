@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/map_travel/map_place.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/level/editor_only.gd" id="2"]
+
+[node name="Stop" type="Marker3D"]
+gizmo_extents = 0.5
+script = ExtResource("1")
+
+[node name="Preview" type="Camera3D" parent="."]
+fov = 70.0
+script = ExtResource("2")

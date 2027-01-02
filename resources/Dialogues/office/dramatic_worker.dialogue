@@ -1,3 +1,9 @@
+~ greeting
+# label: Greeting
+dramatic_worker: PLACEHOLDER dramatic worker 1
+dramatic_worker: PLACEHOLDER dramatic worker 2
+=> END
+
 ~ intro
 do play_and_wait("dramatic_worker_enter")
 do play("dramatic_worker_idle")

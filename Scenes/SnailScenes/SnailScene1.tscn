@@ -1085,7 +1085,6 @@ camera_controller = NodePath("../Camera/CameraController")
 
 [node name="AnimatedSprite3D" parent="SubViewportContainer/SubViewport/Player/Visual" parent_id_path=PackedInt32Array(703592526, 2073557354) index="0" unique_id=1344875914]
 sorting_offset = 40.0
-animation = &"come_out"
 
 [node name="Camera" type="Node3D" parent="SubViewportContainer/SubViewport" unique_id=425454372]
 

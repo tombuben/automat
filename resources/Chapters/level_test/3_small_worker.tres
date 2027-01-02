@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Encounter" format=3 uid="uid://bsvbk5vr23jhs"]
+
+[ext_resource type="Resource" path="res://resources/Characters/small_worker.tres" id="1_5tq7c"]
+[ext_resource type="Resource" uid="uid://degk138vm5e4d" path="res://resources/Dialogues/office/small_worker.dialogue" id="2_j38bd"]
+[ext_resource type="Script" uid="uid://bsffxurvnao5k" path="res://Scripts/dialogue/item_reaction.gd" id="3_u1oop"]
+[ext_resource type="Script" uid="uid://bvdc7166winy6" path="res://Scripts/dialogue/encounter.gd" id="4_wuph7"]
+
+[sub_resource type="Resource" id="Resource_qcbp3"]
+script = ExtResource("3_u1oop")
+preview = "Here you go"
+dialogue_title = "large_coffee"
+animation = "coffee"
+
+[sub_resource type="Resource" id="Resource_41gto"]
+script = ExtResource("3_u1oop")
+item = "coffee_medium"
+preview = "Here you go"
+dialogue_title = "medium_coffee"
+animation = "coffee"
+
+[sub_resource type="Resource" id="Resource_4vk2j"]
+script = ExtResource("3_u1oop")
+item = "rubber_duck"
+preview = "Look, its my duck"
+dialogue_title = "duck"
+animation = ""
+
+[sub_resource type="Resource" id="Resource_gep8s"]
+script = ExtResource("3_u1oop")
+item = "moral_compass"
+preview = "I dont think filing complaints should be legal"
+dialogue_title = "compass"
+animation = ""
+
+[resource]
+script = ExtResource("4_wuph7")
+character = ExtResource("1_5tq7c")
+dialogue = ExtResource("2_j38bd")
+greeting_title = "greeting"
+intro_title = "intro"
+reactions = Array[ExtResource("3_u1oop")]([SubResource("Resource_qcbp3"), SubResource("Resource_41gto"), SubResource("Resource_4vk2j"), SubResource("Resource_gep8s")])
+other_title = "wrong_item"

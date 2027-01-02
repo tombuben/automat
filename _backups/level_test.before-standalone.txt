@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://d3aax2mvvxsjp"]
+
+[ext_resource type="PackedScene" path="res://Scenes/automat_base.tscn" id="1_bk3uc"]
+[ext_resource type="PackedScene" uid="uid://t6mfj7fqtyli" path="res://Prefabs/NPCs/small_worker.tscn" id="2_meq67"]
+[ext_resource type="PackedScene" path="res://Prefabs/Level/stop.tscn" id="3_3rhg7"]
+[ext_resource type="PackedScene" uid="uid://utw2m5k15duk" path="res://Prefabs/NPCs/printer.tscn" id="4_aqqml"]
+[ext_resource type="Texture2D" uid="uid://jhhglfdduxhd" path="res://Assets/ChapterAssets/office/paper.png" id="5_7f2hg"]
+[ext_resource type="PackedScene" path="res://Prefabs/ghost_trail.tscn" id="6_x3fiy"]
+[ext_resource type="Resource" path="res://resources/Chapters/level_test/level_test_chapter.tres" id="7_u2n6r"]
+
+[sub_resource type="StandardMaterial3D" id="grey_1"]
+albedo_color = Color(0.2, 0.23, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_2"]
+albedo_color = Color(0.3, 0.36, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_3"]
+albedo_color = Color(0.42, 0.47, 0.52, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_4"]
+albedo_color = Color(0.27, 0.22, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_5"]
+albedo_color = Color(0.45, 0.37, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_6"]
+albedo_color = Color(0.55, 0.45, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_7"]
+albedo_color = Color(0.6, 0.5, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="paper_material"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_7f2hg")
+
+[sub_resource type="QuadMesh" id="paper_mesh"]
+material = SubResource("paper_material")
+
+[sub_resource type="StandardMaterial3D" id="grey_8"]
+albedo_color = Color(0.16, 0.24, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_9"]
+albedo_color = Color(0.25, 0.4, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="grey_10"]
+albedo_color = Color(0.35, 0.5, 0.4, 1)
+
+[sub_resource type="Animation" id="printer_leave"]
+resource_name = "printer_leave"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Level/PrinterRoom/Printer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-4, 1.17, -1), Vector3(-13.236, 1.17, -1)]
+}
+
+[sub_resource type="Animation" id="printer_particles"]
+resource_name = "printer_particles"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Level/PrinterRoom/Printer/CPUParticles3D3:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.30864382, 5.0226474),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="small_worker_leave"]
+resource_name = "small_worker_leave"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Level/Reception/small_worker:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.248, 0.37, 0), Vector3(-9.808, 0.37, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="level_animations"]
+_data = {
+&"printer_leave": SubResource("printer_leave"),
+&"printer_particles": SubResource("printer_particles"),
+&"small_worker_leave": SubResource("small_worker_leave")
+}
+
+[node name="LevelTest" unique_id=1866865746 instance=ExtResource("1_bk3uc")]
+
+[node name="Reception" type="Node3D" parent="Level" index="0" unique_id=681475018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.465, -0.369, 0.004)
+
+[node name="Floor" type="CSGBox3D" parent="Level/Reception" index="0" unique_id=1979790433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1)
+use_collision = true
+size = Vector3(14, 1, 20)
+material = SubResource("grey_1")
+
+[node name="WallBack" type="CSGBox3D" parent="Level/Reception" index="1" unique_id=141636027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3269043, -6)
+use_collision = true
+size = Vector3(12, 10.653809, 1)
+material = SubResource("grey_2")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level/Reception" index="2" unique_id=1150913659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 5.2816772, 0.99999994)
+use_collision = true
+size = Vector3(1, 10.5633545, 20)
+material = SubResource("grey_2")
+
+[node name="WallRight" type="CSGBox3D" parent="Level/Reception" index="3" unique_id=312001996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 5.3324585, 0.99999994)
+use_collision = true
+size = Vector3(1, 10.664917, 20)
+material = SubResource("grey_2")
+
+[node name="DeskLeft" type="CSGBox3D" parent="Level/Reception" index="4" unique_id=816486745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 0)
+use_collision = true
+size = Vector3(2.5, 1, 4)
+material = SubResource("grey_3")
+
+[node name="DeskRight" type="CSGBox3D" parent="Level/Reception" index="5" unique_id=177045219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -1)
+use_collision = true
+size = Vector3(2.5, 1, 4)
+material = SubResource("grey_3")
+
+[node name="small_worker" parent="Level/Reception" index="6" unique_id=1605678516 instance=ExtResource("2_meq67")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24800003, 0.37, 0)
+hitstop_duration = 0.07
+shake_strength = 14.0
+shake_duration = 0.2
+shake_frequency = 35.0
+
+[node name="Stop" parent="Level/Reception" index="7" unique_id=1197063549 node_paths=PackedStringArray("character") instance=ExtResource("3_3rhg7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83, 4.75)
+title = "Reception"
+character = NodePath("../small_worker")
+
+[node name="PrinterRoom" type="Node3D" parent="Level" index="1" unique_id=676519434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.465, -0.369, 0.004)
+
+[node name="Floor" type="CSGBox3D" parent="Level/PrinterRoom" index="0" unique_id=971446924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1)
+use_collision = true
+size = Vector3(22, 1, 20)
+material = SubResource("grey_4")
+
+[node name="Ceiling" type="CSGBox3D" parent="Level/PrinterRoom" index="1" unique_id=321344497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 1)
+use_collision = true
+size = Vector3(22, 1, 20)
+material = SubResource("grey_4")
+
+[node name="WallBack" type="CSGBox3D" parent="Level/PrinterRoom" index="2" unique_id=1598694039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -7)
+use_collision = true
+size = Vector3(20, 6, 1)
+material = SubResource("grey_5")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level/PrinterRoom" index="3" unique_id=1988352570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3, 1)
+use_collision = true
+size = Vector3(1, 6, 20)
+material = SubResource("grey_5")
+
+[node name="WallRight" type="CSGBox3D" parent="Level/PrinterRoom" index="4" unique_id=1297792307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3, 1)
+use_collision = true
+size = Vector3(1, 6, 20)
+material = SubResource("grey_5")
+
+[node name="Light" type="OmniLight3D" parent="Level/PrinterRoom" index="5" unique_id=2025876412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1)
+light_color = Color(1, 0.85, 0.65, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="ShelfBack" type="CSGBox3D" parent="Level/PrinterRoom" index="6" unique_id=73709051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -5.5)
+use_collision = true
+size = Vector3(6, 3, 1.5)
+material = SubResource("grey_6")
+
+[node name="Boxes" type="CSGBox3D" parent="Level/PrinterRoom" index="7" unique_id=1660578511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.75, 1)
+use_collision = true
+size = Vector3(2, 1.5, 2)
+material = SubResource("grey_7")
+
+[node name="Counter" type="CSGBox3D" parent="Level/PrinterRoom" index="8" unique_id=2042596646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.6, 0)
+use_collision = true
+size = Vector3(2, 1.2, 5)
+material = SubResource("grey_6")
+
+[node name="Printer" parent="Level/PrinterRoom" index="9" unique_id=932946999 instance=ExtResource("4_aqqml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.17, -1)
+hitstop_duration = 0.07
+shake_strength = 14.0
+shake_duration = 0.2
+shake_frequency = 35.0
+
+[node name="CPUParticles3D3" type="CPUParticles3D" parent="Level/PrinterRoom/Printer" index="5" unique_id=1085387727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.074410915)
+sorting_offset = 15.283
+emitting = false
+amount = 51
+lifetime = 10.0
+one_shot = true
+speed_scale = 2.45
+mesh = SubResource("paper_mesh")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(1, 3.241, 0)
+spread = 106.24
+gravity = Vector3(0, 0, 0)
+radial_accel_max = 2.0
+
+[node name="StopDoor" parent="Level/PrinterRoom" index="10" unique_id=71887963 node_paths=PackedStringArray("connected_to") instance=ExtResource("3_3rhg7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83, 8)
+title = "Printer room, door"
+map_point = Vector2(1, 0)
+connected_to = NodePath("../../Reception/Stop")
+
+[node name="StopPrinter" parent="Level/PrinterRoom" index="11" unique_id=1026773531 node_paths=PackedStringArray("connected_to", "character") instance=ExtResource("3_3rhg7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.515, 1.83, 2.78)
+title = "Printer room, printer"
+map_point = Vector2(1, -1)
+connected_to = NodePath("../StopDoor")
+character = NodePath("../Printer")
+greeting_delay = 2.5
+greeting_silence = 6.0
+
+[node name="Storage" type="Node3D" parent="Level" index="2" unique_id=937392302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.465, -0.369, 0.004)
+
+[node name="Floor" type="CSGBox3D" parent="Level/Storage" index="0" unique_id=1378000783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1)
+use_collision = true
+size = Vector3(10, 1, 20)
+material = SubResource("grey_8")
+
+[node name="Ceiling" type="CSGBox3D" parent="Level/Storage" index="1" unique_id=1510866257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 1)
+use_collision = true
+size = Vector3(10, 1, 20)
+material = SubResource("grey_8")
+
+[node name="WallBack" type="CSGBox3D" parent="Level/Storage" index="2" unique_id=1648971430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -3)
+use_collision = true
+size = Vector3(8, 6, 1)
+material = SubResource("grey_9")
+
+[node name="WallLeft" type="CSGBox3D" parent="Level/Storage" index="3" unique_id=890711889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3, 1)
+use_collision = true
+size = Vector3(1, 6, 20)
+material = SubResource("grey_9")
+
+[node name="WallRight" type="CSGBox3D" parent="Level/Storage" index="4" unique_id=459895334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3, 1)
+use_collision = true
+size = Vector3(1, 6, 20)
+material = SubResource("grey_9")
+
+[node name="Light" type="OmniLight3D" parent="Level/Storage" index="5" unique_id=1307207295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1)
+light_color = Color(0.65, 1, 0.8, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="CrateBig" type="CSGBox3D" parent="Level/Storage" index="6" unique_id=1815698234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.9, 0)
+use_collision = true
+size = Vector3(1.8, 1.8, 1.8)
+material = SubResource("grey_10")
+
+[node name="CrateSmall" type="CSGBox3D" parent="Level/Storage" index="7" unique_id=568041052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.5, 1)
+use_collision = true
+material = SubResource("grey_10")
+
+[node name="Stop" parent="Level/Storage" index="8" unique_id=1660870453 node_paths=PackedStringArray("connected_to") instance=ExtResource("3_3rhg7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.83, 6)
+title = "Storage"
+map_point = Vector2(-1, 0)
+connected_to = NodePath("../../Reception/Stop")
+opens_after = Array[String](["small_worker"])
+
+[node name="WorldView" parent="UI Control/Right viewport/SubViewport/Node3D" parent_id_path=PackedInt32Array(449177842) index="0" unique_id=1226399393]
+ghost_trail_scene = ExtResource("6_x3fiy")
+
+[node name="Title" parent="UI Control/MapUI/MapPanel/Header" parent_id_path=PackedInt32Array(970682494) index="0" unique_id=23809930]
+text = "Test level"
+
+[node name="LevelAnimations" parent="." index="9"]
+libraries/ = SubResource("level_animations")
+
+[node name="DialogueManager" parent="." index="10" unique_id=1924117671]
+chapter = ExtResource("7_u2n6r")
+
+[editable path="Automat"]

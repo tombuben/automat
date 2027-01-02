@@ -28,6 +28,7 @@ func check_for_mistakes() -> Array[String]:
 
 		var titles := encounter.dialogue.get_titles()
 		var used_items := {}
+		_check_title(encounter.greeting_title, titles, label + " greeting", problems)
 		_check_title(encounter.intro_title, titles, label + " intro", problems)
 		_check_title(encounter.other_title, titles, label + " any other item", problems)
 		_check_animation(scene, encounter.character.id, encounter.other_animation, label, problems)
@@ -77,7 +78,7 @@ func _check_dialogue_file(path : String, scene : Node, problems : Array[String])
 		if play:
 			if play.get_string(2) != "":
 				_check_animation(scene, play.get_string(1), play.get_string(2), row, problems)
-			elif scene and not (scene.get_node("AnimationPlayer") as AnimationPlayer).has_animation(play.get_string(1)):
+			elif scene and not _is_skipped(scene, play.get_string(1)) and play.get_string(1) not in get_scene_animations(scene):
 				problems.append("%s: scene has no animation '%s'" % [row, play.get_string(1)])
 			continue
 		var speaker := speaker_regex.search(lines[i])
@@ -102,6 +103,21 @@ func _check_animation(scene : Node, character_id : String, animation : String, l
 	found = found or (sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation))
 	if not found:
 		problems.append("%s: '%s' has no animation '%s'" % [label, character_id, animation])
+
+
+## In levels with real rooms, characters already stand there, so walking in is never played.
+func _is_skipped(scene : Node, animation : String) -> bool:
+	return scene.has_node("Level") and (animation.ends_with("_enter") or animation.ends_with("_idle"))
+
+
+## The usual ones, plus a level's own (LevelAnimations).
+func get_scene_animations(scene : Node) -> PackedStringArray:
+	var names : PackedStringArray = []
+	for player_name in ["AnimationPlayer", "LevelAnimations"]:
+		var player := scene.get_node_or_null(player_name) as AnimationPlayer
+		if player:
+			names.append_array(player.get_animation_list())
+	return names
 
 
 func get_character_animations(scene : Node, character_id : String) -> PackedStringArray:

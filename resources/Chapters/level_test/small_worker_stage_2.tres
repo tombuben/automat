@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Encounter" format=3 uid="uid://ql60byp68vwb"]
+
+[ext_resource type="Resource" path="res://resources/Characters/small_worker.tres" id="1_wfdvo"]
+[ext_resource type="Resource" uid="uid://degk138vm5e4d" path="res://resources/Dialogues/office/small_worker.dialogue" id="2_awj8e"]
+[ext_resource type="Script" uid="uid://bsffxurvnao5k" path="res://Scripts/dialogue/item_reaction.gd" id="3_2v453"]
+[ext_resource type="Script" uid="uid://bvdc7166winy6" path="res://Scripts/dialogue/encounter.gd" id="4_kjwnb"]
+
+[resource]
+script = ExtResource("4_kjwnb")
+character = ExtResource("1_wfdvo")
+dialogue = ExtResource("2_awj8e")

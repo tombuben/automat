@@ -26,6 +26,7 @@ dialogue_title = "first_duck"
 script = ExtResource("4_oqn1l")
 character = ExtResource("1_bvwy1")
 dialogue = ExtResource("2_v5weo")
+greeting_title = "greeting"
 intro_title = "intro"
 reactions = Array[ExtResource("3_sgdys")]([SubResource("Resource_w28ub"), SubResource("Resource_tq0ti"), SubResource("Resource_yfnij")])
 other_title = "wrong_item"

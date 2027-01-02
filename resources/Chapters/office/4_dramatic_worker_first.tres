@@ -32,6 +32,7 @@ dialogue_title = "compass"
 script = ExtResource("4_v53sy")
 character = ExtResource("1_gjuxb")
 dialogue = ExtResource("2_ccybk")
+greeting_title = "greeting"
 intro_title = "intro"
 reactions = Array[ExtResource("3_nmu1c")]([SubResource("Resource_bjxhc"), SubResource("Resource_22kow"), SubResource("Resource_fb76b"), SubResource("Resource_ff1fy")])
 other_title = "silence"

@@ -36,6 +36,7 @@ animation = ""
 script = ExtResource("4_8chis")
 character = ExtResource("1_cfa06")
 dialogue = ExtResource("2_rmoy1")
+greeting_title = "greeting"
 intro_title = "intro"
 reactions = Array[ExtResource("3_74kc1")]([SubResource("Resource_cfa06"), SubResource("Resource_rmoy1"), SubResource("Resource_74kc1"), SubResource("Resource_8chis")])
 other_title = "wrong_item"

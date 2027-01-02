@@ -1,6 +1,6 @@
 extends SceneDialogueManager
 ## PROTOTYPE. Runs the same encounters, but each character has their own list and waits until the
-## player clicks them or shoots them. From then until their list is done, it's an interaction.
+## player shoots them with an item. From then until their list is done, it's an interaction.
 
 ## Encounters left for each character, in order.
 var encounters_left : Dictionary[String, Array] = {}
@@ -27,6 +27,11 @@ func in_interaction() -> bool:
 
 func is_finished(person_name : String) -> bool:
 	return encounters_left.get(person_name, []).is_empty()
+
+
+## What this character has to say next, or null when they're done.
+func get_next_encounter(person_name : String) -> Encounter:
+	return null if is_finished(person_name) else encounters_left[person_name][0]
 
 
 func start_interaction(person_name : String) -> void:

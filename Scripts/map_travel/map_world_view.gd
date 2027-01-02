@@ -12,3 +12,5 @@ func load_item(item : RandomItem, drop_position : Vector2) -> void:
 		spawn_scale = map_item_scale
 	super(item, drop_position)
 	spawn_scale = usual_scale
+	# Fast throws would otherwise fly through CSG walls, their colliders are hollow.
+	object_to_shoot.continuous_cd = true

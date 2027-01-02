@@ -3,9 +3,9 @@ extends Control
 ## Ring with a dot = you are here. X = locked. Green outline = new, or something left to do there.
 ## Gray green = already visited and nothing left to do.
 
-const MapLocation := preload("res://Scripts/map_travel/map_location.gd")
+const MapPlace := preload("res://Scripts/map_travel/map_place.gd")
 
-signal picked(location : MapLocation)
+signal picked(location : MapPlace)
 
 @export var travel : Control
 @export var hint : Label
@@ -26,7 +26,7 @@ signal picked(location : MapLocation)
 ## Where the middle point is, as a fraction of the frame.
 @export var middle := Vector2(0.5, 0.47)
 
-var buttons : Dictionary[MapLocation, Button] = {}
+var buttons : Dictionary[MapPlace, Button] = {}
 var default_hint : String
 
 
@@ -55,7 +55,7 @@ func _place_buttons() -> void:
 	queue_redraw()
 
 
-func _spot(location : MapLocation) -> Vector2:
+func _spot(location : MapPlace) -> Vector2:
 	return size * middle + location.map_point * spacing
 
 
@@ -67,7 +67,7 @@ func queue_redraw_all() -> void:
 		buttons[location].queue_redraw()
 
 
-func _on_hover(location : MapLocation, inside : bool) -> void:
+func _on_hover(location : MapPlace, inside : bool) -> void:
 	buttons[location].queue_redraw()
 	if not inside:
 		hint.text = default_hint
@@ -87,7 +87,7 @@ func _draw() -> void:
 		draw_line((from + to) / 2.0 - along, (from + to) / 2.0 + along, line_color, 8.0)
 
 
-func _draw_point(location : MapLocation, button : Button) -> void:
+func _draw_point(location : MapPlace, button : Button) -> void:
 	var at := button.size / 2.0
 	var is_open : bool = travel.is_open(location)
 	var radius := point_radius * (1.15 if button.is_hovered() and is_open else 1.0)
